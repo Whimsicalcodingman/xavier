@@ -36,6 +36,11 @@ export const SsbButton: StencilVueComponent<JSX.SsbButton> = /*@__PURE__*/ defin
 ]);
 
 
+export const SsbCard: StencilVueComponent<JSX.SsbCard> = /*@__PURE__*/ defineContainer<JSX.SsbCard>('ssb-card', undefined, [
+  'variant'
+]);
+
+
 export const SsbInput: StencilVueComponent<JSX.SsbInput> = /*@__PURE__*/ defineContainer<JSX.SsbInput>('ssb-input', undefined, [
   'fieldId',
   'name',

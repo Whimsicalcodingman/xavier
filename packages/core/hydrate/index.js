@@ -5506,6 +5506,29 @@ class SsbButton {
     }; }
 }
 
+const cardCss = () => `:host{display:block;box-sizing:border-box;border:1px solid transparent;border-radius:var(--ssb-shape-medium);padding:16px;background:var(--ssb-m3-surface-container-low);color:var(--ssb-m3-on-surface);font-family:"Roboto", sans-serif;box-shadow:0 1px 2px color-mix(in srgb, var(--ssb-m3-shadow) 30%, transparent), 0 1px 3px 1px color-mix(in srgb, var(--ssb-m3-shadow) 15%, transparent)}:host([variant=filled]){background:var(--ssb-m3-surface-container-highest);box-shadow:none}:host([variant=outlined]){border-color:var(--ssb-m3-outline-variant);background:var(--ssb-m3-surface);box-shadow:none}`;
+
+class SsbCard {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.variant = 'elevated';
+    }
+    render() {
+        return (hAsync(Host, { key: '88eaf73346ea03ce9f6190d923edccfd8e3a79a7' }, hAsync("slot", { key: '3b23f0023ede511336ee77b30f25be040fc721e6' })));
+    }
+    static get style() { return cardCss(); }
+    static get cmpMeta() { return {
+        "$flags$": 265,
+        "$tagName$": "ssb-card",
+        "$members$": {
+            "variant": [513]
+        },
+        "$listeners$": undefined,
+        "$lazyBundleId$": "-",
+        "$attrsToReflect$": [["variant", "variant"]]
+    }; }
+}
+
 const inputCss = () => `:host{display:block;font-family:"Roboto", sans-serif}.field{display:grid;gap:6px}.control{display:flex;align-items:center;min-height:56px;box-sizing:border-box;border:1px solid var(--ssb-m3-outline);border-radius:var(--ssb-shape-extra-small);background:var(--ssb-m3-surface-container-highest);color:var(--ssb-m3-on-surface)}.control:focus-within{border:2px solid var(--ssb-m3-primary)}.control--invalid{border-color:var(--ssb-m3-error)}input{min-width:0;flex:1;height:54px;box-sizing:border-box;border:0;outline:0;background:transparent;color:inherit;padding:0 16px;font-family:inherit;font-size:var(--ssb-typography-body-medium-font-size);line-height:var(--ssb-typography-body-medium-line-height)}input::placeholder{color:var(--ssb-m3-on-surface-variant)}input:disabled{color:color-mix(in srgb, var(--ssb-m3-on-surface) 38%, transparent);cursor:not-allowed}.supporting{color:var(--ssb-m3-on-surface-variant);font-size:0.75rem;line-height:1rem;padding-inline:16px}.supporting--invalid{color:var(--ssb-m3-error)}`;
 
 class SsbInput {
@@ -5536,7 +5559,7 @@ class SsbInput {
     }
     render() {
         const supportingId = this.fieldId ? `${this.fieldId}-supporting` : undefined;
-        return (hAsync(Host, { key: 'bb1375727ae3aaa6d6bd65f895721dcef9071f81' }, hAsync("div", { key: 'a987d87c023f33b5ae295e0e5c18b47d715c5b2b', class: "field" }, hAsync("div", { key: '260d17de393936e4673ae628b3575cc78656c565', class: { 'control': true, 'control--invalid': this.invalid } }, hAsync("slot", { key: 'e62443f4ff22ed66a14fd48319633f9530ca295d', name: "prefix" }), hAsync("input", { key: '6224a89cbb8a8b0a36d434f245fc0a21ee076600', id: this.fieldId || undefined, name: this.name || undefined, type: this.type, value: this.value, placeholder: this.placeholder || undefined, disabled: this.disabled, readonly: this.readonly, required: this.required, "aria-invalid": this.invalid ? 'true' : 'false', "aria-describedby": supportingId, onInput: (event) => this.onInput(event) }), hAsync("slot", { key: '4d95feb8773f94fb028dfee6d1e9a6ec3bcd7eb8', name: "suffix" })), this.supportingText && (hAsync("span", { key: '9db56799f99769473d3ec2287067016a58f2a7d0', id: supportingId, class: { 'supporting': true, 'supporting--invalid': this.invalid } }, this.supportingText)))));
+        return (hAsync(Host, { key: 'e09b860c7c445e1c93710d9b1b9cb2161cd04d03' }, hAsync("div", { key: '19dbcadda40b4f3e411f18d2aa48c44faefb3b9e', class: "field" }, hAsync("div", { key: 'd11e87a79b787113e74a4e283e36900d858cf4d9', class: { 'control': true, 'control--invalid': this.invalid } }, hAsync("slot", { key: 'b2af1f9fc41b23590994de847795bc323198ab2b', name: "prefix" }), hAsync("input", { key: 'efcad3507fb0c26a5c6bf267667a679c5ae3fb9b', id: this.fieldId || undefined, name: this.name || undefined, type: this.type, value: this.value, placeholder: this.placeholder || undefined, disabled: this.disabled, readonly: this.readonly, required: this.required, "aria-invalid": this.invalid ? 'true' : 'false', "aria-describedby": supportingId, onInput: (event) => this.onInput(event) }), hAsync("slot", { key: 'b9d2ef7b524242861ab15297601d177f9e6dbd23', name: "suffix" })), this.supportingText && (hAsync("span", { key: '6da47429e8522adfebaa8216331bf36d9084e048', id: supportingId, class: { 'supporting': true, 'supporting--invalid': this.invalid } }, this.supportingText)))));
     }
     static get style() { return inputCss(); }
     static get cmpMeta() { return {
@@ -5571,7 +5594,7 @@ class SsbLabel {
         this.required = false;
     }
     render() {
-        return (hAsync(Host, { key: '291a90c01ca4172ac52f2d6c3ab6b8ca8560003c' }, hAsync("label", { key: 'fa9c851640ef337fade5e873f15e8ecc5ad849bf', htmlFor: this.htmlFor || undefined }, hAsync("slot", { key: '3396a13bf4214922d05a5b1d73001cc52946d1b9' }), this.required && hAsync("span", { key: '1776e8c4206b5bc14d2fd75a4747daf67b884928', "aria-hidden": "true", class: "required" }, "*"))));
+        return (hAsync(Host, { key: '59d0a7713f625728ad263f3398cb88f5f99ebe07' }, hAsync("label", { key: 'a666cc0391804ab6f199617f381e5c36698ca707', htmlFor: this.htmlFor || undefined }, hAsync("slot", { key: '2dd2683d1c57434f54ec746fe7b7b6049f7caacd' }), this.required && hAsync("span", { key: '9ab0d68beab126061434eb78c6d541450b8f1d1c', "aria-hidden": "true", class: "required" }, "*"))));
     }
     static get style() { return labelCss(); }
     static get cmpMeta() { return {
@@ -5612,7 +5635,7 @@ class SsbRipple {
         container.appendChild(ripple);
     }
     render() {
-        return (hAsync(Host, { key: '352d2e7e98f08138e9eb960fdeaf716565c8545d' }, hAsync("span", { key: '7141042cce67403e61931882077e386fb3530cbf', class: "ripple-container", "aria-hidden": "true" }), hAsync("slot", { key: 'f74db3313749d44de92255357a2ef33cad12d259' })));
+        return (hAsync(Host, { key: 'bbd157b5cb602af1964abea27a390bab832e17bc' }, hAsync("span", { key: '02679b985d6ba85ed679a2677c66eed8f605e073', class: "ripple-container", "aria-hidden": "true" }), hAsync("slot", { key: '2cc39412fc7743878be278d77783f2649a73766a' })));
     }
     get el() { return getElement(this); }
     static get style() { return rippleCss(); }
@@ -5631,6 +5654,7 @@ class SsbRipple {
 registerComponents([
   SsbBadge,
   SsbButton,
+  SsbCard,
   SsbInput,
   SsbLabel,
   SsbRipple,

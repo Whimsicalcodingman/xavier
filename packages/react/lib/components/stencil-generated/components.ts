@@ -6,6 +6,7 @@
 /* eslint-disable */
 export { SsbBadge } from './ssb-badge.js';
 export { SsbButton } from './ssb-button.js';
+export { SsbCard } from './ssb-card.js';
 export { SsbInput } from './ssb-input.js';
 export { SsbLabel } from './ssb-label.js';
 export { SsbRipple } from './ssb-ripple.js';

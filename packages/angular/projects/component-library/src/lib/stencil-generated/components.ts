@@ -64,6 +64,29 @@ export declare interface SsbButton extends Components.SsbButton {
 
 
 @ProxyCmp({
+  inputs: ['variant']
+})
+@Component({
+  selector: 'ssb-card',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['variant'],
+  standalone: false
+})
+export class SsbCard {
+  protected el: HTMLSsbCardElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SsbCard extends Components.SsbCard {}
+
+
+@ProxyCmp({
   inputs: ['disabled', 'fieldId', 'invalid', 'name', 'placeholder', 'readonly', 'required', 'supportingText', 'type', 'value'],
   methods: ['getValue', 'setValue']
 })

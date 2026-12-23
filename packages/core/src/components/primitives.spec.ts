@@ -17,6 +17,13 @@ describe('primitive components', () => {
     expect(button.hasAttribute('disabled')).toBe(true);
   });
 
+  it('renders card content with the chosen variant', async () => {
+    const { root } = await render('<ssb-card variant="outlined"><h2>Account summary</h2></ssb-card>');
+
+    expect(root.getAttribute('variant')).toBe('outlined');
+    expect(root.querySelector('h2')).toHaveTextContent('Account summary');
+  });
+
   it('renders a labelled input and updates its value', async () => {
     const { root, waitForChanges } = await render(
       '<div><ssb-label html-for="email">Email</ssb-label><ssb-input field-id="email" type="email" supporting-text="Use your work address"></ssb-input></div>',

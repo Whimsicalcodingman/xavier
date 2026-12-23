@@ -7,8 +7,10 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { SsbBadgeVariant } from "./components/badge/badge";
 import { SsbButtonVariant } from "./components/button/button";
+import { SsbCardVariant } from "./components/card/card";
 export { SsbBadgeVariant } from "./components/badge/badge";
 export { SsbButtonVariant } from "./components/button/button";
+export { SsbCardVariant } from "./components/card/card";
 export namespace Components {
     interface SsbBadge {
         /**
@@ -69,6 +71,12 @@ export namespace Components {
           * @default 'filled'
          */
         "variant": SsbButtonVariant;
+    }
+    interface SsbCard {
+        /**
+          * @default 'elevated'
+         */
+        "variant": SsbCardVariant;
     }
     interface SsbInput {
         /**
@@ -164,6 +172,12 @@ declare global {
         prototype: HTMLSsbButtonElement;
         new (): HTMLSsbButtonElement;
     };
+    interface HTMLSsbCardElement extends Components.SsbCard, HTMLStencilElement {
+    }
+    var HTMLSsbCardElement: {
+        prototype: HTMLSsbCardElement;
+        new (): HTMLSsbCardElement;
+    };
     interface HTMLSsbInputElementEventMap {
         "valueChange": string;
     }
@@ -196,6 +210,7 @@ declare global {
     interface HTMLElementTagNameMap {
         "ssb-badge": HTMLSsbBadgeElement;
         "ssb-button": HTMLSsbButtonElement;
+        "ssb-card": HTMLSsbCardElement;
         "ssb-input": HTMLSsbInputElement;
         "ssb-label": HTMLSsbLabelElement;
         "ssb-ripple": HTMLSsbRippleElement;
@@ -263,6 +278,12 @@ declare namespace LocalJSX {
           * @default 'filled'
          */
         "variant"?: SsbButtonVariant;
+    }
+    interface SsbCard {
+        /**
+          * @default 'elevated'
+         */
+        "variant"?: SsbCardVariant;
     }
     interface SsbInput {
         /**
@@ -342,6 +363,9 @@ declare namespace LocalJSX {
         "ariaLabel": string;
         "ripple": boolean;
     }
+    interface SsbCardAttributes {
+        "variant": SsbCardVariant;
+    }
     interface SsbInputAttributes {
         "fieldId": string;
         "name": string;
@@ -365,6 +389,7 @@ declare namespace LocalJSX {
     interface IntrinsicElements {
         "ssb-badge": Omit<SsbBadge, keyof SsbBadgeAttributes> & { [K in keyof SsbBadge & keyof SsbBadgeAttributes]?: SsbBadge[K] } & { [K in keyof SsbBadge & keyof SsbBadgeAttributes as `attr:${K}`]?: SsbBadgeAttributes[K] } & { [K in keyof SsbBadge & keyof SsbBadgeAttributes as `prop:${K}`]?: SsbBadge[K] };
         "ssb-button": Omit<SsbButton, keyof SsbButtonAttributes> & { [K in keyof SsbButton & keyof SsbButtonAttributes]?: SsbButton[K] } & { [K in keyof SsbButton & keyof SsbButtonAttributes as `attr:${K}`]?: SsbButtonAttributes[K] } & { [K in keyof SsbButton & keyof SsbButtonAttributes as `prop:${K}`]?: SsbButton[K] };
+        "ssb-card": Omit<SsbCard, keyof SsbCardAttributes> & { [K in keyof SsbCard & keyof SsbCardAttributes]?: SsbCard[K] } & { [K in keyof SsbCard & keyof SsbCardAttributes as `attr:${K}`]?: SsbCardAttributes[K] } & { [K in keyof SsbCard & keyof SsbCardAttributes as `prop:${K}`]?: SsbCard[K] };
         "ssb-input": Omit<SsbInput, keyof SsbInputAttributes> & { [K in keyof SsbInput & keyof SsbInputAttributes]?: SsbInput[K] } & { [K in keyof SsbInput & keyof SsbInputAttributes as `attr:${K}`]?: SsbInputAttributes[K] } & { [K in keyof SsbInput & keyof SsbInputAttributes as `prop:${K}`]?: SsbInput[K] };
         "ssb-label": Omit<SsbLabel, keyof SsbLabelAttributes> & { [K in keyof SsbLabel & keyof SsbLabelAttributes]?: SsbLabel[K] } & { [K in keyof SsbLabel & keyof SsbLabelAttributes as `attr:${K}`]?: SsbLabelAttributes[K] } & { [K in keyof SsbLabel & keyof SsbLabelAttributes as `prop:${K}`]?: SsbLabel[K] };
         "ssb-ripple": Omit<SsbRipple, keyof SsbRippleAttributes> & { [K in keyof SsbRipple & keyof SsbRippleAttributes]?: SsbRipple[K] } & { [K in keyof SsbRipple & keyof SsbRippleAttributes as `attr:${K}`]?: SsbRippleAttributes[K] } & { [K in keyof SsbRipple & keyof SsbRippleAttributes as `prop:${K}`]?: SsbRipple[K] };
@@ -376,6 +401,7 @@ declare module "@stencil/core" {
         interface IntrinsicElements {
             "ssb-badge": LocalJSX.IntrinsicElements["ssb-badge"] & JSXBase.HTMLAttributes<HTMLSsbBadgeElement>;
             "ssb-button": LocalJSX.IntrinsicElements["ssb-button"] & JSXBase.HTMLAttributes<HTMLSsbButtonElement>;
+            "ssb-card": LocalJSX.IntrinsicElements["ssb-card"] & JSXBase.HTMLAttributes<HTMLSsbCardElement>;
             "ssb-input": LocalJSX.IntrinsicElements["ssb-input"] & JSXBase.HTMLAttributes<HTMLSsbInputElement>;
             "ssb-label": LocalJSX.IntrinsicElements["ssb-label"] & JSXBase.HTMLAttributes<HTMLSsbLabelElement>;
             "ssb-ripple": LocalJSX.IntrinsicElements["ssb-ripple"] & JSXBase.HTMLAttributes<HTMLSsbRippleElement>;

@@ -8,6 +8,7 @@ import type { SerializeShadowRootOptions } from '@stencil/react-output-target/ss
 export const serializeShadowRoot: SerializeShadowRootOptions = { default: "declarative-shadow-dom" };
 export { SsbBadge } from './ssb-badge.server.js';
 export { SsbButton } from './ssb-button.server.js';
+export { SsbCard } from './ssb-card.server.js';
 export { SsbInput } from './ssb-input.server.js';
 export { SsbLabel } from './ssb-label.server.js';
 export { SsbRipple } from './ssb-ripple.server.js';
