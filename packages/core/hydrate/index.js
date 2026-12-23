@@ -5433,10 +5433,10 @@ class XavierBadge {
     }
     render() {
         const text = this.getText();
-        return (hAsync(Host, { key: '2648c876602cf1cc94c7e3cf727b2970d0c0dcf2', class: {
+        return (hAsync(Host, { key: '13b076461db937ecf8c836d500bc05271ae3ff3d', class: {
                 'badge--dot': this.dot,
                 'badge--empty': !this.dot && !text,
-            } }, hAsync("span", { key: '910a96e6f9dccc1d30fdbc44721b1fa001fc274d', "aria-label": this.ariaLabel || undefined, role: "status" }, text)));
+            } }, hAsync("span", { key: '4ea1df7cdf72909efa68ec556d84fbba2f082b85', "aria-label": this.ariaLabel || undefined, role: "status" }, text)));
     }
     static get style() { return badgeCss(); }
     static get cmpMeta() { return {
@@ -5482,8 +5482,8 @@ class XavierButton {
         this.buttonClick.emit(this.value);
     }
     render() {
-        const button = (hAsync("button", { key: '0425865bdeccc1995c78e7bb44fca757ea7a5e92', type: this.type, name: this.name || undefined, value: this.value, disabled: this.disabled, "aria-label": this.ariaLabel || undefined, "aria-pressed": this.toggle ? this.selected ? 'true' : 'false' : undefined, onClick: () => this.onClick() }, hAsync("span", { key: '2406c0607f92964cfbada47b9c2b84f82c51a61d', class: "label" }, hAsync("slot", { key: '0dcd83a2ce5bd516fc8c280f7ecee53b8c065e23' }))));
-        return (hAsync(Host, { key: '749712912f4ef4186420d6b93ba5a7b1ab03aabc' }, this.ripple ? hAsync("xa-ripple", { disabled: this.disabled }, button) : button));
+        const button = (hAsync("button", { key: 'a42ab16c0c778c706acd58fd14be26d8ff56a7c1', type: this.type, name: this.name || undefined, value: this.value, disabled: this.disabled, "aria-label": this.ariaLabel || undefined, "aria-pressed": this.toggle ? this.selected ? 'true' : 'false' : undefined, onClick: () => this.onClick() }, hAsync("span", { key: 'cb79a72ef551a95ea93dd0af4e533df73e2c46e2', class: "label" }, hAsync("slot", { key: '3da8ebf7d015f81d52e3bc9e7feaa21b5ebdbbb1' }))));
+        return (hAsync(Host, { key: 'c1a1fb71ac2531569f8b41c4d351382ea69d59d0' }, this.ripple ? hAsync("xa-ripple", { disabled: this.disabled }, button) : button));
     }
     static get style() { return buttonCss(); }
     static get cmpMeta() { return {
@@ -5514,7 +5514,7 @@ class XavierCard {
         this.variant = 'elevated';
     }
     render() {
-        return (hAsync(Host, { key: 'd078882cc8730f2cbbae0604a0455d3ca63eaa81' }, hAsync("slot", { key: '1a3763cdc7f4e791d9fcfca00ef7be409edfa3f2' })));
+        return (hAsync(Host, { key: '9f1f2ccbf2124b9853392b57cc0273c67041fb01' }, hAsync("slot", { key: '076852882ba36422e18bd51455179c019e7dfb12' })));
     }
     static get style() { return cardCss(); }
     static get cmpMeta() { return {
@@ -5559,7 +5559,7 @@ class XavierInput {
     }
     render() {
         const supportingId = this.fieldId ? `${this.fieldId}-supporting` : undefined;
-        return (hAsync(Host, { key: '11af810394ebbeeeebefc2b958cf99544f0ee911' }, hAsync("div", { key: 'c9219db33d55775eecc14c45cacad6d68e8f5ec9', class: "field" }, hAsync("div", { key: '43972a88bb18beee5eb16cbce613b42f5801c5ef', class: { 'control': true, 'control--invalid': this.invalid } }, hAsync("slot", { key: '4a7c772c67b0452ceddb64c4321ca4dba5022364', name: "prefix" }), hAsync("input", { key: '4118fc229251f6b1fbb7eb22b1bdd1c9ec1b2e21', id: this.fieldId || undefined, name: this.name || undefined, type: this.type, value: this.value, placeholder: this.placeholder || undefined, disabled: this.disabled, readonly: this.readonly, required: this.required, "aria-invalid": this.invalid ? 'true' : 'false', "aria-describedby": supportingId, onInput: (event) => this.onInput(event) }), hAsync("slot", { key: '763121c36e65ffac36258e93d2d66d6789223080', name: "suffix" })), this.supportingText && (hAsync("span", { key: 'f59bf00531a1c78bf12e67505acfc0b54b4b8e73', id: supportingId, class: { 'supporting': true, 'supporting--invalid': this.invalid } }, this.supportingText)))));
+        return (hAsync(Host, { key: '6a574ad4821acd5cfbda165146c92d62107335bc' }, hAsync("div", { key: '8ffed58aba023b05dfb7271ebf98fcc9f6e7e1ef', class: "field" }, hAsync("div", { key: '4b8bdec54676950d676266fcce06416097615cfb', class: { 'control': true, 'control--invalid': this.invalid } }, hAsync("slot", { key: 'ed79525769ff027fadcb47b9db43d5c8ad1449eb', name: "prefix" }), hAsync("input", { key: '6596fc363af3915d01d12ca16f165019430c7052', id: this.fieldId || undefined, name: this.name || undefined, type: this.type, value: this.value, placeholder: this.placeholder || undefined, disabled: this.disabled, readonly: this.readonly, required: this.required, "aria-invalid": this.invalid ? 'true' : 'false', "aria-describedby": supportingId, onInput: (event) => this.onInput(event) }), hAsync("slot", { key: 'd4c8c6d98262eeeb9026beb25f2a4b47a5c95f26', name: "suffix" })), this.supportingText && (hAsync("span", { key: '1d5721c20aa7a8fd38190fb6490fe4902e0cfbb3', id: supportingId, class: { 'supporting': true, 'supporting--invalid': this.invalid } }, this.supportingText)))));
     }
     static get style() { return inputCss(); }
     static get cmpMeta() { return {
@@ -5594,7 +5594,7 @@ class XavierLabel {
         this.required = false;
     }
     render() {
-        return (hAsync(Host, { key: 'c4430747b3221e0f1dae7540ecf50d7bf933a15a' }, hAsync("label", { key: '1ae989574f7d2ef59313e9cd99972f2f8e897f5a', htmlFor: this.htmlFor || undefined }, hAsync("slot", { key: '98cdf24d6f1405e99c848e1fa73d0d2d953b9265' }), this.required && hAsync("span", { key: '17a3a8d5ad51cdc2a45c13c8602ff2f0d1d954c9', "aria-hidden": "true", class: "required" }, "*"))));
+        return (hAsync(Host, { key: '2cc44ff363ebb8195f129855c118a96eb6a2de52' }, hAsync("label", { key: '69dc1b337b2b15670e7c3b22444154bbc19c52ef', htmlFor: this.htmlFor || undefined }, hAsync("slot", { key: '7dd97574b887dea240eebe73f8f9b80905695d89' }), this.required && hAsync("span", { key: '399e4dd638ef6a7132da228018721339b62a7a3f', "aria-hidden": "true", class: "required" }, "*"))));
     }
     static get style() { return labelCss(); }
     static get cmpMeta() { return {
@@ -5635,7 +5635,7 @@ class XavierRipple {
         container.appendChild(ripple);
     }
     render() {
-        return (hAsync(Host, { key: '22115fc416e8324a3faf81b8b3ae197fa757023a' }, hAsync("span", { key: 'b790d4311d8c34bb742e98492fc9a6c30c33dbf8', class: "ripple-container", "aria-hidden": "true" }), hAsync("slot", { key: 'a21cd0be4fed4e887c359d998d71192e4c6c2c33' })));
+        return (hAsync(Host, { key: 'f08ed4b82da4b9a627421c1ca165ef0a1ef78727' }, hAsync("span", { key: 'b27c5801bb153d1219c55eed0b47d4a6de75dd33', class: "ripple-container", "aria-hidden": "true" }), hAsync("slot", { key: '2551859930f06e157615c34da454fd3103e28a98' })));
     }
     get el() { return getElement(this); }
     static get style() { return rippleCss(); }

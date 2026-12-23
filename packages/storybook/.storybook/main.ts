@@ -3,10 +3,7 @@ import type { StorybookConfig } from "@storybook/web-components-vite"
 const { BASE_PATH } = process.env
 
 const config: StorybookConfig = {
-  stories: [
-    "../src/**/*.mdx",
-    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
-  ],
+  stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
   addons: [
     "@storybook/addon-docs",
     "@storybook/addon-a11y",
@@ -29,20 +26,16 @@ const config: StorybookConfig = {
     const { liveReload } = await import("vite-plugin-live-reload")
 
     return mergeConfig(config, {
-      plugins: [
-        liveReload([
-          "www/build/xavier.esm.js",
-          "www/build/xavier.js",
-        ]),
-      ],
+      plugins: [liveReload(["www/build/xavier.esm.js", "www/build/xavier.js"])],
       build: {
         chunkSizeWarningLimit: 1000,
         rollupOptions: {
           output: {
-            manualChunks(id) {
+            manualChunks(id: string | string[]) {
               if (id.includes("node_modules/lit")) return "lit"
               if (id.includes("node_modules/react-dom")) return "react-dom"
-              if (id.includes("node_modules/react/jsx-runtime")) return "react/jsx-runtime"
+              if (id.includes("node_modules/react/jsx-runtime"))
+                return "react/jsx-runtime"
               if (id.includes("node_modules/react")) return "react"
             },
           },
