@@ -1,0 +1,14 @@
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: var(--ssb-m3-surface);
+  color: var(--ssb-m3-on-surface);
+}
+
+.source-code.hidden {
+  display: none;
+}
+
+.stencil-props h1,
+.stencil-props table + hr {
+  display: none;
+}

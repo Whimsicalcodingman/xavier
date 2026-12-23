@@ -1,0 +1,13 @@
+{
+  "alias": {
+    "color": {
+      "$type": "color",
+      "primary": {
+        "$value": "{global.color.gray.700}"
+      },
+      "text-on-primary": {
+        "$value": "{global.color.white}"
+      }
+    }
+  }
+}

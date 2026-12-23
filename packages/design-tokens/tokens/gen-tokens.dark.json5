@@ -1,0 +1,190 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ * By /Users/naommiraijmakers/Documents/repos/design-system-ui-component-lib/xavier/packages/design-tokens/tokens/extended/tokens/tokens.dark.json
+ */
+
+{
+  global: {
+    color: {
+      $type: "color",
+      black: {
+        $value: "#000000",
+      },
+      white: {
+        $value: "#ffffff",
+      },
+      gray: {
+        "100": {
+          $value: "#f9f9f9",
+        },
+        "200": {
+          $value: "#edf2f7",
+        },
+        "300": {
+          $value: "#e2e8f0",
+        },
+        "400": {
+          $value: "#cbd5e0",
+        },
+        "500": {
+          $value: "#a0aec0",
+        },
+        "600": {
+          $value: "#718096",
+        },
+        "700": {
+          $value: "#4a5568",
+        },
+        "800": {
+          $value: "#2d3748",
+        },
+        "900": {
+          $value: "#1a202c",
+        },
+      },
+      purple: {
+        "100": {
+          $value: "#faf5ff",
+        },
+        "200": {
+          $value: "#e9d8fd",
+        },
+        "300": {
+          $value: "#d6bcfa",
+        },
+        "400": {
+          $value: "#b794f4",
+        },
+        "500": {
+          $value: "#805ad5",
+        },
+        "600": {
+          $value: "#646cff",
+        },
+        "700": {
+          $value: "#553c9a",
+        },
+        "800": {
+          $value: "#44337a",
+        },
+        "900": {
+          $value: "#322659",
+        },
+      },
+    },
+    size: {
+      "2": {
+        $value: "2px",
+        disablePxToRem: true,
+      },
+      "4": {
+        $value: "4px",
+      },
+      "8": {
+        $value: "8px",
+      },
+      "12": {
+        $value: "12px",
+      },
+      "16": {
+        $value: "16px",
+      },
+      "20": {
+        $value: "20px",
+      },
+      "24": {
+        $value: "24px",
+      },
+      "28": {
+        $value: "28px",
+      },
+      "32": {
+        $value: "32px",
+      },
+      "36": {
+        $value: "36px",
+      },
+      "40": {
+        $value: "40px",
+      },
+      "48": {
+        $value: "48px",
+      },
+      "52": {
+        $value: "52px",
+      },
+      "56": {
+        $value: "56px",
+      },
+      "60": {
+        $value: "60px",
+      },
+      "64": {
+        $value: "64px",
+      },
+      $type: "dimension",
+    },
+  },
+  alias: {
+    color: {
+      $type: "color",
+      primary: {
+        $value: "{global.color.gray.700}",
+      },
+      "text-on-primary": {
+        $value: "{global.color.white}",
+      },
+      "primary-hover": {
+        $value: "{global.color.purple.600}",
+      },
+      "text-on-primary-hover": {
+        $value: "{global.color.white}",
+      },
+      "body-background": {
+        $value: "{global.color.white}",
+      },
+      "body-text": {
+        $value: "{global.color.black}",
+      },
+    },
+    spacing: {
+      $type: "dimension",
+      static: {
+        small: {
+          $value: "{global.size.8}",
+        },
+        medium: {
+          $value: "{global.size.16}",
+        },
+        large: {
+          $value: "{global.size.32}",
+        },
+      },
+      fluid: {
+        small: {
+          $value: "clamp({global.size.8}, {global.size.4} + 1vw, {global.size.16})",
+        },
+        medium: {
+          $value: "clamp({global.size.16}, {global.size.12} + 1.25vw, {global.size.28})",
+        },
+        large: {
+          $value: "clamp({global.size.32}, {global.size.20} + 2vw, {global.size.40})",
+        },
+      },
+    },
+  },
+  component: {
+    button: {
+      medium: {
+        "font-size": {
+          $type: "dimension",
+          $value: "{global.size.16}",
+        },
+        "border-width": {
+          $type: "dimension",
+          $value: "{global.size.2}",
+        },
+      },
+    },
+  },
+}

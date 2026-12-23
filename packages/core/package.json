@@ -1,0 +1,61 @@
+{
+  "name": "@stencil-storybook-boilerplate/core",
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "description": "Stencil Component Starter",
+  "author": "Artur Sopelnik <artur.sopelnik93@gmail.com>",
+  "main": "dist/index.cjs.js",
+  "module": "dist/index.js",
+  "es2015": "dist/esm/index.js",
+  "es2017": "dist/esm/index.js",
+  "types": "dist/types/index.d.ts",
+  "collection": "dist/collection/collection-manifest.json",
+  "collection:main": "dist/collection/index.js",
+  "unpkg": "dist/core/core.esm.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ionic-team/stencil-component-starter.git"
+  },
+  "files": [
+    "dist/",
+    "loader/",
+    "hydrate/"
+  ],
+  "scripts": {
+    "start": "concurrently 'npm run start:css' 'npm run start:js'",
+    "start:css": "vite build --config vite-style.config.js --watch",
+    "start:js": "stencil build --docs --watch",
+    "start:preview": "concurrently 'npm run preview' 'npm run start:js'",
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "vite build --config vite-style.config.js --bypass-lock",
+    "build:js": "stencil build --docs",
+    "test": "npm run test.spec && npm run test.e2e",
+    "test.spec": "stencil-test",
+    "test.e2e": "playwright test",
+    "generate": "stencil generate",
+    "update": "npx npm-check-updates -u",
+    "preview": "npx http-server www"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@stencil/angular-output-target": "^1.5.0",
+    "@stencil/core": "^4.45.2",
+    "@stencil/playwright": "^0.5.1",
+    "@stencil/react-output-target": "^1.9.0",
+    "@stencil/sass": "3.3.3",
+    "@stencil/utils": "^0.0.5",
+    "@stencil/vitest": "^1.15.1",
+    "@stencil/vue-output-target": "^0.14.3",
+    "concurrently": "^10.0.5",
+    "http-server": "^14.1.1",
+    "rollup-plugin-postcss": "^1.6.3",
+    "vite": "^8.3.2",
+    "vitest": "^4.1.11"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/roboto": "^5.3.1",
+    "lerna": "^10.1.3"
+  }
+}
