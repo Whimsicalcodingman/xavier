@@ -41,6 +41,11 @@ export const XaCard: StencilVueComponent<JSX.XaCard> = /*@__PURE__*/ defineConta
 ]);
 
 
+export const XaChip: StencilVueComponent<JSX.XaChip> = /*@__PURE__*/ defineContainer<JSX.XaChip>('xa-chip', undefined, [
+  'variant'
+]);
+
+
 export const XaInput: StencilVueComponent<JSX.XaInput> = /*@__PURE__*/ defineContainer<JSX.XaInput>('xa-input', undefined, [
   'fieldId',
   'name',

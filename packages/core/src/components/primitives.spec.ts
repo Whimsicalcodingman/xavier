@@ -46,4 +46,12 @@ describe('primitive components', () => {
     await expect(label).toHaveTextContent('Name');
     await expect(badge).toHaveTextContent('99+');
   });
+
+  it('renders a non-interactive chip with its selected variant', async () => {
+    const { root } = await render('<xa-chip variant="outlined">Design systems</xa-chip>');
+
+    expect(root.getAttribute('variant')).toBe('outlined');
+    expect(root.shadowRoot.querySelector('button')).toBeNull();
+    await expect(root).toHaveTextContent('Design systems');
+  });
 });

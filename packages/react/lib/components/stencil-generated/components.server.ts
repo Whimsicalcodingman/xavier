@@ -9,6 +9,7 @@ export const serializeShadowRoot: SerializeShadowRootOptions = { default: "decla
 export { XaBadge } from './xa-badge.server.js';
 export { XaButton } from './xa-button.server.js';
 export { XaCard } from './xa-card.server.js';
+export { XaChip } from './xa-chip.server.js';
 export { XaInput } from './xa-input.server.js';
 export { XaLabel } from './xa-label.server.js';
 export { XaRipple } from './xa-ripple.server.js';

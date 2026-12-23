@@ -5527,6 +5527,29 @@ class XavierCard {
     }; }
 }
 
+const chipCss = () => `:host{display:inline-flex;box-sizing:border-box;vertical-align:middle;font-family:"Roboto", sans-serif}.chip{display:inline-flex;min-height:32px;box-sizing:border-box;align-items:center;border:1px solid transparent;border-radius:var(--xa-shape-small);padding:0 12px;background:var(--xa-m3-surface-container-low);color:var(--xa-m3-on-surface);font-size:var(--xa-typography-label-large-font-size);line-height:var(--xa-typography-label-large-line-height);font-weight:var(--xa-typography-label-large-font-weight);white-space:nowrap}:host([variant=outlined]) .chip{border-color:var(--xa-m3-outline-variant);background:var(--xa-m3-surface)}`;
+
+class XavierChip {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.variant = 'filled';
+    }
+    render() {
+        return (hAsync(Host, { key: '1512bab3e5873a8e2ffd9b92932a7bcb9b722ab8' }, hAsync("span", { key: '2045a6ac64f7724e8f66ec8d1d9c1bcefbbb22a2', class: "chip" }, hAsync("slot", { key: 'a1edf112afe2b8baa89da8adf71117005665d0bd' }))));
+    }
+    static get style() { return chipCss(); }
+    static get cmpMeta() { return {
+        "$flags$": 265,
+        "$tagName$": "xa-chip",
+        "$members$": {
+            "variant": [513]
+        },
+        "$listeners$": undefined,
+        "$lazyBundleId$": "-",
+        "$attrsToReflect$": [["variant", "variant"]]
+    }; }
+}
+
 const inputCss = () => `:host{display:block;font-family:"Roboto", sans-serif}.field{display:grid;gap:6px}.control{display:flex;align-items:center;min-height:56px;box-sizing:border-box;border:1px solid var(--xa-m3-outline);border-radius:var(--xa-shape-extra-small);background:var(--xa-m3-surface-container-highest);color:var(--xa-m3-on-surface)}.control:focus-within{border:2px solid var(--xa-m3-primary)}.control--invalid{border-color:var(--xa-m3-error)}input{min-width:0;flex:1;height:54px;box-sizing:border-box;border:0;outline:0;background:transparent;color:inherit;padding:0 16px;font-family:inherit;font-size:var(--xa-typography-body-medium-font-size);line-height:var(--xa-typography-body-medium-line-height)}input::placeholder{color:var(--xa-m3-on-surface-variant)}input:disabled{color:color-mix(in srgb, var(--xa-m3-on-surface) 38%, transparent);cursor:not-allowed}.supporting{color:var(--xa-m3-on-surface-variant);font-size:0.75rem;line-height:1rem;padding-inline:16px}.supporting--invalid{color:var(--xa-m3-error)}`;
 
 class XavierInput {
@@ -5557,7 +5580,7 @@ class XavierInput {
     }
     render() {
         const supportingId = this.fieldId ? `${this.fieldId}-supporting` : undefined;
-        return (hAsync(Host, { key: '6a574ad4821acd5cfbda165146c92d62107335bc' }, hAsync("div", { key: '8ffed58aba023b05dfb7271ebf98fcc9f6e7e1ef', class: "field" }, hAsync("div", { key: '4b8bdec54676950d676266fcce06416097615cfb', class: { 'control': true, 'control--invalid': this.invalid } }, hAsync("slot", { key: 'ed79525769ff027fadcb47b9db43d5c8ad1449eb', name: "prefix" }), hAsync("input", { key: '6596fc363af3915d01d12ca16f165019430c7052', id: this.fieldId || undefined, name: this.name || undefined, type: this.type, value: this.value, placeholder: this.placeholder || undefined, disabled: this.disabled, readonly: this.readonly, required: this.required, "aria-invalid": this.invalid ? 'true' : 'false', "aria-describedby": supportingId, onInput: (event) => this.onInput(event) }), hAsync("slot", { key: 'd4c8c6d98262eeeb9026beb25f2a4b47a5c95f26', name: "suffix" })), this.supportingText && (hAsync("span", { key: '1d5721c20aa7a8fd38190fb6490fe4902e0cfbb3', id: supportingId, class: { 'supporting': true, 'supporting--invalid': this.invalid } }, this.supportingText)))));
+        return (hAsync(Host, { key: '6c836b325470a77ac17e1947a2971f9f51cff066' }, hAsync("div", { key: 'be11bf2491bd9b8fc1fff3099ad2ede3de87f1c5', class: "field" }, hAsync("div", { key: '1ef0e44aacf3ed8a69be22c83675b89bd0abe563', class: { 'control': true, 'control--invalid': this.invalid } }, hAsync("slot", { key: '4b52a3a1ea3a8278589e3302035b44088c5be7c3', name: "prefix" }), hAsync("input", { key: 'a2c54edf772ee2fb11096eab64daa8e17c22bb54', id: this.fieldId || undefined, name: this.name || undefined, type: this.type, value: this.value, placeholder: this.placeholder || undefined, disabled: this.disabled, readonly: this.readonly, required: this.required, "aria-invalid": this.invalid ? 'true' : 'false', "aria-describedby": supportingId, onInput: (event) => this.onInput(event) }), hAsync("slot", { key: '7e33db53289d092cf362ff2e026a3e32b1be826b', name: "suffix" })), this.supportingText && (hAsync("span", { key: '25bba093aa4da1fdd715714fca8ec167cd7687a8', id: supportingId, class: { 'supporting': true, 'supporting--invalid': this.invalid } }, this.supportingText)))));
     }
     static get style() { return inputCss(); }
     static get cmpMeta() { return {
@@ -5592,7 +5615,7 @@ class XavierLabel {
         this.required = false;
     }
     render() {
-        return (hAsync(Host, { key: '2cc44ff363ebb8195f129855c118a96eb6a2de52' }, hAsync("label", { key: '69dc1b337b2b15670e7c3b22444154bbc19c52ef', htmlFor: this.htmlFor || undefined }, hAsync("slot", { key: '7dd97574b887dea240eebe73f8f9b80905695d89' }), this.required && hAsync("span", { key: '399e4dd638ef6a7132da228018721339b62a7a3f', "aria-hidden": "true", class: "required" }, "*"))));
+        return (hAsync(Host, { key: '61bc62ec5aab58bcf80241ec6a102689322c0434' }, hAsync("label", { key: 'ab7bad0ea2f06444f6a7716f7aa9a8d9fc7659f1', htmlFor: this.htmlFor || undefined }, hAsync("slot", { key: '3029710a9b7f98ae89d0eed11602e45536df0b07' }), this.required && hAsync("span", { key: '40a6f40e3554754ae1049150b5b2e072ff678835', "aria-hidden": "true", class: "required" }, "*"))));
     }
     static get style() { return labelCss(); }
     static get cmpMeta() { return {
@@ -5633,7 +5656,7 @@ class XavierRipple {
         container.appendChild(ripple);
     }
     render() {
-        return (hAsync(Host, { key: 'f08ed4b82da4b9a627421c1ca165ef0a1ef78727' }, hAsync("span", { key: 'b27c5801bb153d1219c55eed0b47d4a6de75dd33', class: "ripple-container", "aria-hidden": "true" }), hAsync("slot", { key: '2551859930f06e157615c34da454fd3103e28a98' })));
+        return (hAsync(Host, { key: 'd56e9f0caf16f002846e49cf7ba86dc98fdcae4f' }, hAsync("span", { key: '37a368ebfc190bf11eadf48b8afb2c9fd411070b', class: "ripple-container", "aria-hidden": "true" }), hAsync("slot", { key: 'e2c9709be7e324d24e8269448de9e3b7fc4d1900' })));
     }
     get el() { return getElement(this); }
     static get style() { return rippleCss(); }
@@ -5653,6 +5676,7 @@ registerComponents([
   XavierBadge,
   XavierButton,
   XavierCard,
+  XavierChip,
   XavierInput,
   XavierLabel,
   XavierRipple,

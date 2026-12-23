@@ -1,0 +1,27 @@
+:host {
+  display: inline-flex;
+  box-sizing: border-box;
+  vertical-align: middle;
+  font-family: 'Roboto', sans-serif;
+}
+
+.chip {
+  display: inline-flex;
+  min-height: 32px;
+  box-sizing: border-box;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--xa-shape-small);
+  padding: 0 12px;
+  background: var(--xa-m3-surface-container-low);
+  color: var(--xa-m3-on-surface);
+  font-size: var(--xa-typography-label-large-font-size);
+  line-height: var(--xa-typography-label-large-line-height);
+  font-weight: var(--xa-typography-label-large-font-weight);
+  white-space: nowrap;
+}
+
+:host([variant='outlined']) .chip {
+  border-color: var(--xa-m3-outline-variant);
+  background: var(--xa-m3-surface);
+}

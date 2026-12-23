@@ -8,9 +8,11 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { XavierBadgeVariant } from "./components/badge/badge";
 import { XavierButtonVariant } from "./components/button/button";
 import { XavierCardVariant } from "./components/card/card";
+import { XavierChipVariant } from "./components/chip/chip";
 export { XavierBadgeVariant } from "./components/badge/badge";
 export { XavierButtonVariant } from "./components/button/button";
 export { XavierCardVariant } from "./components/card/card";
+export { XavierChipVariant } from "./components/chip/chip";
 export namespace Components {
     interface XaBadge {
         /**
@@ -77,6 +79,12 @@ export namespace Components {
           * @default 'elevated'
          */
         "variant": XavierCardVariant;
+    }
+    interface XaChip {
+        /**
+          * @default 'filled'
+         */
+        "variant": XavierChipVariant;
     }
     interface XaInput {
         /**
@@ -178,6 +186,12 @@ declare global {
         prototype: HTMLXaCardElement;
         new (): HTMLXaCardElement;
     };
+    interface HTMLXaChipElement extends Components.XaChip, HTMLStencilElement {
+    }
+    var HTMLXaChipElement: {
+        prototype: HTMLXaChipElement;
+        new (): HTMLXaChipElement;
+    };
     interface HTMLXaInputElementEventMap {
         "valueChange": string;
     }
@@ -211,6 +225,7 @@ declare global {
         "xa-badge": HTMLXaBadgeElement;
         "xa-button": HTMLXaButtonElement;
         "xa-card": HTMLXaCardElement;
+        "xa-chip": HTMLXaChipElement;
         "xa-input": HTMLXaInputElement;
         "xa-label": HTMLXaLabelElement;
         "xa-ripple": HTMLXaRippleElement;
@@ -284,6 +299,12 @@ declare namespace LocalJSX {
           * @default 'elevated'
          */
         "variant"?: XavierCardVariant;
+    }
+    interface XaChip {
+        /**
+          * @default 'filled'
+         */
+        "variant"?: XavierChipVariant;
     }
     interface XaInput {
         /**
@@ -366,6 +387,9 @@ declare namespace LocalJSX {
     interface XaCardAttributes {
         "variant": XavierCardVariant;
     }
+    interface XaChipAttributes {
+        "variant": XavierChipVariant;
+    }
     interface XaInputAttributes {
         "fieldId": string;
         "name": string;
@@ -390,6 +414,7 @@ declare namespace LocalJSX {
         "xa-badge": Omit<XaBadge, keyof XaBadgeAttributes> & { [K in keyof XaBadge & keyof XaBadgeAttributes]?: XaBadge[K] } & { [K in keyof XaBadge & keyof XaBadgeAttributes as `attr:${K}`]?: XaBadgeAttributes[K] } & { [K in keyof XaBadge & keyof XaBadgeAttributes as `prop:${K}`]?: XaBadge[K] };
         "xa-button": Omit<XaButton, keyof XaButtonAttributes> & { [K in keyof XaButton & keyof XaButtonAttributes]?: XaButton[K] } & { [K in keyof XaButton & keyof XaButtonAttributes as `attr:${K}`]?: XaButtonAttributes[K] } & { [K in keyof XaButton & keyof XaButtonAttributes as `prop:${K}`]?: XaButton[K] };
         "xa-card": Omit<XaCard, keyof XaCardAttributes> & { [K in keyof XaCard & keyof XaCardAttributes]?: XaCard[K] } & { [K in keyof XaCard & keyof XaCardAttributes as `attr:${K}`]?: XaCardAttributes[K] } & { [K in keyof XaCard & keyof XaCardAttributes as `prop:${K}`]?: XaCard[K] };
+        "xa-chip": Omit<XaChip, keyof XaChipAttributes> & { [K in keyof XaChip & keyof XaChipAttributes]?: XaChip[K] } & { [K in keyof XaChip & keyof XaChipAttributes as `attr:${K}`]?: XaChipAttributes[K] } & { [K in keyof XaChip & keyof XaChipAttributes as `prop:${K}`]?: XaChip[K] };
         "xa-input": Omit<XaInput, keyof XaInputAttributes> & { [K in keyof XaInput & keyof XaInputAttributes]?: XaInput[K] } & { [K in keyof XaInput & keyof XaInputAttributes as `attr:${K}`]?: XaInputAttributes[K] } & { [K in keyof XaInput & keyof XaInputAttributes as `prop:${K}`]?: XaInput[K] };
         "xa-label": Omit<XaLabel, keyof XaLabelAttributes> & { [K in keyof XaLabel & keyof XaLabelAttributes]?: XaLabel[K] } & { [K in keyof XaLabel & keyof XaLabelAttributes as `attr:${K}`]?: XaLabelAttributes[K] } & { [K in keyof XaLabel & keyof XaLabelAttributes as `prop:${K}`]?: XaLabel[K] };
         "xa-ripple": Omit<XaRipple, keyof XaRippleAttributes> & { [K in keyof XaRipple & keyof XaRippleAttributes]?: XaRipple[K] } & { [K in keyof XaRipple & keyof XaRippleAttributes as `attr:${K}`]?: XaRippleAttributes[K] } & { [K in keyof XaRipple & keyof XaRippleAttributes as `prop:${K}`]?: XaRipple[K] };
@@ -402,6 +427,7 @@ declare module "@stencil/core" {
             "xa-badge": LocalJSX.IntrinsicElements["xa-badge"] & JSXBase.HTMLAttributes<HTMLXaBadgeElement>;
             "xa-button": LocalJSX.IntrinsicElements["xa-button"] & JSXBase.HTMLAttributes<HTMLXaButtonElement>;
             "xa-card": LocalJSX.IntrinsicElements["xa-card"] & JSXBase.HTMLAttributes<HTMLXaCardElement>;
+            "xa-chip": LocalJSX.IntrinsicElements["xa-chip"] & JSXBase.HTMLAttributes<HTMLXaChipElement>;
             "xa-input": LocalJSX.IntrinsicElements["xa-input"] & JSXBase.HTMLAttributes<HTMLXaInputElement>;
             "xa-label": LocalJSX.IntrinsicElements["xa-label"] & JSXBase.HTMLAttributes<HTMLXaLabelElement>;
             "xa-ripple": LocalJSX.IntrinsicElements["xa-ripple"] & JSXBase.HTMLAttributes<HTMLXaRippleElement>;

@@ -87,6 +87,29 @@ export declare interface XaCard extends Components.XaCard {}
 
 
 @ProxyCmp({
+  inputs: ['variant']
+})
+@Component({
+  selector: 'xa-chip',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['variant'],
+  standalone: false
+})
+export class XaChip {
+  protected el: HTMLXaChipElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface XaChip extends Components.XaChip {}
+
+
+@ProxyCmp({
   inputs: ['disabled', 'fieldId', 'invalid', 'name', 'placeholder', 'readonly', 'required', 'supportingText', 'type', 'value'],
   methods: ['getValue', 'setValue']
 })
