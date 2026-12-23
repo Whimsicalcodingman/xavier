@@ -1,0 +1,16 @@
+:host {
+  display: inline-block;
+  font-family: 'Roboto', sans-serif;
+}
+
+label {
+  color: var(--ssb-m3-on-surface);
+  font-size: var(--ssb-typography-body-medium-font-size);
+  line-height: var(--ssb-typography-body-medium-line-height);
+  font-weight: 500;
+}
+
+.required {
+  color: var(--ssb-m3-error);
+  margin-left: 2px;
+}

@@ -4,9 +4,7 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview",
+    "build": "tsc",
     "storybook.run": "storybook dev -p 6006",
     "storybook": "concurrently \"(cd ../core/ && npm start)\" \"npm run storybook.run\"",
     "build-storybook": "storybook build",

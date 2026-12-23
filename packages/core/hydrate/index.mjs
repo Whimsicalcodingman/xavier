@@ -597,7 +597,6 @@ var DEFAULT_DOC_DATA = {
   staticComponents: /* @__PURE__ */ new Set()
 };
 var SLOT_FB_CSS = "slot-fb{display:contents}slot-fb[hidden]{display:none}";
-var XLINK_NS = "http://www.w3.org/1999/xlink";
 var MAX_LAZY_LOAD_RETRIES = 3;
 var LAZY_LOAD_RETRY_INTERVAL_MS = 1e3;
 
@@ -1892,6 +1891,11 @@ var parsePropertyValue = (propValue, propType, isFormAssociated) => {
     return propValue;
   }
   if (propValue != null && !isComplexType(propValue)) {
+    if (propType & 4 /* Boolean */) {
+      {
+        return propValue === "false" ? false : propValue === "" || !!propValue;
+      }
+    }
     if (propType & 2 /* Number */) {
       return typeof propValue === "string" ? parseFloat(propValue) : typeof propValue === "number" ? propValue : NaN;
     }
@@ -1953,28 +1957,7 @@ var setAccessor = (elm, memberName, oldValue, newValue, isSvg, flags, initialRen
       classList.remove(...removedClasses);
       classList.add(...newClasses.filter((c) => c && !oldClasses.includes(c)));
     }
-  } else if (memberName === "style") {
-    {
-      for (const prop in oldValue) {
-        if (!newValue || newValue[prop] == null) {
-          {
-            elm.style[prop] = "";
-          }
-        }
-      }
-    }
-    for (const prop in newValue) {
-      if (!oldValue || newValue[prop] !== oldValue[prop]) {
-        {
-          elm.style[prop] = newValue[prop];
-        }
-      }
-    }
-  } else if (memberName === "key") ; else if (memberName === "ref") {
-    if (newValue) {
-      queueRefAttachment(newValue, elm);
-    }
-  } else if ((!isProp ) && memberName[0] === "o" && memberName[1] === "n") {
+  } else if (memberName === "key") ; else if ((!isProp ) && memberName[0] === "o" && memberName[1] === "n") {
     if (memberName[2] === "-") {
       memberName = memberName.slice(3);
     } else if (isMemberInElement(win, ln)) {
@@ -2043,26 +2026,15 @@ var setAccessor = (elm, memberName, oldValue, newValue, isSvg, flags, initialRen
       } catch (e) {
       }
     }
-    let xlink = false;
-    {
-      if (ln !== (ln = ln.replace(/^xlink\:?/, ""))) {
-        memberName = ln;
-        xlink = true;
-      }
-    }
     if (newValue == null || newValue === false) {
       if (newValue !== false || elm.getAttribute(memberName) === "" || flags & 4 /* isHost */ && !isEnumeratedAttribute(memberName)) {
-        if (xlink) {
-          elm.removeAttributeNS(XLINK_NS, memberName);
-        } else {
+        {
           elm.removeAttribute(memberName);
         }
       }
     } else if ((!isProp || flags & 4 /* isHost */ || isSvg) && !isComplex && elm.nodeType === 1 /* ElementNode */) {
       newValue = newValue === true ? "" : newValue;
-      if (xlink) {
-        elm.setAttributeNS(XLINK_NS, memberName, newValue);
-      } else {
+      {
         elm.setAttribute(memberName, newValue);
       }
     }
@@ -2145,8 +2117,6 @@ var useNativeShadowDom = false;
 var checkSlotFallbackVisibility = false;
 var checkSlotRelocate = false;
 var isSvgMode = false;
-var refCallbacksToRemove = [];
-var refCallbacksToAttach = [];
 var createElm = (oldParentVNode, newParentVNode, childIndex) => {
   var _a2;
   const newVNode2 = newParentVNode.$children$[childIndex];
@@ -2288,7 +2258,6 @@ var removeVnodes = (vnodes, startIdx, endIdx) => {
     const vnode = vnodes[index];
     if (vnode) {
       const elm = vnode.$elm$;
-      nullifyVNodeRefs(vnode);
       if (elm) {
         {
           checkSlotFallbackVisibility = true;
@@ -2418,10 +2387,17 @@ var patch = (oldVNode, newVNode2, isInitialRender = false) => {
   const elm = newVNode2.$elm$ = oldVNode.$elm$;
   const oldChildren = oldVNode.$children$;
   const newChildren = newVNode2.$children$;
+  const tag = newVNode2.$tag$;
   const text = newVNode2.$text$;
   let defaultHolder;
   if (text == null) {
     {
+      if (tag === "slot" && !useNativeShadowDom) {
+        if (oldVNode.$name$ !== newVNode2.$name$) {
+          newVNode2.$elm$["s-sn"] = newVNode2.$name$ || "";
+          relocateToHostRoot(newVNode2.$elm$.parentElement);
+        }
+      }
       updateElement(oldVNode, newVNode2, isSvgMode, isInitialRender);
     }
     if (oldChildren !== null && newChildren !== null) {
@@ -2498,27 +2474,6 @@ var markSlotContentForRelocation = (elm) => {
     }
   }
 };
-var nullifyVNodeRefs = (vNode) => {
-  {
-    if (vNode.$attrs$ && vNode.$attrs$.ref) {
-      refCallbacksToRemove.push(() => vNode.$attrs$.ref(null));
-    }
-    vNode.$children$ && vNode.$children$.map(nullifyVNodeRefs);
-  }
-};
-var queueRefAttachment = (refCallback, elm) => {
-  {
-    refCallbacksToAttach.push(() => refCallback(elm));
-  }
-};
-var flushQueuedRefCallbacks = () => {
-  {
-    refCallbacksToRemove.forEach((cb) => cb());
-    refCallbacksToRemove.length = 0;
-    refCallbacksToAttach.forEach((cb) => cb());
-    refCallbacksToAttach.length = 0;
-  }
-};
 var insertBefore = (parent, newNode, reference, isInitialLoad) => {
   {
     if (typeof newNode["s-sn"] === "string") {
@@ -2563,6 +2518,14 @@ var renderVdom = (hostRef, renderFnResults, isInitialLoad = false) => {
   const isHostElement = isHost(renderFnResults);
   const rootVnode = isHostElement ? renderFnResults : h(null, null, renderFnResults);
   hostTagName = hostElm.tagName;
+  if (cmpMeta.$attrsToReflect$) {
+    rootVnode.$attrs$ = rootVnode.$attrs$ || {};
+    cmpMeta.$attrsToReflect$.forEach(([propName, attribute]) => {
+      {
+        rootVnode.$attrs$[attribute] = hostElm[propName];
+      }
+    });
+  }
   if (isInitialLoad && rootVnode.$attrs$) {
     for (const key of Object.keys(rootVnode.$attrs$)) {
       if (hostElm.hasAttribute(key) && !["key", "ref", "style", "class"].includes(key)) {
@@ -2661,7 +2624,6 @@ var renderVdom = (hostRef, renderFnResults, isInitialLoad = false) => {
     }
   }
   contentRef = void 0;
-  flushQueuedRefCallbacks();
 };
 var slotReferenceDebugNode = (slotVNode) => {
   var _a2;
@@ -2722,6 +2684,13 @@ var dispatchHooks = (hostRef, isInitialLoad) => {
       if (hostRef.$deferredConnectedCallback$) {
         hostRef.$deferredConnectedCallback$ = false;
         safeCall(instance, "connectedCallback", void 0, elm);
+      }
+      {
+        hostRef.$flags$ |= 256 /* isListenReady */;
+        if (hostRef.$queuedListeners$) {
+          hostRef.$queuedListeners$.map(([methodName, event]) => safeCall(instance, methodName, event, elm));
+          hostRef.$queuedListeners$ = void 0;
+        }
       }
       if (hostRef.$fetchedCbList$.length) {
         hostRef.$fetchedCbList$.forEach((cb) => cb(elm));
@@ -2828,6 +2797,9 @@ var postUpdateComponent = (hostRef) => {
   } else {
     safeCall(instance, "componentDidUpdate", void 0, elm);
     endPostUpdate();
+  }
+  {
+    hostRef.$onInstanceResolve$(elm);
   }
   {
     if (hostRef.$onRenderResolve$) {
@@ -3128,6 +3100,7 @@ var connectedCallback = (elm) => {
         initializeComponent(elm, hostRef, cmpMeta);
       }
     } else {
+      addHostEventListeners(elm, hostRef, cmpMeta.$listeners$);
       if (hostRef == null ? void 0 : hostRef.$lazyInstance$) {
         fireConnectedCallback(hostRef.$lazyInstance$, elm);
       } else if (hostRef.$flags$ & 1024 /* hasFailedLoad */) {
@@ -3149,6 +3122,32 @@ var setContentReference = (elm) => {
   contentRefElm["s-cn"] = true;
   insertBefore(elm, contentRefElm, elm.firstChild);
 };
+var addHostEventListeners = (elm, hostRef, listeners, attachParentListeners) => {
+  if (listeners && win.document) {
+    listeners.map(([flags, name, method]) => {
+      const target = elm;
+      const handler = hostListenerProxy(hostRef, method);
+      const opts = hostListenerOpts(flags);
+      plt.ael(target, name, handler, opts);
+      (hostRef.$rmListeners$ = hostRef.$rmListeners$ || []).push(() => plt.rel(target, name, handler, opts));
+    });
+  }
+};
+var hostListenerProxy = (hostRef, methodName) => (ev) => {
+  var _a2;
+  try {
+    {
+      if (hostRef.$flags$ & 256 /* isListenReady */) {
+        (_a2 = hostRef.$lazyInstance$) == null ? void 0 : _a2[methodName](ev);
+      } else {
+        (hostRef.$queuedListeners$ = hostRef.$queuedListeners$ || []).push([methodName, ev]);
+      }
+    }
+  } catch (e) {
+    consoleError(e, hostRef.$hostElement$);
+  }
+};
+var hostListenerOpts = (flags) => (flags & 2 /* Capture */) !== 0;
 function transformTag(tag) {
   return tag;
 }
@@ -5150,6 +5149,7 @@ async function hydrateComponent(win2, results, tagName, elm, waitingElements, ab
       if (!hostRef) {
         return;
       }
+      addHostEventListeners(this, hostRef, cmpMeta.$listeners$);
       try {
         connectedCallback(elm);
         const wasAborted = await Promise.race([elm.componentOnReady().then(() => false), aborted.then(() => true)]);
@@ -5410,85 +5410,228 @@ var setScopedSSR = (opts) => {
 var needsScopedSSR = () => scopedSSR;
 var scopedSSR = false;
 
-function format(first, middle, last) {
-    return (first || '') + (middle ? ` ${middle}` : '') + (last ? ` ${last}` : '');
-}
-const parseJSONAttribute = (attribute) => {
-    // Input is object, e.g. { 'aria-label': 'Some label' }
-    if (typeof attribute !== 'string') {
-        return attribute;
-    }
-    return JSON.parse(attribute
-        // Convert single quotes to double quotes except the ones which are escaped by backslash
-        .replace(/\\'/g, '__escaped_single_quote__')
-        .replace(/'/g, '"')
-        .replace(/__escaped_single_quote__/g, "\\'")
-        // Remove string escapes except the ones followed by unicode u0027
-        .replace(/([^\\])\\(?!u0027)/g, '$1')
-        // Wrap keys in double quotes
-        .replace(/[\s"]?([\w-]+)[\s"]?:/g, '"$1":'));
-};
+const badgeCss = () => `:host{display:inline-flex;min-width:16px;height:16px;box-sizing:border-box;align-items:center;justify-content:center;border-radius:var(--ssb-shape-full);padding-inline:4px;background:var(--ssb-m3-error);color:var(--ssb-m3-on-error);font-family:"Roboto", sans-serif;font-size:0.6875rem;line-height:1;font-weight:700;vertical-align:middle}:host([variant=primary]){background:var(--ssb-m3-primary);color:var(--ssb-m3-on-primary)}:host([variant=secondary]){background:var(--ssb-m3-secondary);color:var(--ssb-m3-on-secondary)}:host(.badge--dot){min-width:8px;width:8px;height:8px;padding:0}`;
 
-const isValidAriaKey = (key) => key.startsWith('aria') || key === 'role';
-const isValidAriaValue = (val) => ['string', 'boolean'].includes(typeof val);
-const parseAriaAttributes = (rawAttributes) => rawAttributes ? Object.fromEntries(Object.entries(parseJSONAttribute(rawAttributes)).map(([key, val]) => [key, typeof val === 'boolean' ? `${val}` : val])) : undefined;
-const getAriaAttributes = (selectedAria) => {
-    const aria = parseAriaAttributes(selectedAria);
-    if (typeof aria !== 'object') {
-        console.error('Invalid ARIA attributes: Expected an object');
-        return {};
-    }
-    return Object.entries(aria).reduce((result, [key, val]) => {
-        if (isValidAriaKey(key) && isValidAriaValue(val)) {
-            result[key] = typeof val === 'boolean' ? `${val}` : val;
-        }
-        else {
-            console.error(`Invalid ARIA attribute or value: ${key}`);
-        }
-        return result;
-    }, {});
-};
-
-const myComponentCss = () => `:host{font-family:"Roboto", sans-serif;max-width:1280px;margin:0 auto;padding:2rem;text-align:center}a{font-weight:500;color:var(--ssb-m3-primary);text-decoration:inherit}a:hover{color:var(--ssb-m3-primary-fixed-dim)}button{border:1px solid transparent;border-radius:var(--ssb-shape-full);min-height:40px;padding:10px 24px;font-size:var(--ssb-typography-label-large-font-size);line-height:var(--ssb-typography-label-large-line-height);font-weight:var(--ssb-typography-label-large-font-weight);font-family:inherit;cursor:pointer;transition:background-color 180ms ease, border-color 180ms ease;background-color:var(--ssb-color-primary);color:var(--ssb-color-text-on-primary)}button:hover{background-color:var(--ssb-color-primary-hover);border-color:var(--ssb-m3-outline);color:var(--ssb-color-text-on-primary-hover)}`;
-
-class MyComponent {
+class SsbBadge {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.buttonClick = createEvent(this, "buttonClick");
-        /**
-         * The number of times the button has been clicked.
-         */
-        this.count = 0;
-    }
-    _onClick() {
-        this.buttonClick.emit();
-        this.count++;
+        this.variant = 'error';
+        this.dot = false;
+        this.value = '';
+        this.max = 99;
+        this.ariaLabel = '';
     }
     getText() {
-        return format(this.first, this.middle, this.last);
+        if (this.dot)
+            return '';
+        const numericValue = typeof this.value === 'number' ? this.value : Number(this.value);
+        if (this.value !== '' && Number.isFinite(numericValue) && numericValue > this.max)
+            return `${this.max}+`;
+        return String(this.value);
     }
     render() {
-        return (hAsync(Host, { key: '4324c7b2e119bf51b464c8f2970f5b2d659f030b' }, hAsync("div", { key: '90188764b88bb8beca6c79351c763f16f4639763' }, hAsync("div", { key: 'e76e1bf1c6ca4e95146c34646bc920a6a424b6ba' }, "Hello World! I'm ", this.getText()), hAsync("br", { key: '4861bc7b32b532ad9aa30a8de89f86ab442acc10' }), hAsync("div", { key: '934cd576ba7168acc1e29c9e981998bd6aa20026' }, hAsync("button", Object.assign({ key: 'f0c509433207540f1502e79faf18e8eef208f273' }, getAriaAttributes(this.aria), { onClick: this._onClick.bind(this) }), "count is ", this.count)))));
+        const text = this.getText();
+        return (hAsync(Host, { key: 'ae0979967680b92f069e0dd9b600ee87c51ae975', class: {
+                'badge--dot': this.dot,
+                'badge--empty': !this.dot && !text,
+            } }, hAsync("span", { key: 'db540b4af1a2bfb88d9d3bf9d11924f28205851d', "aria-label": this.ariaLabel || undefined, role: "status" }, text)));
     }
-    static get style() { return myComponentCss(); }
+    static get style() { return badgeCss(); }
     static get cmpMeta() { return {
         "$flags$": 9,
-        "$tagName$": "my-component",
+        "$tagName$": "ssb-badge",
         "$members$": {
-            "count": [2],
-            "first": [1],
-            "middle": [1],
-            "last": [1],
-            "aria": [1]
+            "variant": [513],
+            "dot": [516],
+            "value": [8],
+            "max": [2],
+            "ariaLabel": [1, "aria-label"]
         },
         "$listeners$": undefined,
         "$lazyBundleId$": "-",
-        "$attrsToReflect$": []
+        "$attrsToReflect$": [["variant", "variant"], ["dot", "dot"]]
+    }; }
+}
+
+const buttonCss = () => `:host{display:inline-block;font-family:"Roboto", sans-serif}button{min-height:40px;border:1px solid transparent;border-radius:var(--ssb-shape-full);padding:10px 24px;background:var(--ssb-m3-primary);color:var(--ssb-m3-on-primary);font-family:inherit;font-size:var(--ssb-typography-label-large-font-size);line-height:var(--ssb-typography-label-large-line-height);font-weight:var(--ssb-typography-label-large-font-weight);cursor:pointer;transition:background-color 180ms ease, box-shadow 180ms ease}button:hover:not(:disabled){background:var(--ssb-m3-primary-container);color:var(--ssb-m3-on-primary-container)}button:focus-visible{outline:3px solid var(--ssb-m3-secondary-fixed-dim);outline-offset:2px}button:active:not(:disabled){background:var(--ssb-m3-primary-fixed-dim)}button:disabled{background:color-mix(in srgb, var(--ssb-m3-on-surface) 12%, transparent);color:color-mix(in srgb, var(--ssb-m3-on-surface) 38%, transparent);cursor:not-allowed}:host([variant=tonal]) button{background:var(--ssb-m3-secondary-container);color:var(--ssb-m3-on-secondary-container)}:host([variant=outlined]) button{background:transparent;border-color:var(--ssb-m3-outline);color:var(--ssb-m3-primary)}:host([variant=text]) button{background:transparent;color:var(--ssb-m3-primary);padding-inline:12px}:host([selected]) button{box-shadow:inset 0 0 0 2px var(--ssb-m3-primary)}`;
+
+class SsbButton {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.buttonClick = createEvent(this, "buttonClick");
+        this.toggleChange = createEvent(this, "toggleChange");
+        this.variant = 'filled';
+        this.disabled = false;
+        this.toggle = false;
+        this.selected = false;
+        this.type = 'button';
+        this.name = '';
+        this.value = '';
+        this.ariaLabel = '';
+        this.ripple = true;
+    }
+    onClick() {
+        if (this.disabled)
+            return;
+        if (this.toggle) {
+            this.selected = !this.selected;
+            this.toggleChange.emit(this.selected);
+        }
+        this.buttonClick.emit(this.value);
+    }
+    render() {
+        const button = (hAsync("button", { key: 'a2100ff575dfeb327205943c8c582e31fcfa710f', type: this.type, name: this.name || undefined, value: this.value, disabled: this.disabled, "aria-label": this.ariaLabel || undefined, "aria-pressed": this.toggle ? this.selected ? 'true' : 'false' : undefined, onClick: () => this.onClick() }, hAsync("span", { key: 'bc7ebbb29cfe4941f04e5817e86fdb2cc73a3c37', class: "label" }, hAsync("slot", { key: '8646133c085dbc7182970192468d5b40dcaded57' }))));
+        return (hAsync(Host, { key: 'd0085c79b84ba083e123871f72010e8d1de6eab0' }, this.ripple ? hAsync("ssb-ripple", { disabled: this.disabled }, button) : button));
+    }
+    static get style() { return buttonCss(); }
+    static get cmpMeta() { return {
+        "$flags$": 265,
+        "$tagName$": "ssb-button",
+        "$members$": {
+            "variant": [513],
+            "disabled": [516],
+            "toggle": [516],
+            "selected": [1540],
+            "type": [1],
+            "name": [1],
+            "value": [1],
+            "ariaLabel": [1, "aria-label"],
+            "ripple": [4]
+        },
+        "$listeners$": undefined,
+        "$lazyBundleId$": "-",
+        "$attrsToReflect$": [["variant", "variant"], ["disabled", "disabled"], ["toggle", "toggle"], ["selected", "selected"]]
+    }; }
+}
+
+const inputCss = () => `:host{display:block;font-family:"Roboto", sans-serif}.field{display:grid;gap:6px}.control{display:flex;align-items:center;min-height:56px;box-sizing:border-box;border:1px solid var(--ssb-m3-outline);border-radius:var(--ssb-shape-extra-small);background:var(--ssb-m3-surface-container-highest);color:var(--ssb-m3-on-surface)}.control:focus-within{border:2px solid var(--ssb-m3-primary)}.control--invalid{border-color:var(--ssb-m3-error)}input{min-width:0;flex:1;height:54px;box-sizing:border-box;border:0;outline:0;background:transparent;color:inherit;padding:0 16px;font-family:inherit;font-size:var(--ssb-typography-body-medium-font-size);line-height:var(--ssb-typography-body-medium-line-height)}input::placeholder{color:var(--ssb-m3-on-surface-variant)}input:disabled{color:color-mix(in srgb, var(--ssb-m3-on-surface) 38%, transparent);cursor:not-allowed}.supporting{color:var(--ssb-m3-on-surface-variant);font-size:0.75rem;line-height:1rem;padding-inline:16px}.supporting--invalid{color:var(--ssb-m3-error)}`;
+
+class SsbInput {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.valueChange = createEvent(this, "valueChange");
+        this.fieldId = '';
+        this.name = '';
+        this.value = '';
+        this.type = 'text';
+        this.placeholder = '';
+        this.supportingText = '';
+        this.disabled = false;
+        this.readonly = false;
+        this.required = false;
+        this.invalid = false;
+    }
+    async getValue() {
+        return this.value;
+    }
+    async setValue(value) {
+        this.value = value;
+    }
+    onInput(event) {
+        const value = event.target.value;
+        this.value = value;
+        this.valueChange.emit(value);
+    }
+    render() {
+        const supportingId = this.fieldId ? `${this.fieldId}-supporting` : undefined;
+        return (hAsync(Host, { key: 'bb1375727ae3aaa6d6bd65f895721dcef9071f81' }, hAsync("div", { key: 'a987d87c023f33b5ae295e0e5c18b47d715c5b2b', class: "field" }, hAsync("div", { key: '260d17de393936e4673ae628b3575cc78656c565', class: { 'control': true, 'control--invalid': this.invalid } }, hAsync("slot", { key: 'e62443f4ff22ed66a14fd48319633f9530ca295d', name: "prefix" }), hAsync("input", { key: '6224a89cbb8a8b0a36d434f245fc0a21ee076600', id: this.fieldId || undefined, name: this.name || undefined, type: this.type, value: this.value, placeholder: this.placeholder || undefined, disabled: this.disabled, readonly: this.readonly, required: this.required, "aria-invalid": this.invalid ? 'true' : 'false', "aria-describedby": supportingId, onInput: (event) => this.onInput(event) }), hAsync("slot", { key: '4d95feb8773f94fb028dfee6d1e9a6ec3bcd7eb8', name: "suffix" })), this.supportingText && (hAsync("span", { key: '9db56799f99769473d3ec2287067016a58f2a7d0', id: supportingId, class: { 'supporting': true, 'supporting--invalid': this.invalid } }, this.supportingText)))));
+    }
+    static get style() { return inputCss(); }
+    static get cmpMeta() { return {
+        "$flags$": 260,
+        "$tagName$": "ssb-input",
+        "$members$": {
+            "fieldId": [513, "field-id"],
+            "name": [1],
+            "value": [1537],
+            "type": [1],
+            "placeholder": [1],
+            "supportingText": [1, "supporting-text"],
+            "disabled": [516],
+            "readonly": [516],
+            "required": [516],
+            "invalid": [516],
+            "getValue": [64],
+            "setValue": [64]
+        },
+        "$listeners$": undefined,
+        "$lazyBundleId$": "-",
+        "$attrsToReflect$": [["fieldId", "field-id"], ["value", "value"], ["disabled", "disabled"], ["readonly", "readonly"], ["required", "required"], ["invalid", "invalid"]]
+    }; }
+}
+
+const labelCss = () => `:host{display:inline-block;font-family:"Roboto", sans-serif}label{color:var(--ssb-m3-on-surface);font-size:var(--ssb-typography-body-medium-font-size);line-height:var(--ssb-typography-body-medium-line-height);font-weight:500}.required{color:var(--ssb-m3-error);margin-left:2px}`;
+
+class SsbLabel {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.htmlFor = '';
+        this.required = false;
+    }
+    render() {
+        return (hAsync(Host, { key: '291a90c01ca4172ac52f2d6c3ab6b8ca8560003c' }, hAsync("label", { key: 'fa9c851640ef337fade5e873f15e8ecc5ad849bf', htmlFor: this.htmlFor || undefined }, hAsync("slot", { key: '3396a13bf4214922d05a5b1d73001cc52946d1b9' }), this.required && hAsync("span", { key: '1776e8c4206b5bc14d2fd75a4747daf67b884928', "aria-hidden": "true", class: "required" }, "*"))));
+    }
+    static get style() { return labelCss(); }
+    static get cmpMeta() { return {
+        "$flags$": 260,
+        "$tagName$": "ssb-label",
+        "$members$": {
+            "htmlFor": [1, "html-for"],
+            "required": [516]
+        },
+        "$listeners$": undefined,
+        "$lazyBundleId$": "-",
+        "$attrsToReflect$": [["required", "required"]]
+    }; }
+}
+
+const rippleCss = () => `:host{display:inline-block;position:relative;overflow:hidden;border-radius:var(--ssb-shape-full)}.ripple-container{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit}.ripple{position:absolute;display:block;border-radius:50%;background:currentColor;opacity:0.18;transform:scale(0);animation:ripple 500ms ease-out}@keyframes ripple{to{transform:scale(1);opacity:0}}`;
+
+class SsbRipple {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.disabled = false;
+    }
+    onPointerDown(event) {
+        if (this.disabled)
+            return;
+        const container = this.el.shadowRoot.querySelector('.ripple-container');
+        if (!container)
+            return;
+        const rect = container.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 2;
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+        ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+        container.appendChild(ripple);
+    }
+    render() {
+        return (hAsync(Host, { key: '352d2e7e98f08138e9eb960fdeaf716565c8545d' }, hAsync("span", { key: '7141042cce67403e61931882077e386fb3530cbf', class: "ripple-container", "aria-hidden": "true" }), hAsync("slot", { key: 'f74db3313749d44de92255357a2ef33cad12d259' })));
+    }
+    get el() { return getElement(this); }
+    static get style() { return rippleCss(); }
+    static get cmpMeta() { return {
+        "$flags$": 265,
+        "$tagName$": "ssb-ripple",
+        "$members$": {
+            "disabled": [516]
+        },
+        "$listeners$": [[1, "pointerdown", "onPointerDown"]],
+        "$lazyBundleId$": "-",
+        "$attrsToReflect$": [["disabled", "disabled"]]
     }; }
 }
 
 registerComponents([
-  MyComponent,
+  SsbBadge,
+  SsbButton,
+  SsbInput,
+  SsbLabel,
+  SsbRipple,
 ]);
 
 exports.hydrateApp = hydrateApp;

@@ -8,20 +8,18 @@ import { Components } from '@stencil-storybook-boilerplate/core';
 
 
 @ProxyCmp({
-  inputs: ['aria', 'count', 'first', 'last', 'middle']
+  inputs: ['ariaLabel', 'dot', 'max', 'value', 'variant']
 })
 @Component({
-  selector: 'my-component',
+  selector: 'ssb-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['aria', 'count', { name: 'first', required: true }, 'last', 'middle'],
-  outputs: ['buttonClick'],
+  inputs: ['ariaLabel', 'dot', 'max', 'value', 'variant'],
   standalone: false
 })
-export class MyComponent {
-  protected el: HTMLMyComponentElement;
-  @Output() buttonClick = new EventEmitter<MyComponentCustomEvent<any>>();
+export class SsbBadge {
+  protected el: HTMLSsbBadgeElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -29,13 +27,116 @@ export class MyComponent {
 }
 
 
-import type { MyComponentCustomEvent } from '@stencil-storybook-boilerplate/core';
+export declare interface SsbBadge extends Components.SsbBadge {}
 
-export declare interface MyComponent extends Components.MyComponent {
-  /**
-   * Emitted when button is clicked.
-   */
-  buttonClick: EventEmitter<MyComponentCustomEvent<any>>;
+
+@ProxyCmp({
+  inputs: ['ariaLabel', 'disabled', 'name', 'ripple', 'selected', 'toggle', 'type', 'value', 'variant']
+})
+@Component({
+  selector: 'ssb-button',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['ariaLabel', 'disabled', 'name', 'ripple', 'selected', 'toggle', 'type', 'value', 'variant'],
+  outputs: ['buttonClick', 'toggleChange'],
+  standalone: false
+})
+export class SsbButton {
+  protected el: HTMLSsbButtonElement;
+  @Output() buttonClick = new EventEmitter<SsbButtonCustomEvent<string>>();
+  @Output() toggleChange = new EventEmitter<SsbButtonCustomEvent<boolean>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
 }
+
+
+import type { SsbButtonCustomEvent } from '@stencil-storybook-boilerplate/core';
+
+export declare interface SsbButton extends Components.SsbButton {
+
+  buttonClick: EventEmitter<SsbButtonCustomEvent<string>>;
+
+  toggleChange: EventEmitter<SsbButtonCustomEvent<boolean>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['disabled', 'fieldId', 'invalid', 'name', 'placeholder', 'readonly', 'required', 'supportingText', 'type', 'value'],
+  methods: ['getValue', 'setValue']
+})
+@Component({
+  selector: 'ssb-input',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['disabled', 'fieldId', 'invalid', 'name', 'placeholder', 'readonly', 'required', 'supportingText', 'type', 'value'],
+  outputs: ['valueChange'],
+  standalone: false
+})
+export class SsbInput {
+  protected el: HTMLSsbInputElement;
+  @Output() valueChange = new EventEmitter<SsbInputCustomEvent<string>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { SsbInputCustomEvent } from '@stencil-storybook-boilerplate/core';
+
+export declare interface SsbInput extends Components.SsbInput {
+
+  valueChange: EventEmitter<SsbInputCustomEvent<string>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['htmlFor', 'required']
+})
+@Component({
+  selector: 'ssb-label',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['htmlFor', 'required'],
+  standalone: false
+})
+export class SsbLabel {
+  protected el: HTMLSsbLabelElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SsbLabel extends Components.SsbLabel {}
+
+
+@ProxyCmp({
+  inputs: ['disabled']
+})
+@Component({
+  selector: 'ssb-ripple',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['disabled'],
+  standalone: false
+})
+export class SsbRipple {
+  protected el: HTMLSsbRippleElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+export declare interface SsbRipple extends Components.SsbRipple {}
 
 

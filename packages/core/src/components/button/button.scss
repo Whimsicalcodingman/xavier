@@ -1,0 +1,60 @@
+:host {
+  display: inline-block;
+  font-family: 'Roboto', sans-serif;
+}
+
+button {
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: var(--ssb-shape-full);
+  padding: 10px 24px;
+  background: var(--ssb-m3-primary);
+  color: var(--ssb-m3-on-primary);
+  font-family: inherit;
+  font-size: var(--ssb-typography-label-large-font-size);
+  line-height: var(--ssb-typography-label-large-line-height);
+  font-weight: var(--ssb-typography-label-large-font-weight);
+  cursor: pointer;
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--ssb-m3-primary-container);
+  color: var(--ssb-m3-on-primary-container);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--ssb-m3-secondary-fixed-dim);
+  outline-offset: 2px;
+}
+
+button:active:not(:disabled) {
+  background: var(--ssb-m3-primary-fixed-dim);
+}
+
+button:disabled {
+  background: color-mix(in srgb, var(--ssb-m3-on-surface) 12%, transparent);
+  color: color-mix(in srgb, var(--ssb-m3-on-surface) 38%, transparent);
+  cursor: not-allowed;
+}
+
+:host([variant='tonal']) button {
+  background: var(--ssb-m3-secondary-container);
+  color: var(--ssb-m3-on-secondary-container);
+}
+
+:host([variant='outlined']) button {
+  background: transparent;
+  border-color: var(--ssb-m3-outline);
+  color: var(--ssb-m3-primary);
+}
+
+:host([variant='text']) button {
+  background: transparent;
+  color: var(--ssb-m3-primary);
+  padding-inline: 12px;
+}
+
+:host([selected]) button {
+  box-shadow: inset 0 0 0 2px var(--ssb-m3-primary);
+}

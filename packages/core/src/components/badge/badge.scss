@@ -1,0 +1,34 @@
+:host {
+  display: inline-flex;
+  min-width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ssb-shape-full);
+  padding-inline: 4px;
+  background: var(--ssb-m3-error);
+  color: var(--ssb-m3-on-error);
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.6875rem;
+  line-height: 1;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+:host([variant='primary']) {
+  background: var(--ssb-m3-primary);
+  color: var(--ssb-m3-on-primary);
+}
+
+:host([variant='secondary']) {
+  background: var(--ssb-m3-secondary);
+  color: var(--ssb-m3-on-secondary);
+}
+
+:host(.badge--dot) {
+  min-width: 8px;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+}

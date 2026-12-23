@@ -6,4 +6,8 @@
 /* eslint-disable */
 import type { SerializeShadowRootOptions } from '@stencil/react-output-target/ssr';
 export const serializeShadowRoot: SerializeShadowRootOptions = { default: "declarative-shadow-dom" };
-export { MyComponent } from './my-component.server.js';
+export { SsbBadge } from './ssb-badge.server.js';
+export { SsbButton } from './ssb-button.server.js';
+export { SsbInput } from './ssb-input.server.js';
+export { SsbLabel } from './ssb-label.server.js';
+export { SsbRipple } from './ssb-ripple.server.js';

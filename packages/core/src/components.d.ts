@@ -5,107 +5,380 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { SelectedAriaAttributes } from "./types";
-export { SelectedAriaAttributes } from "./types";
+import { SsbBadgeVariant } from "./components/badge/badge";
+import { SsbButtonVariant } from "./components/button/button";
+export { SsbBadgeVariant } from "./components/badge/badge";
+export { SsbButtonVariant } from "./components/button/button";
 export namespace Components {
-    interface MyComponent {
+    interface SsbBadge {
         /**
-          * The aria property
+          * @default ''
          */
-        "aria"?: SelectedAriaAttributes<MyComponentAriaAttribute>;
+        "ariaLabel": string;
         /**
-          * The number of times the button has been clicked.
-          * @default 0
+          * @default false
          */
-        "count": number;
+        "dot": boolean;
         /**
-          * The first name
+          * @default 99
          */
-        "first": string;
+        "max": number;
         /**
-          * The last name
+          * @default ''
          */
-        "last": string;
+        "value": number | string;
         /**
-          * The middle name
+          * @default 'error'
          */
-        "middle": string;
+        "variant": SsbBadgeVariant;
+    }
+    interface SsbButton {
+        /**
+          * @default ''
+         */
+        "ariaLabel": string;
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * @default ''
+         */
+        "name": string;
+        /**
+          * @default true
+         */
+        "ripple": boolean;
+        /**
+          * @default false
+         */
+        "selected": boolean;
+        /**
+          * @default false
+         */
+        "toggle": boolean;
+        /**
+          * @default 'button'
+         */
+        "type": 'button' | 'submit' | 'reset';
+        /**
+          * @default ''
+         */
+        "value": string;
+        /**
+          * @default 'filled'
+         */
+        "variant": SsbButtonVariant;
+    }
+    interface SsbInput {
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * @default ''
+         */
+        "fieldId": string;
+        "getValue": () => Promise<string>;
+        /**
+          * @default false
+         */
+        "invalid": boolean;
+        /**
+          * @default ''
+         */
+        "name": string;
+        /**
+          * @default ''
+         */
+        "placeholder": string;
+        /**
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * @default false
+         */
+        "required": boolean;
+        "setValue": (value: string) => Promise<void>;
+        /**
+          * @default ''
+         */
+        "supportingText": string;
+        /**
+          * @default 'text'
+         */
+        "type": 'text' | 'email' | 'password' | 'search' | 'tel' | 'url';
+        /**
+          * @default ''
+         */
+        "value": string;
+    }
+    interface SsbLabel {
+        /**
+          * @default ''
+         */
+        "htmlFor": string;
+        /**
+          * @default false
+         */
+        "required": boolean;
+    }
+    interface SsbRipple {
+        /**
+          * @default false
+         */
+        "disabled": boolean;
     }
 }
-export interface MyComponentCustomEvent<T> extends CustomEvent<T> {
+export interface SsbButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMyComponentElement;
+    target: HTMLSsbButtonElement;
+}
+export interface SsbInputCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSsbInputElement;
 }
 declare global {
-    interface HTMLMyComponentElementEventMap {
-        "buttonClick": any;
+    interface HTMLSsbBadgeElement extends Components.SsbBadge, HTMLStencilElement {
     }
-    interface HTMLMyComponentElement extends Components.MyComponent, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMyComponentElementEventMap>(type: K, listener: (this: HTMLMyComponentElement, ev: MyComponentCustomEvent<HTMLMyComponentElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    var HTMLSsbBadgeElement: {
+        prototype: HTMLSsbBadgeElement;
+        new (): HTMLSsbBadgeElement;
+    };
+    interface HTMLSsbButtonElementEventMap {
+        "buttonClick": string;
+        "toggleChange": boolean;
+    }
+    interface HTMLSsbButtonElement extends Components.SsbButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSsbButtonElementEventMap>(type: K, listener: (this: HTMLSsbButtonElement, ev: SsbButtonCustomEvent<HTMLSsbButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMyComponentElementEventMap>(type: K, listener: (this: HTMLMyComponentElement, ev: MyComponentCustomEvent<HTMLMyComponentElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSsbButtonElementEventMap>(type: K, listener: (this: HTMLSsbButtonElement, ev: SsbButtonCustomEvent<HTMLSsbButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMyComponentElement: {
-        prototype: HTMLMyComponentElement;
-        new (): HTMLMyComponentElement;
+    var HTMLSsbButtonElement: {
+        prototype: HTMLSsbButtonElement;
+        new (): HTMLSsbButtonElement;
+    };
+    interface HTMLSsbInputElementEventMap {
+        "valueChange": string;
+    }
+    interface HTMLSsbInputElement extends Components.SsbInput, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSsbInputElementEventMap>(type: K, listener: (this: HTMLSsbInputElement, ev: SsbInputCustomEvent<HTMLSsbInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSsbInputElementEventMap>(type: K, listener: (this: HTMLSsbInputElement, ev: SsbInputCustomEvent<HTMLSsbInputElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSsbInputElement: {
+        prototype: HTMLSsbInputElement;
+        new (): HTMLSsbInputElement;
+    };
+    interface HTMLSsbLabelElement extends Components.SsbLabel, HTMLStencilElement {
+    }
+    var HTMLSsbLabelElement: {
+        prototype: HTMLSsbLabelElement;
+        new (): HTMLSsbLabelElement;
+    };
+    interface HTMLSsbRippleElement extends Components.SsbRipple, HTMLStencilElement {
+    }
+    var HTMLSsbRippleElement: {
+        prototype: HTMLSsbRippleElement;
+        new (): HTMLSsbRippleElement;
     };
     interface HTMLElementTagNameMap {
-        "my-component": HTMLMyComponentElement;
+        "ssb-badge": HTMLSsbBadgeElement;
+        "ssb-button": HTMLSsbButtonElement;
+        "ssb-input": HTMLSsbInputElement;
+        "ssb-label": HTMLSsbLabelElement;
+        "ssb-ripple": HTMLSsbRippleElement;
     }
 }
 declare namespace LocalJSX {
-    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
-
-    interface MyComponent {
+    interface SsbBadge {
         /**
-          * The aria property
+          * @default ''
          */
-        "aria"?: SelectedAriaAttributes<MyComponentAriaAttribute>;
+        "ariaLabel"?: string;
         /**
-          * The number of times the button has been clicked.
-          * @default 0
+          * @default false
          */
-        "count"?: number;
+        "dot"?: boolean;
         /**
-          * The first name
+          * @default 99
          */
-        "first": string;
+        "max"?: number;
         /**
-          * The last name
+          * @default ''
          */
-        "last"?: string;
+        "value"?: number | string;
         /**
-          * The middle name
+          * @default 'error'
          */
-        "middle"?: string;
+        "variant"?: SsbBadgeVariant;
+    }
+    interface SsbButton {
         /**
-          * Emitted when button is clicked.
+          * @default ''
          */
-        "onButtonClick"?: (event: MyComponentCustomEvent<any>) => void;
+        "ariaLabel"?: string;
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * @default ''
+         */
+        "name"?: string;
+        "onButtonClick"?: (event: SsbButtonCustomEvent<string>) => void;
+        "onToggleChange"?: (event: SsbButtonCustomEvent<boolean>) => void;
+        /**
+          * @default true
+         */
+        "ripple"?: boolean;
+        /**
+          * @default false
+         */
+        "selected"?: boolean;
+        /**
+          * @default false
+         */
+        "toggle"?: boolean;
+        /**
+          * @default 'button'
+         */
+        "type"?: 'button' | 'submit' | 'reset';
+        /**
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * @default 'filled'
+         */
+        "variant"?: SsbButtonVariant;
+    }
+    interface SsbInput {
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * @default ''
+         */
+        "fieldId"?: string;
+        /**
+          * @default false
+         */
+        "invalid"?: boolean;
+        /**
+          * @default ''
+         */
+        "name"?: string;
+        "onValueChange"?: (event: SsbInputCustomEvent<string>) => void;
+        /**
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * @default ''
+         */
+        "supportingText"?: string;
+        /**
+          * @default 'text'
+         */
+        "type"?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url';
+        /**
+          * @default ''
+         */
+        "value"?: string;
+    }
+    interface SsbLabel {
+        /**
+          * @default ''
+         */
+        "htmlFor"?: string;
+        /**
+          * @default false
+         */
+        "required"?: boolean;
+    }
+    interface SsbRipple {
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
     }
 
-    interface MyComponentAttributes {
-        "count": number;
-        "first": string;
-        "middle": string;
-        "last": string;
-        "aria": SelectedAriaAttributes<MyComponentAriaAttribute>;
+    interface SsbBadgeAttributes {
+        "variant": SsbBadgeVariant;
+        "dot": boolean;
+        "value": string;
+        "max": number;
+        "ariaLabel": string;
+    }
+    interface SsbButtonAttributes {
+        "variant": SsbButtonVariant;
+        "disabled": boolean;
+        "toggle": boolean;
+        "selected": boolean;
+        "type": 'button' | 'submit' | 'reset';
+        "name": string;
+        "value": string;
+        "ariaLabel": string;
+        "ripple": boolean;
+    }
+    interface SsbInputAttributes {
+        "fieldId": string;
+        "name": string;
+        "value": string;
+        "type": 'text' | 'email' | 'password' | 'search' | 'tel' | 'url';
+        "placeholder": string;
+        "supportingText": string;
+        "disabled": boolean;
+        "readonly": boolean;
+        "required": boolean;
+        "invalid": boolean;
+    }
+    interface SsbLabelAttributes {
+        "htmlFor": string;
+        "required": boolean;
+    }
+    interface SsbRippleAttributes {
+        "disabled": boolean;
     }
 
     interface IntrinsicElements {
-        "my-component": Omit<MyComponent, keyof MyComponentAttributes> & { [K in keyof MyComponent & keyof MyComponentAttributes]?: MyComponent[K] } & { [K in keyof MyComponent & keyof MyComponentAttributes as `attr:${K}`]?: MyComponentAttributes[K] } & { [K in keyof MyComponent & keyof MyComponentAttributes as `prop:${K}`]?: MyComponent[K] } & OneOf<"first", MyComponent["first"], MyComponentAttributes["first"]>;
+        "ssb-badge": Omit<SsbBadge, keyof SsbBadgeAttributes> & { [K in keyof SsbBadge & keyof SsbBadgeAttributes]?: SsbBadge[K] } & { [K in keyof SsbBadge & keyof SsbBadgeAttributes as `attr:${K}`]?: SsbBadgeAttributes[K] } & { [K in keyof SsbBadge & keyof SsbBadgeAttributes as `prop:${K}`]?: SsbBadge[K] };
+        "ssb-button": Omit<SsbButton, keyof SsbButtonAttributes> & { [K in keyof SsbButton & keyof SsbButtonAttributes]?: SsbButton[K] } & { [K in keyof SsbButton & keyof SsbButtonAttributes as `attr:${K}`]?: SsbButtonAttributes[K] } & { [K in keyof SsbButton & keyof SsbButtonAttributes as `prop:${K}`]?: SsbButton[K] };
+        "ssb-input": Omit<SsbInput, keyof SsbInputAttributes> & { [K in keyof SsbInput & keyof SsbInputAttributes]?: SsbInput[K] } & { [K in keyof SsbInput & keyof SsbInputAttributes as `attr:${K}`]?: SsbInputAttributes[K] } & { [K in keyof SsbInput & keyof SsbInputAttributes as `prop:${K}`]?: SsbInput[K] };
+        "ssb-label": Omit<SsbLabel, keyof SsbLabelAttributes> & { [K in keyof SsbLabel & keyof SsbLabelAttributes]?: SsbLabel[K] } & { [K in keyof SsbLabel & keyof SsbLabelAttributes as `attr:${K}`]?: SsbLabelAttributes[K] } & { [K in keyof SsbLabel & keyof SsbLabelAttributes as `prop:${K}`]?: SsbLabel[K] };
+        "ssb-ripple": Omit<SsbRipple, keyof SsbRippleAttributes> & { [K in keyof SsbRipple & keyof SsbRippleAttributes]?: SsbRipple[K] } & { [K in keyof SsbRipple & keyof SsbRippleAttributes as `attr:${K}`]?: SsbRippleAttributes[K] } & { [K in keyof SsbRipple & keyof SsbRippleAttributes as `prop:${K}`]?: SsbRipple[K] };
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "my-component": LocalJSX.IntrinsicElements["my-component"] & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
+            "ssb-badge": LocalJSX.IntrinsicElements["ssb-badge"] & JSXBase.HTMLAttributes<HTMLSsbBadgeElement>;
+            "ssb-button": LocalJSX.IntrinsicElements["ssb-button"] & JSXBase.HTMLAttributes<HTMLSsbButtonElement>;
+            "ssb-input": LocalJSX.IntrinsicElements["ssb-input"] & JSXBase.HTMLAttributes<HTMLSsbInputElement>;
+            "ssb-label": LocalJSX.IntrinsicElements["ssb-label"] & JSXBase.HTMLAttributes<HTMLSsbLabelElement>;
+            "ssb-ripple": LocalJSX.IntrinsicElements["ssb-ripple"] & JSXBase.HTMLAttributes<HTMLSsbRippleElement>;
         }
     }
 }

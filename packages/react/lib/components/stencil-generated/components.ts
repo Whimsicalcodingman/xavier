@@ -4,4 +4,8 @@
  */
 
 /* eslint-disable */
-export { MyComponent } from './my-component.js';
+export { SsbBadge } from './ssb-badge.js';
+export { SsbButton } from './ssb-button.js';
+export { SsbInput } from './ssb-input.js';
+export { SsbLabel } from './ssb-label.js';
+export { SsbRipple } from './ssb-ripple.js';

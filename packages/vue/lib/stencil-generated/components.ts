@@ -9,15 +9,58 @@ import type { JSX } from '@stencil-storybook-boilerplate/core';
 
 
 
-export const MyComponent: StencilVueComponent<JSX.MyComponent> = /*@__PURE__*/ defineContainer<JSX.MyComponent>('my-component', undefined, [
-  'count',
-  'first',
-  'middle',
-  'last',
-  'aria',
-  'buttonClick'
+export const SsbBadge: StencilVueComponent<JSX.SsbBadge> = /*@__PURE__*/ defineContainer<JSX.SsbBadge>('ssb-badge', undefined, [
+  'variant',
+  'dot',
+  'value',
+  'max',
+  'ariaLabel'
+]);
+
+
+export const SsbButton: StencilVueComponent<JSX.SsbButton> = /*@__PURE__*/ defineContainer<JSX.SsbButton>('ssb-button', undefined, [
+  'variant',
+  'disabled',
+  'toggle',
+  'selected',
+  'type',
+  'name',
+  'value',
+  'ariaLabel',
+  'ripple',
+  'buttonClick',
+  'toggleChange'
 ], [
-  'buttonClick'
+  'buttonClick',
+  'toggleChange'
+]);
+
+
+export const SsbInput: StencilVueComponent<JSX.SsbInput> = /*@__PURE__*/ defineContainer<JSX.SsbInput>('ssb-input', undefined, [
+  'fieldId',
+  'name',
+  'value',
+  'type',
+  'placeholder',
+  'supportingText',
+  'disabled',
+  'readonly',
+  'required',
+  'invalid',
+  'valueChange'
+], [
+  'valueChange'
+]);
+
+
+export const SsbLabel: StencilVueComponent<JSX.SsbLabel> = /*@__PURE__*/ defineContainer<JSX.SsbLabel>('ssb-label', undefined, [
+  'htmlFor',
+  'required'
+]);
+
+
+export const SsbRipple: StencilVueComponent<JSX.SsbRipple> = /*@__PURE__*/ defineContainer<JSX.SsbRipple>('ssb-ripple', undefined, [
+  'disabled'
 ]);
 
 
