@@ -174,7 +174,7 @@ function hydrateFactory($stencilWindow, $stencilHydrateOpts, $stencilHydrateResu
 
 
 const NAMESPACE = 'xavier';
-const BUILD = /* xavier */ { hotModuleReplacement: false, hydratedSelectorName: "hydrated", prop: true, propChangeCallback: false, slotRelocation: true, updatable: true};
+const BUILD = /* xavier */ { hotModuleReplacement: false, hydratedSelectorName: "hydrated", prop: true, slotRelocation: true, updatable: true};
 
 /*
  Stencil Hydrate Platform v4.45.2 | MIT Licensed | https://stenciljs.com
@@ -1775,6 +1775,31 @@ var scopeCss = (cssText, scopeId2, commentOriginalSelector) => {
 var setMode = (handler) => {
 };
 
+// src/runtime/normalize-watchers.ts
+var normalizeWatchers = (raw) => {
+  if (!raw) return void 0;
+  const keys = Object.keys(raw);
+  if (keys.length === 0) return void 0;
+  let hasLegacy = false;
+  for (const propName of keys) {
+    if (hasLegacy) break;
+    for (const h2 of raw[propName]) {
+      if (typeof h2 === "string") {
+        hasLegacy = true;
+        break;
+      }
+    }
+  }
+  if (!hasLegacy) return raw;
+  const out = {};
+  for (const propName of keys) {
+    out[propName] = raw[propName].map(
+      (h2) => typeof h2 === "string" ? { [h2]: 0 } : h2
+    );
+  }
+  return out;
+};
+
 // src/utils/remote-value.ts
 var RemoteValue = class _RemoteValue {
   /**
@@ -1919,9 +1944,9 @@ var createEvent = (ref, name, flags) => {
   return {
     emit: (detail) => {
       return emitEvent(elm, name, {
-        bubbles: false,
-        composed: true,
-        cancelable: true,
+        bubbles: !!(flags & 4 /* Bubbles */),
+        composed: !!(flags & 2 /* Composed */),
+        cancelable: !!(flags & 1 /* Cancellable */),
         detail
       });
     }
@@ -2865,6 +2890,7 @@ var setValue = (ref, propName, newVal, cmpMeta) => {
       `Couldn't find host element for "${cmpMeta.$tagName$}" as it is unknown to this Stencil runtime. This usually happens when integrating a 3rd party Stencil component with another Stencil component or application. Please reach out to the maintainers of the 3rd party Stencil component or report this on the Stencil Discord server (https://chat.stenciljs.com) or comment on this similar [GitHub issue](https://github.com/stenciljs/core/issues/5457).`
     );
   }
+  const elm = hostRef.$hostElement$ ;
   const oldVal = hostRef.$instanceValues$.get(propName);
   const flags = hostRef.$flags$;
   const instance = hostRef.$lazyInstance$ ;
@@ -2875,6 +2901,27 @@ var setValue = (ref, propName, newVal, cmpMeta) => {
   const didValueChange = newVal !== oldVal && !areBothNaN;
   if ((!(flags & 8 /* isConstructingInstance */) || oldVal === void 0) && didValueChange) {
     hostRef.$instanceValues$.set(propName, newVal);
+    if (cmpMeta.$watchers$) {
+      const watchMethods = cmpMeta.$watchers$[propName];
+      if (watchMethods) {
+        watchMethods.map((watcher) => {
+          try {
+            const [[watchMethodName, watcherFlags]] = Object.entries(watcher);
+            if (flags & 128 /* isWatchReady */ || watcherFlags & 1 /* Immediate */) {
+              if (!instance) {
+                hostRef.$fetchedCbList$.push(() => {
+                  hostRef.$lazyInstance$[watchMethodName](newVal, oldVal, propName);
+                });
+              } else {
+                instance[watchMethodName](newVal, oldVal, propName);
+              }
+            }
+          } catch (e) {
+            consoleError(e, elm);
+          }
+        });
+      }
+    }
     if (flags & 2 /* hasRendered */) {
       if (instance.componentShouldUpdate) {
         const shouldUpdate = instance.componentShouldUpdate(newVal, oldVal, propName);
@@ -2904,7 +2951,18 @@ var replayPendingSetterValues = (hostRef, cmpMeta) => {
 var proxyComponent = (Cstr, cmpMeta, flags) => {
   var _a2;
   const prototype = Cstr.prototype;
-  if (cmpMeta.$members$ || BUILD.propChangeCallback) {
+  {
+    {
+      if (Cstr.watchers && !cmpMeta.$watchers$) {
+        cmpMeta.$watchers$ = normalizeWatchers(Cstr.watchers);
+      }
+      if (Cstr.deserializers && !cmpMeta.$deserializers$) {
+        cmpMeta.$deserializers$ = Cstr.deserializers;
+      }
+      if (Cstr.serializers && !cmpMeta.$serializers$) {
+        cmpMeta.$serializers$ = Cstr.serializers;
+      }
+    }
     const members = Object.entries((_a2 = cmpMeta.$members$) != null ? _a2 : {});
     members.map(([memberName, [memberFlags]]) => {
       if ((memberFlags & 31 /* Prop */ || memberFlags & 32 /* State */)) {
@@ -2988,6 +3046,11 @@ var initializeComponent = async (elm, hostRef, cmpMeta, hmrVersionId) => {
           throw new Error(`Constructor for "${cmpMeta.$tagName$}#${hostRef.$modeName$}" was not found`);
         }
         if (!Cstr.isProxied) {
+          {
+            cmpMeta.$watchers$ = normalizeWatchers(Cstr.watchers);
+            cmpMeta.$serializers$ = Cstr.serializers;
+            cmpMeta.$deserializers$ = Cstr.deserializers;
+          }
           proxyComponent(Cstr, cmpMeta);
           Cstr.isProxied = true;
         }
@@ -3003,6 +3066,9 @@ var initializeComponent = async (elm, hostRef, cmpMeta, hmrVersionId) => {
         {
           hostRef.$flags$ &= -9 /* isConstructingInstance */;
           replayPendingSetterValues(hostRef, cmpMeta);
+        }
+        {
+          hostRef.$flags$ |= 128 /* isWatchReady */;
         }
         endNewInstance();
         const needsDeferredCallback = cmpMeta.$flags$ & 4 /* hasSlotRelocation */;
@@ -5460,8 +5526,8 @@ const buttonCss = () => `:host{display:inline-block;font-family:"Roboto", sans-s
 class XavierButton {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.buttonClick = createEvent(this, "buttonClick");
-        this.toggleChange = createEvent(this, "toggleChange");
+        this.buttonClick = createEvent(this, "buttonClick", 3);
+        this.toggleChange = createEvent(this, "toggleChange", 3);
         this.variant = 'filled';
         this.disabled = false;
         this.toggle = false;
@@ -5552,12 +5618,159 @@ class XavierChip {
     }; }
 }
 
+const dialogCss = () => `:host{font-family:"Roboto", sans-serif}dialog{width:min(560px, 100vw - 48px);max-width:none;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow:visible;border:0;padding:0;background:transparent;color:var(--xa-m3-on-surface)}dialog::backdrop{background:color-mix(in srgb, var(--xa-m3-scrim) 32%, transparent)}.header{display:grid;grid-template-columns:auto minmax(0, 1fr) auto;align-items:center;gap:16px}.leading,.header-actions{display:flex;align-items:center;gap:8px}.header-actions{justify-content:flex-end}.surface{display:grid;gap:16px;box-sizing:border-box;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow:auto;border-radius:var(--xa-shape-extra-large);padding:24px;background:var(--xa-m3-surface-container-high);box-shadow:0 6px 10px color-mix(in srgb, var(--xa-m3-shadow) 30%, transparent), 0 1px 18px color-mix(in srgb, var(--xa-m3-shadow) 15%, transparent)}h2{margin:0;color:var(--xa-m3-on-surface);font-size:var(--xa-typography-headline-medium-font-size);line-height:var(--xa-typography-headline-medium-line-height);font-weight:var(--xa-typography-headline-medium-font-weight)}.content{color:var(--xa-m3-on-surface);font-size:var(--xa-typography-body-medium-font-size);line-height:var(--xa-typography-body-medium-line-height)}.actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}:host([variant=fullscreen]) dialog{width:100vw;height:100vh;max-height:none;margin:0}:host([variant=fullscreen]) .surface{width:100%;height:100%;max-height:none;grid-template-rows:auto minmax(0, 1fr) auto;overflow:hidden;border-radius:0;padding:16px 24px}:host([variant=fullscreen]) .content{overflow:auto}@supports (height: 100dvh){:host([variant=fullscreen]) dialog,:host([variant=fullscreen]) .surface{height:100dvh}}`;
+
+/**
+ * @slot title - Dialog title; used as its accessible name unless aria-label is set.
+ * @slot leading - Leading control, such as a close button.
+ * @slot header-actions - Actions displayed at the end of the header.
+ * @slot - Main dialog content.
+ * @slot actions - Dialog action controls, typically xa-button components.
+ */
+class XavierDialog {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.dialogClose = createEvent(this, "dialogClose", 7);
+        /** Dialog presentation. */
+        this.variant = 'standard';
+        /** Whether the modal dialog is open. Use the methods for imperative control. */
+        this.open = false;
+        /** Whether Escape and clicking the scrim can dismiss the dialog. */
+        this.dismissible = true;
+        /** Accessible name used when no title is provided. */
+        this.ariaLabel = '';
+    }
+    componentDidLoad() {
+        this.syncOpenState();
+    }
+    onOpenChange() {
+        this.syncOpenState();
+    }
+    /**
+     * Opens the dialog modally and synchronizes the `open` property.
+     */
+    async showModal() {
+        this.open = true;
+        this.syncOpenState();
+    }
+    /**
+     * Closes the dialog and optionally sets its return value.
+     */
+    async close(returnValue) {
+        const dialog = this.getDialog();
+        if (dialog === null || dialog === void 0 ? void 0 : dialog.open) {
+            dialog.close(returnValue);
+        }
+        this.open = false;
+    }
+    getDialog() {
+        var _a, _b;
+        return (_b = (_a = this.host.shadowRoot) === null || _a === void 0 ? void 0 : _a.querySelector('dialog')) !== null && _b !== void 0 ? _b : null;
+    }
+    syncOpenState() {
+        const dialog = this.getDialog();
+        if (!dialog)
+            return;
+        if (this.open && !dialog.open) {
+            dialog.showModal();
+        }
+        else if (!this.open && dialog.open) {
+            dialog.close();
+        }
+    }
+    onCancel(event) {
+        if (!this.dismissible)
+            event.preventDefault();
+    }
+    onDialogClick(event) {
+        if (this.dismissible && event.target === this.getDialog()) {
+            void this.close();
+        }
+    }
+    onClose() {
+        var _a;
+        const dialog = this.getDialog();
+        this.open = false;
+        this.dialogClose.emit((_a = dialog === null || dialog === void 0 ? void 0 : dialog.returnValue) !== null && _a !== void 0 ? _a : '');
+    }
+    render() {
+        return (hAsync("dialog", { key: '726c914e3e491cb7a79fa7534473e3b8c94a7185', "aria-label": this.ariaLabel || undefined, "aria-labelledby": this.ariaLabel ? undefined : 'dialog-title', "aria-modal": "true", onCancel: (event) => this.onCancel(event), onClick: (event) => this.onDialogClick(event), onClose: () => this.onClose() }, hAsync("div", { key: '321cbba259700d9f7609706bf9ee3a1627a1d7dc', class: "surface" }, hAsync("div", { key: '0dc55ba5a7aca2bc5e4b4639618c2cfcacceabc2', class: "header" }, hAsync("div", { key: '9e61acc94d6c9bd1b038ab1a96d77141b31e34c8', class: "leading" }, hAsync("slot", { key: '96ffccf7007b66a56a3dde0a61f1c12fe0bcd8b2', name: "leading" })), hAsync("h2", { key: '98165cc555e776f0fe3c8ec90f5c157d16b896d7', id: "dialog-title" }, hAsync("slot", { key: 'b75b88ac2194e7862d99c86a58d49e2272e44747', name: "title" })), hAsync("div", { key: '160f795b4064fc8414d872aa45df8897041e7677', class: "header-actions" }, hAsync("slot", { key: '9ef68d2f54db6a02cea554132e1a490d488b2748', name: "header-actions" }))), hAsync("div", { key: 'bc9ee9a112a2ca62d7405d751e1c23779bdc8193', class: "content" }, hAsync("slot", { key: 'b3c4fb4dc799b4818717000145934daee2d9715e' })), hAsync("div", { key: '31379be8097211b4ca3005ad5a9ede0d6034fbb2', class: "actions" }, hAsync("slot", { key: '154cebcac6815d2d69c54c27e5980f51c1f2380d', name: "actions" })))));
+    }
+    get host() { return getElement(this); }
+    static get watchers() { return {
+        "open": [{
+                "onOpenChange": 0
+            }]
+    }; }
+    static get style() { return dialogCss(); }
+    static get cmpMeta() { return {
+        "$flags$": 265,
+        "$tagName$": "xa-dialog",
+        "$members$": {
+            "variant": [513],
+            "open": [1540],
+            "dismissible": [516],
+            "ariaLabel": [1, "aria-label"],
+            "showModal": [64],
+            "close": [64]
+        },
+        "$listeners$": undefined,
+        "$lazyBundleId$": "-",
+        "$attrsToReflect$": [["variant", "variant"], ["open", "open"], ["dismissible", "dismissible"]]
+    }; }
+}
+
+const iconButtonCss = () => `:host{display:inline-flex;vertical-align:middle;font-family:"Roboto", sans-serif}button{display:inline-flex;width:40px;height:40px;box-sizing:border-box;align-items:center;justify-content:center;border:1px solid transparent;border-radius:var(--xa-shape-full);padding:0;background:transparent;color:var(--xa-m3-on-surface-variant);cursor:pointer;transition:background-color 180ms ease, color 180ms ease}button:hover:not(:disabled){background:var(--xa-m3-surface-container-high);color:var(--xa-m3-on-surface)}button:focus-visible{outline:3px solid var(--xa-m3-secondary-fixed-dim);outline-offset:2px}button:active:not(:disabled){background:var(--xa-m3-surface-container-highest)}button:disabled{background:color-mix(in srgb, var(--xa-m3-on-surface) 12%, transparent);color:color-mix(in srgb, var(--xa-m3-on-surface) 38%, transparent);cursor:not-allowed}.icon,::slotted(svg){display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center}:host([variant=filled]) button{background:var(--xa-m3-primary);color:var(--xa-m3-on-primary)}:host([variant=filled]) button:hover:not(:disabled){background:var(--xa-m3-primary-container);color:var(--xa-m3-on-primary-container)}:host([variant=tonal]) button{background:var(--xa-m3-secondary-container);color:var(--xa-m3-on-secondary-container)}:host([variant=tonal]) button:hover:not(:disabled){background:var(--xa-m3-secondary-fixed)}:host([variant=outlined]) button{border-color:var(--xa-m3-outline)}`;
+
+/**
+ * @slot icon - Icon content, such as a decorative SVG.
+ */
+class XavierIconButton {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+        this.buttonClick = createEvent(this, "buttonClick", 3);
+        this.variant = 'standard';
+        this.disabled = false;
+        this.type = 'button';
+        this.ripple = true;
+    }
+    componentWillLoad() {
+        var _a;
+        if (!((_a = this.ariaLabel) === null || _a === void 0 ? void 0 : _a.trim())) {
+            throw new Error('<xa-icon-button> requires a non-empty aria-label.');
+        }
+    }
+    onClick() {
+        if (!this.disabled)
+            this.buttonClick.emit();
+    }
+    render() {
+        const button = (hAsync("button", { key: '1814797678b01ad521d11ed241cab3146f62b7a5', type: this.type, disabled: this.disabled, "aria-label": this.ariaLabel, onClick: () => this.onClick() }, hAsync("span", { key: '441d8d6687b0c6a0bcf0b4ee3821ede8f9a72d8c', class: "icon", "aria-hidden": "true" }, hAsync("slot", { key: '2af88ee9334ec849186d6e3eb09568a361e1b81c', name: "icon" }))));
+        return hAsync(Host, { key: 'b1f751367d0feeffa62f17e4a696a5341540bcad' }, this.ripple ? hAsync("xa-ripple", { disabled: this.disabled }, button) : button);
+    }
+    static get style() { return iconButtonCss(); }
+    static get cmpMeta() { return {
+        "$flags$": 265,
+        "$tagName$": "xa-icon-button",
+        "$members$": {
+            "variant": [513],
+            "disabled": [516],
+            "type": [1],
+            "ariaLabel": [1, "aria-label"],
+            "ripple": [4]
+        },
+        "$listeners$": undefined,
+        "$lazyBundleId$": "-",
+        "$attrsToReflect$": [["variant", "variant"], ["disabled", "disabled"]]
+    }; }
+}
+
 const inputCss = () => `:host{display:block;font-family:"Roboto", sans-serif}.field{display:grid;gap:6px}.control{display:flex;align-items:center;min-height:56px;box-sizing:border-box;border:1px solid var(--xa-m3-outline);border-radius:var(--xa-shape-extra-small);background:var(--xa-m3-surface-container-highest);color:var(--xa-m3-on-surface)}.control:focus-within{border:2px solid var(--xa-m3-primary)}.control--invalid{border-color:var(--xa-m3-error)}input{min-width:0;flex:1;height:54px;box-sizing:border-box;border:0;outline:0;background:transparent;color:inherit;padding:0 16px;font-family:inherit;font-size:var(--xa-typography-body-medium-font-size);line-height:var(--xa-typography-body-medium-line-height)}input::placeholder{color:var(--xa-m3-on-surface-variant)}input:disabled{color:color-mix(in srgb, var(--xa-m3-on-surface) 38%, transparent);cursor:not-allowed}.supporting{color:var(--xa-m3-on-surface-variant);font-size:0.75rem;line-height:1rem;padding-inline:16px}.supporting--invalid{color:var(--xa-m3-error)}`;
 
 class XavierInput {
     constructor(hostRef) {
         registerInstance(this, hostRef);
-        this.valueChange = createEvent(this, "valueChange");
+        this.valueChange = createEvent(this, "valueChange", 3);
         this.fieldId = '';
         this.name = '';
         this.value = '';
@@ -5582,7 +5795,7 @@ class XavierInput {
     }
     render() {
         const supportingId = this.fieldId ? `${this.fieldId}-supporting` : undefined;
-        return (hAsync(Host, { key: '6c836b325470a77ac17e1947a2971f9f51cff066' }, hAsync("div", { key: 'be11bf2491bd9b8fc1fff3099ad2ede3de87f1c5', class: "field" }, hAsync("div", { key: '1ef0e44aacf3ed8a69be22c83675b89bd0abe563', class: { 'control': true, 'control--invalid': this.invalid } }, hAsync("slot", { key: '4b52a3a1ea3a8278589e3302035b44088c5be7c3', name: "prefix" }), hAsync("input", { key: 'a2c54edf772ee2fb11096eab64daa8e17c22bb54', id: this.fieldId || undefined, name: this.name || undefined, type: this.type, value: this.value, placeholder: this.placeholder || undefined, disabled: this.disabled, readonly: this.readonly, required: this.required, "aria-invalid": this.invalid ? 'true' : 'false', "aria-describedby": supportingId, onInput: (event) => this.onInput(event) }), hAsync("slot", { key: '7e33db53289d092cf362ff2e026a3e32b1be826b', name: "suffix" })), this.supportingText && (hAsync("span", { key: '25bba093aa4da1fdd715714fca8ec167cd7687a8', id: supportingId, class: { 'supporting': true, 'supporting--invalid': this.invalid } }, this.supportingText)))));
+        return (hAsync(Host, { key: '3011949e210dd6390d71e68cb72a50b92672b9c6' }, hAsync("div", { key: 'ae38e5ff2a43a32a7bbafa9f5c2b8c876c1dda97', class: "field" }, hAsync("div", { key: 'bdb4a6511fab3ce7033fa7f92f4a7e1e702bb85d', class: { 'control': true, 'control--invalid': this.invalid } }, hAsync("slot", { key: '0db2513385de3495ef51f31aa38b772a4fe6376b', name: "prefix" }), hAsync("input", { key: 'd6f85e853c26c0ec49b65137250359effdad921b', id: this.fieldId || undefined, name: this.name || undefined, type: this.type, value: this.value, placeholder: this.placeholder || undefined, disabled: this.disabled, readonly: this.readonly, required: this.required, "aria-invalid": this.invalid ? 'true' : 'false', "aria-describedby": supportingId, onInput: (event) => this.onInput(event) }), hAsync("slot", { key: '2ad99bf82245c105d4a7406c308d5268f0603bba', name: "suffix" })), this.supportingText && (hAsync("span", { key: '5d9c0656336b908a5590bacb37e0b40aada7828e', id: supportingId, class: { 'supporting': true, 'supporting--invalid': this.invalid } }, this.supportingText)))));
     }
     static get style() { return inputCss(); }
     static get cmpMeta() { return {
@@ -5617,7 +5830,7 @@ class XavierLabel {
         this.required = false;
     }
     render() {
-        return (hAsync(Host, { key: '61bc62ec5aab58bcf80241ec6a102689322c0434' }, hAsync("label", { key: 'ab7bad0ea2f06444f6a7716f7aa9a8d9fc7659f1', htmlFor: this.htmlFor || undefined }, hAsync("slot", { key: '3029710a9b7f98ae89d0eed11602e45536df0b07' }), this.required && hAsync("span", { key: '40a6f40e3554754ae1049150b5b2e072ff678835', "aria-hidden": "true", class: "required" }, "*"))));
+        return (hAsync(Host, { key: '4b7976c745291663dbcd70d1b0923e34e27031e2' }, hAsync("label", { key: '41834038f07aae5ab7cb01ea09548e5da82fe2fc', htmlFor: this.htmlFor || undefined }, hAsync("slot", { key: 'e9d9714d9b7dfcf9c61a9c2646d4e52d2ce5c42a' }), this.required && hAsync("span", { key: 'f03e083317fd5868bc4ce2185ef4b5ac5c5e3dfa', "aria-hidden": "true", class: "required" }, "*"))));
     }
     static get style() { return labelCss(); }
     static get cmpMeta() { return {
@@ -5658,7 +5871,7 @@ class XavierRipple {
         container.appendChild(ripple);
     }
     render() {
-        return (hAsync(Host, { key: 'd56e9f0caf16f002846e49cf7ba86dc98fdcae4f' }, hAsync("span", { key: '37a368ebfc190bf11eadf48b8afb2c9fd411070b', class: "ripple-container", "aria-hidden": "true" }), hAsync("slot", { key: 'e2c9709be7e324d24e8269448de9e3b7fc4d1900' })));
+        return (hAsync(Host, { key: '6b7cf979940246269b79bf8072589de9cb5974be' }, hAsync("span", { key: '27209d964f230eab24128c71bfecd0e4fe771db5', class: "ripple-container", "aria-hidden": "true" }), hAsync("slot", { key: '7f427f83a3ffdee233480f3cd5cf095dc235df1a' })));
     }
     get el() { return getElement(this); }
     static get style() { return rippleCss(); }
@@ -5679,6 +5892,8 @@ registerComponents([
   XavierButton,
   XavierCard,
   XavierChip,
+  XavierDialog,
+  XavierIconButton,
   XavierInput,
   XavierLabel,
   XavierRipple,

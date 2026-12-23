@@ -46,6 +46,29 @@ export const XaChip: StencilVueComponent<JSX.XaChip> = /*@__PURE__*/ defineConta
 ]);
 
 
+export const XaDialog: StencilVueComponent<JSX.XaDialog> = /*@__PURE__*/ defineContainer<JSX.XaDialog>('xa-dialog', undefined, [
+  'variant',
+  'open',
+  'dismissible',
+  'ariaLabel',
+  'dialogClose'
+], [
+  'dialogClose'
+]);
+
+
+export const XaIconButton: StencilVueComponent<JSX.XaIconButton> = /*@__PURE__*/ defineContainer<JSX.XaIconButton>('xa-icon-button', undefined, [
+  'variant',
+  'disabled',
+  'type',
+  'ariaLabel',
+  'ripple',
+  'buttonClick'
+], [
+  'buttonClick'
+]);
+
+
 export const XaInput: StencilVueComponent<JSX.XaInput> = /*@__PURE__*/ defineContainer<JSX.XaInput>('xa-input', undefined, [
   'fieldId',
   'name',

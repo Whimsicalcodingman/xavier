@@ -110,6 +110,69 @@ export declare interface XaChip extends Components.XaChip {}
 
 
 @ProxyCmp({
+  inputs: ['ariaLabel', 'dismissible', 'open', 'variant'],
+  methods: ['showModal', 'close']
+})
+@Component({
+  selector: 'xa-dialog',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['ariaLabel', 'dismissible', 'open', 'variant'],
+  outputs: ['dialogClose'],
+  standalone: false
+})
+export class XaDialog {
+  protected el: HTMLXaDialogElement;
+  @Output() dialogClose = new EventEmitter<XaDialogCustomEvent<string>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { XaDialogCustomEvent } from '@xavier/core';
+
+export declare interface XaDialog extends Components.XaDialog {
+  /**
+   * Emitted after the dialog closes, with its native return value.
+   */
+  dialogClose: EventEmitter<XaDialogCustomEvent<string>>;
+}
+
+
+@ProxyCmp({
+  inputs: ['ariaLabel', 'disabled', 'ripple', 'type', 'variant']
+})
+@Component({
+  selector: 'xa-icon-button',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: [{ name: 'ariaLabel', required: true }, 'disabled', 'ripple', 'type', 'variant'],
+  outputs: ['buttonClick'],
+  standalone: false
+})
+export class XaIconButton {
+  protected el: HTMLXaIconButtonElement;
+  @Output() buttonClick = new EventEmitter<XaIconButtonCustomEvent<void>>();
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+  }
+}
+
+
+import type { XaIconButtonCustomEvent } from '@xavier/core';
+
+export declare interface XaIconButton extends Components.XaIconButton {
+
+  buttonClick: EventEmitter<XaIconButtonCustomEvent<void>>;
+}
+
+
+@ProxyCmp({
   inputs: ['disabled', 'fieldId', 'invalid', 'name', 'placeholder', 'readonly', 'required', 'supportingText', 'type', 'value'],
   methods: ['getValue', 'setValue']
 })

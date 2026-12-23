@@ -24,11 +24,13 @@
 ### Used by
 
  - [xa-button](../button)
+ - [xa-icon-button](../icon-button)
 
 ### Graph
 ```mermaid
 graph TD;
   xa-button --> xa-ripple
+  xa-icon-button --> xa-ripple
   style xa-ripple fill:#f9f,stroke:#333,stroke-width:4px
 ```
 

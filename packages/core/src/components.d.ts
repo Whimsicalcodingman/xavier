@@ -9,10 +9,14 @@ import { XavierBadgeVariant } from "./components/badge/badge";
 import { XavierButtonVariant } from "./components/button/button";
 import { XavierCardVariant } from "./components/card/card";
 import { XavierChipVariant } from "./components/chip/chip";
+import { XavierDialogVariant } from "./components/dialog/dialog";
+import { XavierIconButtonVariant } from "./components/icon-button/icon-button";
 export { XavierBadgeVariant } from "./components/badge/badge";
 export { XavierButtonVariant } from "./components/button/button";
 export { XavierCardVariant } from "./components/card/card";
 export { XavierChipVariant } from "./components/chip/chip";
+export { XavierDialogVariant } from "./components/dialog/dialog";
+export { XavierIconButtonVariant } from "./components/icon-button/icon-button";
 export namespace Components {
     interface XaBadge {
         /**
@@ -86,6 +90,55 @@ export namespace Components {
          */
         "variant": XavierChipVariant;
     }
+    interface XaDialog {
+        /**
+          * Accessible name used when no title is provided.
+          * @default ''
+         */
+        "ariaLabel": string;
+        /**
+          * Closes the dialog and optionally sets its return value.
+         */
+        "close": (returnValue?: string) => Promise<void>;
+        /**
+          * Whether Escape and clicking the scrim can dismiss the dialog.
+          * @default true
+         */
+        "dismissible": boolean;
+        /**
+          * Whether the modal dialog is open. Use the methods for imperative control.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Opens the dialog modally and synchronizes the `open` property.
+         */
+        "showModal": () => Promise<void>;
+        /**
+          * Dialog presentation.
+          * @default 'standard'
+         */
+        "variant": XavierDialogVariant;
+    }
+    interface XaIconButton {
+        "ariaLabel": string;
+        /**
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * @default true
+         */
+        "ripple": boolean;
+        /**
+          * @default 'button'
+         */
+        "type": 'button' | 'submit' | 'reset';
+        /**
+          * @default 'standard'
+         */
+        "variant": XavierIconButtonVariant;
+    }
     interface XaInput {
         /**
           * @default false
@@ -151,6 +204,14 @@ export interface XaButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLXaButtonElement;
 }
+export interface XaDialogCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLXaDialogElement;
+}
+export interface XaIconButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLXaIconButtonElement;
+}
 export interface XaInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLXaInputElement;
@@ -192,6 +253,40 @@ declare global {
         prototype: HTMLXaChipElement;
         new (): HTMLXaChipElement;
     };
+    interface HTMLXaDialogElementEventMap {
+        "dialogClose": string;
+    }
+    interface HTMLXaDialogElement extends Components.XaDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLXaDialogElementEventMap>(type: K, listener: (this: HTMLXaDialogElement, ev: XaDialogCustomEvent<HTMLXaDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLXaDialogElementEventMap>(type: K, listener: (this: HTMLXaDialogElement, ev: XaDialogCustomEvent<HTMLXaDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLXaDialogElement: {
+        prototype: HTMLXaDialogElement;
+        new (): HTMLXaDialogElement;
+    };
+    interface HTMLXaIconButtonElementEventMap {
+        "buttonClick": void;
+    }
+    interface HTMLXaIconButtonElement extends Components.XaIconButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLXaIconButtonElementEventMap>(type: K, listener: (this: HTMLXaIconButtonElement, ev: XaIconButtonCustomEvent<HTMLXaIconButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLXaIconButtonElementEventMap>(type: K, listener: (this: HTMLXaIconButtonElement, ev: XaIconButtonCustomEvent<HTMLXaIconButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLXaIconButtonElement: {
+        prototype: HTMLXaIconButtonElement;
+        new (): HTMLXaIconButtonElement;
+    };
     interface HTMLXaInputElementEventMap {
         "valueChange": string;
     }
@@ -226,12 +321,16 @@ declare global {
         "xa-button": HTMLXaButtonElement;
         "xa-card": HTMLXaCardElement;
         "xa-chip": HTMLXaChipElement;
+        "xa-dialog": HTMLXaDialogElement;
+        "xa-icon-button": HTMLXaIconButtonElement;
         "xa-input": HTMLXaInputElement;
         "xa-label": HTMLXaLabelElement;
         "xa-ripple": HTMLXaRippleElement;
     }
 }
 declare namespace LocalJSX {
+    type OneOf<K extends string, PropT, AttrT = PropT> = { [P in K]: PropT } & { [P in `attr:${K}`]?: never } | { [P in `attr:${K}`]: AttrT } & { [P in K]?: never };
+
     interface XaBadge {
         /**
           * @default ''
@@ -305,6 +404,52 @@ declare namespace LocalJSX {
           * @default 'filled'
          */
         "variant"?: XavierChipVariant;
+    }
+    interface XaDialog {
+        /**
+          * Accessible name used when no title is provided.
+          * @default ''
+         */
+        "ariaLabel"?: string;
+        /**
+          * Whether Escape and clicking the scrim can dismiss the dialog.
+          * @default true
+         */
+        "dismissible"?: boolean;
+        /**
+          * Emitted after the dialog closes, with its native return value.
+         */
+        "onDialogClose"?: (event: XaDialogCustomEvent<string>) => void;
+        /**
+          * Whether the modal dialog is open. Use the methods for imperative control.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Dialog presentation.
+          * @default 'standard'
+         */
+        "variant"?: XavierDialogVariant;
+    }
+    interface XaIconButton {
+        "ariaLabel": string;
+        /**
+          * @default false
+         */
+        "disabled"?: boolean;
+        "onButtonClick"?: (event: XaIconButtonCustomEvent<void>) => void;
+        /**
+          * @default true
+         */
+        "ripple"?: boolean;
+        /**
+          * @default 'button'
+         */
+        "type"?: 'button' | 'submit' | 'reset';
+        /**
+          * @default 'standard'
+         */
+        "variant"?: XavierIconButtonVariant;
     }
     interface XaInput {
         /**
@@ -390,6 +535,19 @@ declare namespace LocalJSX {
     interface XaChipAttributes {
         "variant": XavierChipVariant;
     }
+    interface XaDialogAttributes {
+        "variant": XavierDialogVariant;
+        "open": boolean;
+        "dismissible": boolean;
+        "ariaLabel": string;
+    }
+    interface XaIconButtonAttributes {
+        "variant": XavierIconButtonVariant;
+        "disabled": boolean;
+        "type": 'button' | 'submit' | 'reset';
+        "ariaLabel": string;
+        "ripple": boolean;
+    }
     interface XaInputAttributes {
         "fieldId": string;
         "name": string;
@@ -415,6 +573,8 @@ declare namespace LocalJSX {
         "xa-button": Omit<XaButton, keyof XaButtonAttributes> & { [K in keyof XaButton & keyof XaButtonAttributes]?: XaButton[K] } & { [K in keyof XaButton & keyof XaButtonAttributes as `attr:${K}`]?: XaButtonAttributes[K] } & { [K in keyof XaButton & keyof XaButtonAttributes as `prop:${K}`]?: XaButton[K] };
         "xa-card": Omit<XaCard, keyof XaCardAttributes> & { [K in keyof XaCard & keyof XaCardAttributes]?: XaCard[K] } & { [K in keyof XaCard & keyof XaCardAttributes as `attr:${K}`]?: XaCardAttributes[K] } & { [K in keyof XaCard & keyof XaCardAttributes as `prop:${K}`]?: XaCard[K] };
         "xa-chip": Omit<XaChip, keyof XaChipAttributes> & { [K in keyof XaChip & keyof XaChipAttributes]?: XaChip[K] } & { [K in keyof XaChip & keyof XaChipAttributes as `attr:${K}`]?: XaChipAttributes[K] } & { [K in keyof XaChip & keyof XaChipAttributes as `prop:${K}`]?: XaChip[K] };
+        "xa-dialog": Omit<XaDialog, keyof XaDialogAttributes> & { [K in keyof XaDialog & keyof XaDialogAttributes]?: XaDialog[K] } & { [K in keyof XaDialog & keyof XaDialogAttributes as `attr:${K}`]?: XaDialogAttributes[K] } & { [K in keyof XaDialog & keyof XaDialogAttributes as `prop:${K}`]?: XaDialog[K] };
+        "xa-icon-button": Omit<XaIconButton, keyof XaIconButtonAttributes> & { [K in keyof XaIconButton & keyof XaIconButtonAttributes]?: XaIconButton[K] } & { [K in keyof XaIconButton & keyof XaIconButtonAttributes as `attr:${K}`]?: XaIconButtonAttributes[K] } & { [K in keyof XaIconButton & keyof XaIconButtonAttributes as `prop:${K}`]?: XaIconButton[K] } & OneOf<"ariaLabel", XaIconButton["ariaLabel"], XaIconButtonAttributes["ariaLabel"]>;
         "xa-input": Omit<XaInput, keyof XaInputAttributes> & { [K in keyof XaInput & keyof XaInputAttributes]?: XaInput[K] } & { [K in keyof XaInput & keyof XaInputAttributes as `attr:${K}`]?: XaInputAttributes[K] } & { [K in keyof XaInput & keyof XaInputAttributes as `prop:${K}`]?: XaInput[K] };
         "xa-label": Omit<XaLabel, keyof XaLabelAttributes> & { [K in keyof XaLabel & keyof XaLabelAttributes]?: XaLabel[K] } & { [K in keyof XaLabel & keyof XaLabelAttributes as `attr:${K}`]?: XaLabelAttributes[K] } & { [K in keyof XaLabel & keyof XaLabelAttributes as `prop:${K}`]?: XaLabel[K] };
         "xa-ripple": Omit<XaRipple, keyof XaRippleAttributes> & { [K in keyof XaRipple & keyof XaRippleAttributes]?: XaRipple[K] } & { [K in keyof XaRipple & keyof XaRippleAttributes as `attr:${K}`]?: XaRippleAttributes[K] } & { [K in keyof XaRipple & keyof XaRippleAttributes as `prop:${K}`]?: XaRipple[K] };
@@ -428,6 +588,8 @@ declare module "@stencil/core" {
             "xa-button": LocalJSX.IntrinsicElements["xa-button"] & JSXBase.HTMLAttributes<HTMLXaButtonElement>;
             "xa-card": LocalJSX.IntrinsicElements["xa-card"] & JSXBase.HTMLAttributes<HTMLXaCardElement>;
             "xa-chip": LocalJSX.IntrinsicElements["xa-chip"] & JSXBase.HTMLAttributes<HTMLXaChipElement>;
+            "xa-dialog": LocalJSX.IntrinsicElements["xa-dialog"] & JSXBase.HTMLAttributes<HTMLXaDialogElement>;
+            "xa-icon-button": LocalJSX.IntrinsicElements["xa-icon-button"] & JSXBase.HTMLAttributes<HTMLXaIconButtonElement>;
             "xa-input": LocalJSX.IntrinsicElements["xa-input"] & JSXBase.HTMLAttributes<HTMLXaInputElement>;
             "xa-label": LocalJSX.IntrinsicElements["xa-label"] & JSXBase.HTMLAttributes<HTMLXaLabelElement>;
             "xa-ripple": LocalJSX.IntrinsicElements["xa-ripple"] & JSXBase.HTMLAttributes<HTMLXaRippleElement>;

@@ -8,6 +8,8 @@ export { XaBadge } from './xa-badge.js';
 export { XaButton } from './xa-button.js';
 export { XaCard } from './xa-card.js';
 export { XaChip } from './xa-chip.js';
+export { XaDialog } from './xa-dialog.js';
+export { XaIconButton } from './xa-icon-button.js';
 export { XaInput } from './xa-input.js';
 export { XaLabel } from './xa-label.js';
 export { XaRipple } from './xa-ripple.js';

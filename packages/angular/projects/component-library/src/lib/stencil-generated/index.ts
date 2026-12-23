@@ -6,6 +6,8 @@ export const DIRECTIVES = [
   d.XaButton,
   d.XaCard,
   d.XaChip,
+  d.XaDialog,
+  d.XaIconButton,
   d.XaInput,
   d.XaLabel,
   d.XaRipple
