@@ -11,7 +11,8 @@ export class XavierButton {
   @Prop({ reflect: true }) variant: XavierButtonVariant = 'filled';
   @Prop({ reflect: true }) disabled: boolean = false;
   @Prop({ reflect: true }) toggle: boolean = false;
-  @Prop({ reflect: true, mutable: true }) selected: boolean = false;
+  /** Current toggle state, controlled by the owning application. */
+  @Prop({ reflect: true }) selected: boolean = false;
   @Prop() type: 'button' | 'submit' | 'reset' = 'button';
   @Prop() name: string = '';
   @Prop() value: string = '';
@@ -19,14 +20,14 @@ export class XavierButton {
   @Prop() ripple: boolean = true;
 
   @Event({ bubbles: false }) buttonClick: EventEmitter<string>;
+  /** Emitted with the selected state requested by the user. */
   @Event({ bubbles: false }) toggleChange: EventEmitter<boolean>;
 
   private onClick(): void {
     if (this.disabled) return;
 
     if (this.toggle) {
-      this.selected = !this.selected;
-      this.toggleChange.emit(this.selected);
+      this.toggleChange.emit(!this.selected);
     }
 
     this.buttonClick.emit(this.value);
@@ -40,7 +41,7 @@ export class XavierButton {
         value={this.value}
         disabled={this.disabled}
         aria-label={this.ariaLabel || undefined}
-        aria-pressed={this.toggle ? this.selected ? 'true' : 'false' : undefined}
+        aria-pressed={this.toggle ? (this.selected ? 'true' : 'false') : undefined}
         onClick={() => this.onClick()}
       >
         <span class="label">
@@ -49,10 +50,6 @@ export class XavierButton {
       </button>
     );
 
-    return (
-      <Host>
-        {this.ripple ? <xa-ripple disabled={this.disabled}>{button}</xa-ripple> : button}
-      </Host>
-    );
+    return <Host>{this.ripple ? <xa-ripple disabled={this.disabled}>{button}</xa-ripple> : button}</Host>;
   }
 }

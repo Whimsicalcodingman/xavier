@@ -15,7 +15,7 @@ import type { XaDialogCustomEvent } from '@xavier/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export type XaDialogEvents = {
-  onDialogClose: EventName<XaDialogCustomEvent<string>>
+  onDialogClose: EventName<XaDialogCustomEvent<void>>
 };
 
 export const XaDialog: StencilReactComponent<XaDialogElement, XaDialogEvents, Components.XaDialog> = /*@__PURE__*/ createComponent<XaDialogElement, XaDialogEvents, Components.XaDialog>({

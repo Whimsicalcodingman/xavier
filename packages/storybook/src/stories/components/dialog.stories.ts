@@ -9,20 +9,25 @@ type XavierDialogArgs = {
 }
 
 type DialogElement = HTMLElement & {
-  showModal: () => Promise<void>
-  close: (returnValue?: string) => Promise<void>
+  open: boolean
 }
 
 const showDialog = (event: Event) => {
   const trigger = event.currentTarget as HTMLElement
   const dialog = trigger.nextElementSibling as DialogElement | null
-  void dialog?.showModal()
+  if (dialog) dialog.open = true
 }
 
-const closeDialog = (event: Event, returnValue = "") => {
+const closeDialog = (event: Event) => {
   const button = event.currentTarget as HTMLElement
   const dialog = button.closest("xa-dialog") as DialogElement | null
-  void dialog?.close(returnValue)
+  if (dialog) dialog.open = false
+}
+
+const handleDialogClose = (event: Event, onDialogClose: () => void) => {
+  const dialog = event.currentTarget as DialogElement
+  dialog.open = false
+  onDialogClose()
 }
 
 const meta = {
@@ -61,7 +66,7 @@ export const Default: Story = {
       <xa-dialog
         variant=${args.variant}
         ?dismissible=${args.dismissible}
-        @dialogClose=${args.onDialogClose}
+        @dialogClose=${(event: Event) => handleDialogClose(event, args.onDialogClose)}
       >
         <span slot="title">Discard changes?</span>
         <p>Your changes will be lost if you leave this page.</p>
@@ -72,10 +77,7 @@ export const Default: Story = {
         >
           Cancel
         </xa-button>
-        <xa-button
-          slot="actions"
-          @buttonClick=${(event: Event) => closeDialog(event, "discard")}
-        >
+        <xa-button slot="actions" @buttonClick=${closeDialog}>
           Discard
         </xa-button>
       </xa-dialog>
@@ -95,7 +97,7 @@ export const Fullscreen: Story = {
       <xa-dialog
         variant=${args.variant}
         ?dismissible=${args.dismissible}
-        @dialogClose=${args.onDialogClose}
+        @dialogClose=${(event: Event) => handleDialogClose(event, args.onDialogClose)}
       >
         <xa-icon-button
           slot="leading"
@@ -115,10 +117,7 @@ export const Fullscreen: Story = {
           </svg>
         </xa-icon-button>
         <span slot="title">Edit project</span>
-        <xa-button
-          slot="header-actions"
-          @buttonClick=${(event: Event) => closeDialog(event, "saved")}
-        >
+        <xa-button slot="header-actions" @buttonClick=${closeDialog}>
           Save
         </xa-button>
         <div>

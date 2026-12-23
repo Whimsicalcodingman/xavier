@@ -11,7 +11,20 @@ type XavierInputArgs = {
   readonly: boolean
   required: boolean
   invalid: boolean
-  onValueChange: () => void
+  onValueChange: (event: CustomEvent<string>) => void
+}
+
+type InputElement = HTMLElement & {
+  value: string
+}
+
+const handleValueChange = (
+  event: CustomEvent<string>,
+  onValueChange: XavierInputArgs["onValueChange"],
+) => {
+  const input = event.currentTarget as InputElement
+  input.value = event.detail
+  onValueChange(event)
 }
 
 const meta = {
@@ -42,7 +55,9 @@ type Story = StoryObj<XavierInputArgs>
 export const Default: Story = {
   render: (args) => html`
     <div style="display:grid; width:280px; gap:6px;">
-      <xa-label html-for="email" ?required=${args.required}>${args.label}</xa-label>
+      <xa-label html-for="email" ?required=${args.required}
+        >${args.label}</xa-label
+      >
       <xa-input
         field-id="email"
         placeholder=${args.placeholder}
@@ -53,7 +68,8 @@ export const Default: Story = {
         ?readonly=${args.readonly}
         ?required=${args.required}
         ?invalid=${args.invalid}
-        @valueChange=${args.onValueChange}
+        @valueChange=${(event: CustomEvent<string>) =>
+          handleValueChange(event, args.onValueChange)}
       ></xa-input>
     </div>
   `,
@@ -68,11 +84,20 @@ export const States: Story = {
       </div>
       <div style="display:grid; gap:6px;">
         <xa-label html-for="required" required>Required</xa-label>
-        <xa-input field-id="required" required placeholder="Required"></xa-input>
+        <xa-input
+          field-id="required"
+          required
+          placeholder="Required"
+        ></xa-input>
       </div>
       <div style="display:grid; gap:6px;">
         <xa-label html-for="invalid">Invalid</xa-label>
-        <xa-input field-id="invalid" invalid supporting-text="This value is not valid" value="invalid"></xa-input>
+        <xa-input
+          field-id="invalid"
+          invalid
+          supporting-text="This value is not valid"
+          value="invalid"
+        ></xa-input>
       </div>
       <div style="display:grid; gap:6px;">
         <xa-label html-for="disabled">Disabled</xa-label>

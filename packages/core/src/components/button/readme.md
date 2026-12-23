@@ -7,25 +7,25 @@
 
 ## Properties
 
-| Property    | Attribute    | Description | Type                                          | Default    |
-| ----------- | ------------ | ----------- | --------------------------------------------- | ---------- |
-| `ariaLabel` | `aria-label` |             | `string`                                      | `''`       |
-| `disabled`  | `disabled`   |             | `boolean`                                     | `false`    |
-| `name`      | `name`       |             | `string`                                      | `''`       |
-| `ripple`    | `ripple`     |             | `boolean`                                     | `true`     |
-| `selected`  | `selected`   |             | `boolean`                                     | `false`    |
-| `toggle`    | `toggle`     |             | `boolean`                                     | `false`    |
-| `type`      | `type`       |             | `"button" \| "reset" \| "submit"`             | `'button'` |
-| `value`     | `value`      |             | `string`                                      | `''`       |
-| `variant`   | `variant`    |             | `"filled" \| "outlined" \| "text" \| "tonal"` | `'filled'` |
+| Property    | Attribute    | Description                                                 | Type                                          | Default    |
+| ----------- | ------------ | ----------------------------------------------------------- | --------------------------------------------- | ---------- |
+| `ariaLabel` | `aria-label` |                                                             | `string`                                      | `''`       |
+| `disabled`  | `disabled`   |                                                             | `boolean`                                     | `false`    |
+| `name`      | `name`       |                                                             | `string`                                      | `''`       |
+| `ripple`    | `ripple`     |                                                             | `boolean`                                     | `true`     |
+| `selected`  | `selected`   | Current toggle state, controlled by the owning application. | `boolean`                                     | `false`    |
+| `toggle`    | `toggle`     |                                                             | `boolean`                                     | `false`    |
+| `type`      | `type`       |                                                             | `"button" \| "reset" \| "submit"`             | `'button'` |
+| `value`     | `value`      |                                                             | `string`                                      | `''`       |
+| `variant`   | `variant`    |                                                             | `"filled" \| "outlined" \| "text" \| "tonal"` | `'filled'` |
 
 
 ## Events
 
-| Event          | Description | Type                   |
-| -------------- | ----------- | ---------------------- |
-| `buttonClick`  |             | `CustomEvent<string>`  |
-| `toggleChange` |             | `CustomEvent<boolean>` |
+| Event          | Description                                            | Type                   |
+| -------------- | ------------------------------------------------------ | ---------------------- |
+| `buttonClick`  |                                                        | `CustomEvent<string>`  |
+| `toggleChange` | Emitted with the selected state requested by the user. | `CustomEvent<boolean>` |
 
 
 ## Slots

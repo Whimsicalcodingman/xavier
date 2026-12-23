@@ -58,6 +58,7 @@ export namespace Components {
          */
         "ripple": boolean;
         /**
+          * Current toggle state, controlled by the owning application.
           * @default false
          */
         "selected": boolean;
@@ -97,23 +98,15 @@ export namespace Components {
          */
         "ariaLabel": string;
         /**
-          * Closes the dialog and optionally sets its return value.
-         */
-        "close": (returnValue?: string) => Promise<void>;
-        /**
           * Whether Escape and clicking the scrim can dismiss the dialog.
           * @default true
          */
         "dismissible": boolean;
         /**
-          * Whether the modal dialog is open. Use the methods for imperative control.
+          * Controlled modal state, set by the owning application.
           * @default false
          */
         "open": boolean;
-        /**
-          * Opens the dialog modally and synchronizes the `open` property.
-         */
-        "showModal": () => Promise<void>;
         /**
           * Dialog presentation.
           * @default 'standard'
@@ -169,7 +162,6 @@ export namespace Components {
           * @default false
          */
         "required": boolean;
-        "setValue": (value: string) => Promise<void>;
         /**
           * @default ''
          */
@@ -179,6 +171,7 @@ export namespace Components {
          */
         "type": 'text' | 'email' | 'password' | 'search' | 'tel' | 'url';
         /**
+          * Current value, controlled by the owning application.
           * @default ''
          */
         "value": string;
@@ -254,7 +247,7 @@ declare global {
         new (): HTMLXaChipElement;
     };
     interface HTMLXaDialogElementEventMap {
-        "dialogClose": string;
+        "dialogClose": void;
     }
     interface HTMLXaDialogElement extends Components.XaDialog, HTMLStencilElement {
         addEventListener<K extends keyof HTMLXaDialogElementEventMap>(type: K, listener: (this: HTMLXaDialogElement, ev: XaDialogCustomEvent<HTMLXaDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -367,12 +360,16 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         "onButtonClick"?: (event: XaButtonCustomEvent<string>) => void;
+        /**
+          * Emitted with the selected state requested by the user.
+         */
         "onToggleChange"?: (event: XaButtonCustomEvent<boolean>) => void;
         /**
           * @default true
          */
         "ripple"?: boolean;
         /**
+          * Current toggle state, controlled by the owning application.
           * @default false
          */
         "selected"?: boolean;
@@ -417,11 +414,11 @@ declare namespace LocalJSX {
          */
         "dismissible"?: boolean;
         /**
-          * Emitted after the dialog closes, with its native return value.
+          * Emitted when the user requests dismissal; the owner should set open to false.
          */
-        "onDialogClose"?: (event: XaDialogCustomEvent<string>) => void;
+        "onDialogClose"?: (event: XaDialogCustomEvent<void>) => void;
         /**
-          * Whether the modal dialog is open. Use the methods for imperative control.
+          * Controlled modal state, set by the owning application.
           * @default false
          */
         "open"?: boolean;
@@ -468,6 +465,9 @@ declare namespace LocalJSX {
           * @default ''
          */
         "name"?: string;
+        /**
+          * Emitted with the value requested by user input.
+         */
         "onValueChange"?: (event: XaInputCustomEvent<string>) => void;
         /**
           * @default ''
@@ -490,6 +490,7 @@ declare namespace LocalJSX {
          */
         "type"?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url';
         /**
+          * Current value, controlled by the owning application.
           * @default ''
          */
         "value"?: string;

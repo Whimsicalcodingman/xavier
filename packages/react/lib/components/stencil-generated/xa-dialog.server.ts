@@ -18,7 +18,7 @@ import type { StencilReactComponent, EventName } from '@stencil/react-output-tar
 export const serializeShadowRoot: SerializeShadowRootOptions = { default: "declarative-shadow-dom" };
 
 export type XaDialogEvents = {
-  onDialogClose: EventName<XaDialogCustomEvent<string>>
+  onDialogClose: EventName<XaDialogCustomEvent<void>>
 };
 
 export const XaDialog: StencilReactComponent<XaDialogElement, XaDialogEvents, Components.XaDialog> = /*@__PURE__*/ createComponent<XaDialogElement, XaDialogEvents, Components.XaDialog>({

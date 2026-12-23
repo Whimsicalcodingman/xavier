@@ -5531,6 +5531,7 @@ class XavierButton {
         this.variant = 'filled';
         this.disabled = false;
         this.toggle = false;
+        /** Current toggle state, controlled by the owning application. */
         this.selected = false;
         this.type = 'button';
         this.name = '';
@@ -5542,14 +5543,13 @@ class XavierButton {
         if (this.disabled)
             return;
         if (this.toggle) {
-            this.selected = !this.selected;
-            this.toggleChange.emit(this.selected);
+            this.toggleChange.emit(!this.selected);
         }
         this.buttonClick.emit(this.value);
     }
     render() {
-        const button = (hAsync("button", { key: 'a42ab16c0c778c706acd58fd14be26d8ff56a7c1', type: this.type, name: this.name || undefined, value: this.value, disabled: this.disabled, "aria-label": this.ariaLabel || undefined, "aria-pressed": this.toggle ? this.selected ? 'true' : 'false' : undefined, onClick: () => this.onClick() }, hAsync("span", { key: 'cb79a72ef551a95ea93dd0af4e533df73e2c46e2', class: "label" }, hAsync("slot", { key: '3da8ebf7d015f81d52e3bc9e7feaa21b5ebdbbb1' }))));
-        return (hAsync(Host, { key: 'c1a1fb71ac2531569f8b41c4d351382ea69d59d0' }, this.ripple ? hAsync("xa-ripple", { disabled: this.disabled }, button) : button));
+        const button = (hAsync("button", { key: 'bf414c2872d00186c3374d847961167196b88051', type: this.type, name: this.name || undefined, value: this.value, disabled: this.disabled, "aria-label": this.ariaLabel || undefined, "aria-pressed": this.toggle ? (this.selected ? 'true' : 'false') : undefined, onClick: () => this.onClick() }, hAsync("span", { key: 'ec9ba9ef025fc3ab0488b3905ac5720b67beaeb3', class: "label" }, hAsync("slot", { key: '6089beb99cc9ef22d884284dbe8d22a86e10713c' }))));
+        return hAsync(Host, { key: 'd3cee021a0a5a44976abd8586d4028ea156df7d5' }, this.ripple ? hAsync("xa-ripple", { disabled: this.disabled }, button) : button);
     }
     static get style() { return buttonCss(); }
     static get cmpMeta() { return {
@@ -5559,7 +5559,7 @@ class XavierButton {
             "variant": [513],
             "disabled": [516],
             "toggle": [516],
-            "selected": [1540],
+            "selected": [516],
             "type": [1],
             "name": [1],
             "value": [1],
@@ -5633,7 +5633,7 @@ class XavierDialog {
         this.dialogClose = createEvent(this, "dialogClose", 7);
         /** Dialog presentation. */
         this.variant = 'standard';
-        /** Whether the modal dialog is open. Use the methods for imperative control. */
+        /** Controlled modal state, set by the owning application. */
         this.open = false;
         /** Whether Escape and clicking the scrim can dismiss the dialog. */
         this.dismissible = true;
@@ -5645,23 +5645,6 @@ class XavierDialog {
     }
     onOpenChange() {
         this.syncOpenState();
-    }
-    /**
-     * Opens the dialog modally and synchronizes the `open` property.
-     */
-    async showModal() {
-        this.open = true;
-        this.syncOpenState();
-    }
-    /**
-     * Closes the dialog and optionally sets its return value.
-     */
-    async close(returnValue) {
-        const dialog = this.getDialog();
-        if (dialog === null || dialog === void 0 ? void 0 : dialog.open) {
-            dialog.close(returnValue);
-        }
-        this.open = false;
     }
     getDialog() {
         var _a, _b;
@@ -5679,22 +5662,17 @@ class XavierDialog {
         }
     }
     onCancel(event) {
-        if (!this.dismissible)
-            event.preventDefault();
+        event.preventDefault();
+        if (this.dismissible)
+            this.dialogClose.emit();
     }
     onDialogClick(event) {
         if (this.dismissible && event.target === this.getDialog()) {
-            void this.close();
+            this.dialogClose.emit();
         }
     }
-    onClose() {
-        var _a;
-        const dialog = this.getDialog();
-        this.open = false;
-        this.dialogClose.emit((_a = dialog === null || dialog === void 0 ? void 0 : dialog.returnValue) !== null && _a !== void 0 ? _a : '');
-    }
     render() {
-        return (hAsync("dialog", { key: '726c914e3e491cb7a79fa7534473e3b8c94a7185', "aria-label": this.ariaLabel || undefined, "aria-labelledby": this.ariaLabel ? undefined : 'dialog-title', "aria-modal": "true", onCancel: (event) => this.onCancel(event), onClick: (event) => this.onDialogClick(event), onClose: () => this.onClose() }, hAsync("div", { key: '321cbba259700d9f7609706bf9ee3a1627a1d7dc', class: "surface" }, hAsync("div", { key: '0dc55ba5a7aca2bc5e4b4639618c2cfcacceabc2', class: "header" }, hAsync("div", { key: '9e61acc94d6c9bd1b038ab1a96d77141b31e34c8', class: "leading" }, hAsync("slot", { key: '96ffccf7007b66a56a3dde0a61f1c12fe0bcd8b2', name: "leading" })), hAsync("h2", { key: '98165cc555e776f0fe3c8ec90f5c157d16b896d7', id: "dialog-title" }, hAsync("slot", { key: 'b75b88ac2194e7862d99c86a58d49e2272e44747', name: "title" })), hAsync("div", { key: '160f795b4064fc8414d872aa45df8897041e7677', class: "header-actions" }, hAsync("slot", { key: '9ef68d2f54db6a02cea554132e1a490d488b2748', name: "header-actions" }))), hAsync("div", { key: 'bc9ee9a112a2ca62d7405d751e1c23779bdc8193', class: "content" }, hAsync("slot", { key: 'b3c4fb4dc799b4818717000145934daee2d9715e' })), hAsync("div", { key: '31379be8097211b4ca3005ad5a9ede0d6034fbb2', class: "actions" }, hAsync("slot", { key: '154cebcac6815d2d69c54c27e5980f51c1f2380d', name: "actions" })))));
+        return (hAsync("dialog", { key: 'a784eb022435813f62362ff528388aabf244a301', "aria-label": this.ariaLabel || undefined, "aria-labelledby": this.ariaLabel ? undefined : 'dialog-title', "aria-modal": "true", onCancel: (event) => this.onCancel(event), onClick: (event) => this.onDialogClick(event) }, hAsync("div", { key: '7fe61648a3ff028760ef90d4f989b98083154365', class: "surface" }, hAsync("div", { key: 'f89352c8a6c47741e4823b61b6ef08a60be7a415', class: "header" }, hAsync("div", { key: '644bb6bab11e07394b2c98f4f834540077e877f8', class: "leading" }, hAsync("slot", { key: '82d5dc77590bef002fda71a05b17f59eb0aa7145', name: "leading" })), hAsync("h2", { key: '43c9c92ccadd85b27571e81a29a87978832a8671', id: "dialog-title" }, hAsync("slot", { key: '8855158fd825af8300e10f64e8e90d9b7da7ec76', name: "title" })), hAsync("div", { key: '35cafc6e4b577f8722cdb2c4cd4b9df83ed81377', class: "header-actions" }, hAsync("slot", { key: 'd2270135553093331791e49d830e94b21b2a1f22', name: "header-actions" }))), hAsync("div", { key: 'f2b73e3fcfba75a93b695497484bd4929fb1304c', class: "content" }, hAsync("slot", { key: '0fdeb5f3dcd1a421f99658538e8be4b6ba0d0089' })), hAsync("div", { key: '16e0fb1cc68ef065cc03404d5877253fec38608d', class: "actions" }, hAsync("slot", { key: 'f7b4e74d2ad0231e75320646f2d66cb7166e4910', name: "actions" })))));
     }
     get host() { return getElement(this); }
     static get watchers() { return {
@@ -5708,11 +5686,9 @@ class XavierDialog {
         "$tagName$": "xa-dialog",
         "$members$": {
             "variant": [513],
-            "open": [1540],
+            "open": [516],
             "dismissible": [516],
-            "ariaLabel": [1, "aria-label"],
-            "showModal": [64],
-            "close": [64]
+            "ariaLabel": [1, "aria-label"]
         },
         "$listeners$": undefined,
         "$lazyBundleId$": "-",
@@ -5773,6 +5749,7 @@ class XavierInput {
         this.valueChange = createEvent(this, "valueChange", 3);
         this.fieldId = '';
         this.name = '';
+        /** Current value, controlled by the owning application. */
         this.value = '';
         this.type = 'text';
         this.placeholder = '';
@@ -5785,17 +5762,13 @@ class XavierInput {
     async getValue() {
         return this.value;
     }
-    async setValue(value) {
-        this.value = value;
-    }
     onInput(event) {
         const value = event.target.value;
-        this.value = value;
         this.valueChange.emit(value);
     }
     render() {
         const supportingId = this.fieldId ? `${this.fieldId}-supporting` : undefined;
-        return (hAsync(Host, { key: '3011949e210dd6390d71e68cb72a50b92672b9c6' }, hAsync("div", { key: 'ae38e5ff2a43a32a7bbafa9f5c2b8c876c1dda97', class: "field" }, hAsync("div", { key: 'bdb4a6511fab3ce7033fa7f92f4a7e1e702bb85d', class: { 'control': true, 'control--invalid': this.invalid } }, hAsync("slot", { key: '0db2513385de3495ef51f31aa38b772a4fe6376b', name: "prefix" }), hAsync("input", { key: 'd6f85e853c26c0ec49b65137250359effdad921b', id: this.fieldId || undefined, name: this.name || undefined, type: this.type, value: this.value, placeholder: this.placeholder || undefined, disabled: this.disabled, readonly: this.readonly, required: this.required, "aria-invalid": this.invalid ? 'true' : 'false', "aria-describedby": supportingId, onInput: (event) => this.onInput(event) }), hAsync("slot", { key: '2ad99bf82245c105d4a7406c308d5268f0603bba', name: "suffix" })), this.supportingText && (hAsync("span", { key: '5d9c0656336b908a5590bacb37e0b40aada7828e', id: supportingId, class: { 'supporting': true, 'supporting--invalid': this.invalid } }, this.supportingText)))));
+        return (hAsync(Host, { key: '36ebd62c63c0b9176a07babdce910fba1b5266f9' }, hAsync("div", { key: '159e02719168de994fe6a3950c2d93d177e75370', class: "field" }, hAsync("div", { key: 'b32bf874952cd86a1a732ba5270ad7f190e7c83c', class: { 'control': true, 'control--invalid': this.invalid } }, hAsync("slot", { key: 'd5983972e2c4805b857ea586c44ac557893924bc', name: "prefix" }), hAsync("input", { key: '854e92bd95825183c72ae26b194d7fbf919358c8', id: this.fieldId || undefined, name: this.name || undefined, type: this.type, value: this.value, placeholder: this.placeholder || undefined, disabled: this.disabled, readonly: this.readonly, required: this.required, "aria-invalid": this.invalid ? 'true' : 'false', "aria-describedby": supportingId, onInput: (event) => this.onInput(event) }), hAsync("slot", { key: '755f1ea774519172b67fd42d4bac73c7d593b1a0', name: "suffix" })), this.supportingText && (hAsync("span", { key: 'ac7adbe70a9bcc2d6dda3648b36a4a93bb71fa14', id: supportingId, class: { 'supporting': true, 'supporting--invalid': this.invalid } }, this.supportingText)))));
     }
     static get style() { return inputCss(); }
     static get cmpMeta() { return {
@@ -5804,7 +5777,7 @@ class XavierInput {
         "$members$": {
             "fieldId": [513, "field-id"],
             "name": [1],
-            "value": [1537],
+            "value": [513],
             "type": [1],
             "placeholder": [1],
             "supportingText": [1, "supporting-text"],
@@ -5812,8 +5785,7 @@ class XavierInput {
             "readonly": [516],
             "required": [516],
             "invalid": [516],
-            "getValue": [64],
-            "setValue": [64]
+            "getValue": [64]
         },
         "$listeners$": undefined,
         "$lazyBundleId$": "-",

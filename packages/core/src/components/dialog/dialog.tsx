@@ -1,4 +1,4 @@
-import { Component, Element, Event, EventEmitter, Method, Prop, Watch, h } from '@stencil/core';
+import { Component, Element, Event, EventEmitter, Prop, Watch, h } from '@stencil/core';
 
 export type XavierDialogVariant = 'standard' | 'fullscreen';
 
@@ -19,15 +19,15 @@ export class XavierDialog {
 
   /** Dialog presentation. */
   @Prop({ reflect: true }) variant: XavierDialogVariant = 'standard';
-  /** Whether the modal dialog is open. Use the methods for imperative control. */
-  @Prop({ mutable: true, reflect: true }) open: boolean = false;
+  /** Controlled modal state, set by the owning application. */
+  @Prop({ reflect: true }) open: boolean = false;
   /** Whether Escape and clicking the scrim can dismiss the dialog. */
   @Prop({ reflect: true }) dismissible: boolean = true;
   /** Accessible name used when no title is provided. */
   @Prop() ariaLabel: string = '';
 
-  /** Emitted after the dialog closes, with its native return value. */
-  @Event({ bubbles: true, composed: true }) dialogClose: EventEmitter<string>;
+  /** Emitted when the user requests dismissal; the owner should set open to false. */
+  @Event({ bubbles: true, composed: true }) dialogClose: EventEmitter<void>;
 
   componentDidLoad(): void {
     this.syncOpenState();
@@ -36,28 +36,6 @@ export class XavierDialog {
   @Watch('open')
   onOpenChange(): void {
     this.syncOpenState();
-  }
-
-  /**
-   * Opens the dialog modally and synchronizes the `open` property.
-   */
-  @Method()
-  async showModal(): Promise<void> {
-    this.open = true;
-    this.syncOpenState();
-  }
-
-  /**
-   * Closes the dialog and optionally sets its return value.
-   */
-  @Method()
-  async close(returnValue?: string): Promise<void> {
-    const dialog = this.getDialog();
-
-    if (dialog?.open) {
-      dialog.close(returnValue);
-    }
-    this.open = false;
   }
 
   private getDialog(): HTMLDialogElement | null {
@@ -76,19 +54,14 @@ export class XavierDialog {
   }
 
   private onCancel(event: Event): void {
-    if (!this.dismissible) event.preventDefault();
+    event.preventDefault();
+    if (this.dismissible) this.dialogClose.emit();
   }
 
   private onDialogClick(event: MouseEvent): void {
     if (this.dismissible && event.target === this.getDialog()) {
-      void this.close();
+      this.dialogClose.emit();
     }
-  }
-
-  private onClose(): void {
-    const dialog = this.getDialog();
-    this.open = false;
-    this.dialogClose.emit(dialog?.returnValue ?? '');
   }
 
   render() {
@@ -99,7 +72,6 @@ export class XavierDialog {
         aria-modal="true"
         onCancel={(event: Event) => this.onCancel(event)}
         onClick={(event: MouseEvent) => this.onDialogClick(event)}
-        onClose={() => this.onClose()}
       >
         <div class="surface">
           <div class="header">

@@ -10,7 +10,20 @@ type XavierButtonArgs = {
   selected: boolean
   ripple: boolean
   onButtonClick: () => void
-  onToggleChange: () => void
+  onToggleChange: (event: CustomEvent<boolean>) => void
+}
+
+type ButtonElement = HTMLElement & {
+  selected: boolean
+}
+
+const handleToggleChange = (
+  event: CustomEvent<boolean>,
+  onToggleChange: XavierButtonArgs["onToggleChange"],
+) => {
+  const button = event.currentTarget as ButtonElement
+  button.selected = event.detail
+  onToggleChange(event)
 }
 
 const meta = {
@@ -49,7 +62,8 @@ export const Default: Story = {
       ?selected=${args.selected}
       ?ripple=${args.ripple}
       @buttonClick=${args.onButtonClick}
-      @toggleChange=${args.onToggleChange}
+      @toggleChange=${(event: CustomEvent<boolean>) =>
+        handleToggleChange(event, args.onToggleChange)}
     >
       ${args.label}
     </xa-button>
@@ -72,8 +86,21 @@ export const States: Story = {
     <div style="display:flex; flex-wrap:wrap; gap:12px;">
       <xa-button>Enabled</xa-button>
       <xa-button disabled>Disabled</xa-button>
-      <xa-button toggle selected>Selected</xa-button>
-      <xa-button toggle>Toggle</xa-button>
+      <xa-button
+        toggle
+        selected
+        @toggleChange=${(event: CustomEvent<boolean>) =>
+          handleToggleChange(event, () => {})}
+      >
+        Selected
+      </xa-button>
+      <xa-button
+        toggle
+        @toggleChange=${(event: CustomEvent<boolean>) =>
+          handleToggleChange(event, () => {})}
+      >
+        Toggle
+      </xa-button>
     </div>
   `,
 }

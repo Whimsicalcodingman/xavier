@@ -1,12 +1,22 @@
 import { render, describe, it, expect } from '@stencil/vitest';
 
 describe('primitive components', () => {
-  it('renders and toggles a button', async () => {
+  it('emits a requested toggle state without mutating the button prop', async () => {
     const { root, waitForChanges } = await render('<xa-button toggle>Save</xa-button>');
     const button = root.shadowRoot.querySelector('button');
+    let requestedSelected = false;
+    root.addEventListener('toggleChange', (event: CustomEvent<boolean>) => {
+      requestedSelected = event.detail;
+    });
 
     expect(button.getAttribute('aria-pressed')).toBe('false');
     button.click();
+    await waitForChanges();
+    expect(requestedSelected).toBe(true);
+    expect(root.selected).toBe(false);
+    expect(button.getAttribute('aria-pressed')).toBe('false');
+
+    root.selected = requestedSelected;
     await waitForChanges();
     expect(button.getAttribute('aria-pressed')).toBe('true');
   });
@@ -24,17 +34,29 @@ describe('primitive components', () => {
     expect(root.querySelector('h2')).toHaveTextContent('Account summary');
   });
 
-  it('renders a labelled input and updates its value', async () => {
+  it('emits input values without mutating the controlled value prop', async () => {
     const { root, waitForChanges } = await render(
-      '<div><xa-label html-for="email">Email</xa-label><xa-input field-id="email" type="email" supporting-text="Use your work address"></xa-input></div>',
+      '<div><xa-label html-for="email">Email</xa-label><xa-input field-id="email" type="email" value="initial@example.com" supporting-text="Use your work address"></xa-input></div>',
     );
     await waitForChanges();
     const label = root.querySelector('xa-label label');
     const input = root.querySelector('xa-input input');
+    const xavierInput = root.querySelector('xa-input');
+    let requestedValue = '';
+
+    xavierInput.addEventListener('valueChange', (event: CustomEvent<string>) => {
+      requestedValue = event.detail;
+    });
 
     expect(label.control).toBe(input);
     input.value = 'hello@example.com';
     input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    await waitForChanges();
+    expect(requestedValue).toBe('hello@example.com');
+    expect(xavierInput.value).toBe('initial@example.com');
+    expect(input.value).toBe('hello@example.com');
+
+    xavierInput.value = requestedValue;
     await waitForChanges();
     expect(input.value).toBe('hello@example.com');
   });

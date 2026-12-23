@@ -8,7 +8,8 @@ import { Component, Event, EventEmitter, Method, Prop, h, Host } from '@stencil/
 export class XavierInput {
   @Prop({ reflect: true }) fieldId: string = '';
   @Prop() name: string = '';
-  @Prop({ mutable: true, reflect: true }) value: string = '';
+  /** Current value, controlled by the owning application. */
+  @Prop({ reflect: true }) value: string = '';
   @Prop() type: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' = 'text';
   @Prop() placeholder: string = '';
   @Prop() supportingText: string = '';
@@ -17,6 +18,7 @@ export class XavierInput {
   @Prop({ reflect: true }) required: boolean = false;
   @Prop({ reflect: true }) invalid: boolean = false;
 
+  /** Emitted with the value requested by user input. */
   @Event({ bubbles: false }) valueChange: EventEmitter<string>;
 
   @Method()
@@ -24,14 +26,8 @@ export class XavierInput {
     return this.value;
   }
 
-  @Method()
-  async setValue(value: string): Promise<void> {
-    this.value = value;
-  }
-
   private onInput(event: InputEvent): void {
     const value = (event.target as HTMLInputElement).value;
-    this.value = value;
     this.valueChange.emit(value);
   }
 

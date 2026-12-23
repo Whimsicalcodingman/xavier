@@ -1,5 +1,28 @@
 import { render, describe, it, expect } from '@stencil/vitest';
 
+function mockNativeDialog(dialog: HTMLDialogElement): () => boolean {
+  let nativeOpen = false;
+
+  Object.defineProperty(dialog, 'open', {
+    configurable: true,
+    get: () => nativeOpen,
+  });
+  Object.defineProperty(dialog, 'showModal', {
+    configurable: true,
+    value: () => {
+      nativeOpen = true;
+    },
+  });
+  Object.defineProperty(dialog, 'close', {
+    configurable: true,
+    value: () => {
+      nativeOpen = false;
+    },
+  });
+
+  return () => nativeOpen;
+}
+
 describe('xa-dialog', () => {
   it('renders a labelled dialog with title, content, and action slots', async () => {
     const { root } = await render(
@@ -21,65 +44,65 @@ describe('xa-dialog', () => {
     expect(root.getAttribute('variant')).toBe('fullscreen');
   });
 
-  it('reflects open state and emits the native dialog return value on close', async () => {
-    const { root } = await render('<xa-dialog></xa-dialog>');
+  it('syncs native dialog state from the parent-owned open property', async () => {
+    const { root, waitForChanges } = await render('<xa-dialog></xa-dialog>');
     const dialog = root.shadowRoot.querySelector('dialog');
-    let nativeOpen = false;
-    Object.defineProperty(dialog, 'open', { get: () => nativeOpen });
-    const showModal = () => {
-      nativeOpen = true;
-    };
-    const close = (returnValue?: string) => {
-      if (returnValue !== undefined) dialog.returnValue = returnValue;
-      nativeOpen = false;
-      dialog.dispatchEvent(new Event('close'));
-    };
-    Object.defineProperty(dialog, 'showModal', { value: showModal });
-    Object.defineProperty(dialog, 'close', { value: close });
+    const isNativeOpen = mockNativeDialog(dialog);
 
-    let closedValue: string;
-    root.addEventListener('dialogClose', (event: CustomEvent<string>) => {
-      closedValue = event.detail;
-    });
-
-    await root.showModal();
+    root.open = true;
+    await waitForChanges();
+    expect(isNativeOpen()).toBe(true);
     expect(root.open).toBe(true);
 
-    await root.close('confirmed');
+    root.open = false;
+    await waitForChanges();
+    expect(isNativeOpen()).toBe(false);
     expect(root.open).toBe(false);
-    expect(closedValue).toBe('confirmed');
+  });
+
+  it('emits a close request without mutating the parent-owned open property', async () => {
+    const { root, waitForChanges } = await render('<xa-dialog></xa-dialog>');
+    const dialog = root.shadowRoot.querySelector('dialog');
+    mockNativeDialog(dialog);
+
+    root.open = true;
+    await waitForChanges();
+
+    let closeRequests = 0;
+    root.addEventListener('dialogClose', () => closeRequests++);
+    const cancelEvent = new Event('cancel', { cancelable: true });
+    dialog.dispatchEvent(cancelEvent);
+
+    expect(cancelEvent.defaultPrevented).toBe(true);
+    expect(closeRequests).toBe(1);
+    expect(root.open).toBe(true);
   });
 
   it('prevents Escape from closing a non-dismissible dialog', async () => {
     const { root } = await render('<xa-dialog dismissible="false"></xa-dialog>');
     const dialog = root.shadowRoot.querySelector('dialog');
     const cancelEvent = new Event('cancel', { cancelable: true });
+    let closeRequests = 0;
+    root.addEventListener('dialogClose', () => closeRequests++);
 
     dialog.dispatchEvent(cancelEvent);
 
     expect(cancelEvent.defaultPrevented).toBe(true);
+    expect(closeRequests).toBe(0);
   });
 
-  it('closes when the scrim is clicked', async () => {
-    const { root } = await render('<xa-dialog></xa-dialog>');
+  it('emits a close request when the scrim is clicked', async () => {
+    const { root, waitForChanges } = await render('<xa-dialog></xa-dialog>');
     const dialog = root.shadowRoot.querySelector('dialog');
-    let nativeOpen = false;
-    Object.defineProperty(dialog, 'open', { get: () => nativeOpen });
-    Object.defineProperty(dialog, 'showModal', {
-      value: () => {
-        nativeOpen = true;
-      },
-    });
-    Object.defineProperty(dialog, 'close', {
-      value: () => {
-        nativeOpen = false;
-        dialog.dispatchEvent(new Event('close'));
-      },
-    });
+    mockNativeDialog(dialog);
+    root.open = true;
+    await waitForChanges();
 
-    await root.showModal();
+    let closeRequests = 0;
+    root.addEventListener('dialogClose', () => closeRequests++);
     dialog.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 
-    expect(root.open).toBe(false);
+    expect(closeRequests).toBe(1);
+    expect(root.open).toBe(true);
   });
 });

@@ -58,7 +58,9 @@ import type { XaButtonCustomEvent } from '@xavier/core';
 export declare interface XaButton extends Components.XaButton {
 
   buttonClick: EventEmitter<XaButtonCustomEvent<string>>;
-
+  /**
+   * Emitted with the selected state requested by the user.
+   */
   toggleChange: EventEmitter<XaButtonCustomEvent<boolean>>;
 }
 
@@ -110,8 +112,7 @@ export declare interface XaChip extends Components.XaChip {}
 
 
 @ProxyCmp({
-  inputs: ['ariaLabel', 'dismissible', 'open', 'variant'],
-  methods: ['showModal', 'close']
+  inputs: ['ariaLabel', 'dismissible', 'open', 'variant']
 })
 @Component({
   selector: 'xa-dialog',
@@ -124,7 +125,7 @@ export declare interface XaChip extends Components.XaChip {}
 })
 export class XaDialog {
   protected el: HTMLXaDialogElement;
-  @Output() dialogClose = new EventEmitter<XaDialogCustomEvent<string>>();
+  @Output() dialogClose = new EventEmitter<XaDialogCustomEvent<void>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -136,9 +137,9 @@ import type { XaDialogCustomEvent } from '@xavier/core';
 
 export declare interface XaDialog extends Components.XaDialog {
   /**
-   * Emitted after the dialog closes, with its native return value.
+   * Emitted when the user requests dismissal; the owner should set open to false.
    */
-  dialogClose: EventEmitter<XaDialogCustomEvent<string>>;
+  dialogClose: EventEmitter<XaDialogCustomEvent<void>>;
 }
 
 
@@ -174,7 +175,7 @@ export declare interface XaIconButton extends Components.XaIconButton {
 
 @ProxyCmp({
   inputs: ['disabled', 'fieldId', 'invalid', 'name', 'placeholder', 'readonly', 'required', 'supportingText', 'type', 'value'],
-  methods: ['getValue', 'setValue']
+  methods: ['getValue']
 })
 @Component({
   selector: 'xa-input',
@@ -198,7 +199,9 @@ export class XaInput {
 import type { XaInputCustomEvent } from '@xavier/core';
 
 export declare interface XaInput extends Components.XaInput {
-
+  /**
+   * Emitted with the value requested by user input.
+   */
   valueChange: EventEmitter<XaInputCustomEvent<string>>;
 }
 
