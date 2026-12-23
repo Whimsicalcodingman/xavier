@@ -1,4 +1,4 @@
-# ssb-ripple
+# xa-ripple
 
 
 
@@ -23,13 +23,13 @@
 
 ### Used by
 
- - [ssb-button](../button)
+ - [xa-button](../button)
 
 ### Graph
 ```mermaid
 graph TD;
-  ssb-button --> ssb-ripple
-  style ssb-ripple fill:#f9f,stroke:#333,stroke-width:4px
+  xa-button --> xa-ripple
+  style xa-ripple fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
 ----------------------------------------------

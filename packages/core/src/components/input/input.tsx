@@ -1,11 +1,11 @@
 import { Component, Event, EventEmitter, Method, Prop, h, Host } from '@stencil/core';
 
 @Component({
-  tag: 'ssb-input',
+  tag: 'xa-input',
   styleUrl: 'input.scss',
   shadow: false,
 })
-export class SsbInput {
+export class XavierInput {
   @Prop({ reflect: true }) fieldId: string = '';
   @Prop() name: string = '';
   @Prop({ mutable: true, reflect: true }) value: string = '';

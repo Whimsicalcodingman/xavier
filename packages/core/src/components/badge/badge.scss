@@ -5,10 +5,10 @@
   box-sizing: border-box;
   align-items: center;
   justify-content: center;
-  border-radius: var(--ssb-shape-full);
+  border-radius: var(--xa-shape-full);
   padding-inline: 4px;
-  background: var(--ssb-m3-error);
-  color: var(--ssb-m3-on-error);
+  background: var(--xa-m3-error);
+  color: var(--xa-m3-on-error);
   font-family: 'Roboto', sans-serif;
   font-size: 0.6875rem;
   line-height: 1;
@@ -17,13 +17,13 @@
 }
 
 :host([variant='primary']) {
-  background: var(--ssb-m3-primary);
-  color: var(--ssb-m3-on-primary);
+  background: var(--xa-m3-primary);
+  color: var(--xa-m3-on-primary);
 }
 
 :host([variant='secondary']) {
-  background: var(--ssb-m3-secondary);
-  color: var(--ssb-m3-on-secondary);
+  background: var(--xa-m3-secondary);
+  color: var(--xa-m3-on-secondary);
 }
 
 :host(.badge--dot) {

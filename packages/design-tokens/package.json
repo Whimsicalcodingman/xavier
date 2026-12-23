@@ -1,5 +1,5 @@
 {
-  "name": "@stencil-storybook-boilerplate/design-tokens",
+  "name": "@xavier/design-tokens",
   "private": true,
   "type": "module",
   "version": "0.0.1",

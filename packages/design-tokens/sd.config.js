@@ -10,7 +10,7 @@ import {
 } from "style-dictionary/enums"
 
 const THEMES = ["light", "dark"]
-const PREFIX = "ssb"
+const PREFIX = "xa"
 const CONFIG = {
   log: {
     warnings: "disabled",

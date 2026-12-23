@@ -1,5 +1,5 @@
 {
-  "name": "@stencil-storybook-boilerplate/vue",
+  "name": "@xavier/vue",
   "private": true,
   "version": "0.0.1",
   "author": "Artur Sopelnik <artur.sopelnik93@gmail.com>",
@@ -12,7 +12,7 @@
     "tsc": "tsc -p . --outDir ./dist"
   },
   "dependencies": {
-    "@stencil-storybook-boilerplate/core": "*"
+    "@xavier/core": "*"
   },
   "devDependencies": {
     "@stencil/vue-output-target": "^0.14.3",

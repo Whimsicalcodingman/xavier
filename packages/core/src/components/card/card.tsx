@@ -1,14 +1,14 @@
 import { Component, Prop, h, Host } from '@stencil/core';
 
-export type SsbCardVariant = 'elevated' | 'filled' | 'outlined';
+export type XavierCardVariant = 'elevated' | 'filled' | 'outlined';
 
 @Component({
-  tag: 'ssb-card',
+  tag: 'xa-card',
   styleUrl: 'card.scss',
   shadow: true,
 })
-export class SsbCard {
-  @Prop({ reflect: true }) variant: SsbCardVariant = 'elevated';
+export class XavierCard {
+  @Prop({ reflect: true }) variant: XavierCardVariant = 'elevated';
 
   render() {
     return (

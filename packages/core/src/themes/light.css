@@ -1,7 +1,7 @@
 @import '@fontsource/roboto/latin-400.css';
 @import '@fontsource/roboto/latin-500.css';
 @import '@fontsource/roboto/latin-700.css';
-@import '@stencil-storybook-boilerplate/design-tokens/dist/css/variables.light.css';
+@import '@xavier/design-tokens/dist/css/variables.light.css';
 
 :root,
 :host {

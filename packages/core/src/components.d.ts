@@ -5,14 +5,14 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { SsbBadgeVariant } from "./components/badge/badge";
-import { SsbButtonVariant } from "./components/button/button";
-import { SsbCardVariant } from "./components/card/card";
-export { SsbBadgeVariant } from "./components/badge/badge";
-export { SsbButtonVariant } from "./components/button/button";
-export { SsbCardVariant } from "./components/card/card";
+import { XavierBadgeVariant } from "./components/badge/badge";
+import { XavierButtonVariant } from "./components/button/button";
+import { XavierCardVariant } from "./components/card/card";
+export { XavierBadgeVariant } from "./components/badge/badge";
+export { XavierButtonVariant } from "./components/button/button";
+export { XavierCardVariant } from "./components/card/card";
 export namespace Components {
-    interface SsbBadge {
+    interface XaBadge {
         /**
           * @default ''
          */
@@ -32,9 +32,9 @@ export namespace Components {
         /**
           * @default 'error'
          */
-        "variant": SsbBadgeVariant;
+        "variant": XavierBadgeVariant;
     }
-    interface SsbButton {
+    interface XaButton {
         /**
           * @default ''
          */
@@ -70,15 +70,15 @@ export namespace Components {
         /**
           * @default 'filled'
          */
-        "variant": SsbButtonVariant;
+        "variant": XavierButtonVariant;
     }
-    interface SsbCard {
+    interface XaCard {
         /**
           * @default 'elevated'
          */
-        "variant": SsbCardVariant;
+        "variant": XavierCardVariant;
     }
-    interface SsbInput {
+    interface XaInput {
         /**
           * @default false
          */
@@ -122,7 +122,7 @@ export namespace Components {
          */
         "value": string;
     }
-    interface SsbLabel {
+    interface XaLabel {
         /**
           * @default ''
          */
@@ -132,92 +132,92 @@ export namespace Components {
          */
         "required": boolean;
     }
-    interface SsbRipple {
+    interface XaRipple {
         /**
           * @default false
          */
         "disabled": boolean;
     }
 }
-export interface SsbButtonCustomEvent<T> extends CustomEvent<T> {
+export interface XaButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLSsbButtonElement;
+    target: HTMLXaButtonElement;
 }
-export interface SsbInputCustomEvent<T> extends CustomEvent<T> {
+export interface XaInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLSsbInputElement;
+    target: HTMLXaInputElement;
 }
 declare global {
-    interface HTMLSsbBadgeElement extends Components.SsbBadge, HTMLStencilElement {
+    interface HTMLXaBadgeElement extends Components.XaBadge, HTMLStencilElement {
     }
-    var HTMLSsbBadgeElement: {
-        prototype: HTMLSsbBadgeElement;
-        new (): HTMLSsbBadgeElement;
+    var HTMLXaBadgeElement: {
+        prototype: HTMLXaBadgeElement;
+        new (): HTMLXaBadgeElement;
     };
-    interface HTMLSsbButtonElementEventMap {
+    interface HTMLXaButtonElementEventMap {
         "buttonClick": string;
         "toggleChange": boolean;
     }
-    interface HTMLSsbButtonElement extends Components.SsbButton, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLSsbButtonElementEventMap>(type: K, listener: (this: HTMLSsbButtonElement, ev: SsbButtonCustomEvent<HTMLSsbButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLXaButtonElement extends Components.XaButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLXaButtonElementEventMap>(type: K, listener: (this: HTMLXaButtonElement, ev: XaButtonCustomEvent<HTMLXaButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLSsbButtonElementEventMap>(type: K, listener: (this: HTMLSsbButtonElement, ev: SsbButtonCustomEvent<HTMLSsbButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLXaButtonElementEventMap>(type: K, listener: (this: HTMLXaButtonElement, ev: XaButtonCustomEvent<HTMLXaButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLSsbButtonElement: {
-        prototype: HTMLSsbButtonElement;
-        new (): HTMLSsbButtonElement;
+    var HTMLXaButtonElement: {
+        prototype: HTMLXaButtonElement;
+        new (): HTMLXaButtonElement;
     };
-    interface HTMLSsbCardElement extends Components.SsbCard, HTMLStencilElement {
+    interface HTMLXaCardElement extends Components.XaCard, HTMLStencilElement {
     }
-    var HTMLSsbCardElement: {
-        prototype: HTMLSsbCardElement;
-        new (): HTMLSsbCardElement;
+    var HTMLXaCardElement: {
+        prototype: HTMLXaCardElement;
+        new (): HTMLXaCardElement;
     };
-    interface HTMLSsbInputElementEventMap {
+    interface HTMLXaInputElementEventMap {
         "valueChange": string;
     }
-    interface HTMLSsbInputElement extends Components.SsbInput, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLSsbInputElementEventMap>(type: K, listener: (this: HTMLSsbInputElement, ev: SsbInputCustomEvent<HTMLSsbInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLXaInputElement extends Components.XaInput, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLXaInputElementEventMap>(type: K, listener: (this: HTMLXaInputElement, ev: XaInputCustomEvent<HTMLXaInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLSsbInputElementEventMap>(type: K, listener: (this: HTMLSsbInputElement, ev: SsbInputCustomEvent<HTMLSsbInputElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLXaInputElementEventMap>(type: K, listener: (this: HTMLXaInputElement, ev: XaInputCustomEvent<HTMLXaInputElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLSsbInputElement: {
-        prototype: HTMLSsbInputElement;
-        new (): HTMLSsbInputElement;
+    var HTMLXaInputElement: {
+        prototype: HTMLXaInputElement;
+        new (): HTMLXaInputElement;
     };
-    interface HTMLSsbLabelElement extends Components.SsbLabel, HTMLStencilElement {
+    interface HTMLXaLabelElement extends Components.XaLabel, HTMLStencilElement {
     }
-    var HTMLSsbLabelElement: {
-        prototype: HTMLSsbLabelElement;
-        new (): HTMLSsbLabelElement;
+    var HTMLXaLabelElement: {
+        prototype: HTMLXaLabelElement;
+        new (): HTMLXaLabelElement;
     };
-    interface HTMLSsbRippleElement extends Components.SsbRipple, HTMLStencilElement {
+    interface HTMLXaRippleElement extends Components.XaRipple, HTMLStencilElement {
     }
-    var HTMLSsbRippleElement: {
-        prototype: HTMLSsbRippleElement;
-        new (): HTMLSsbRippleElement;
+    var HTMLXaRippleElement: {
+        prototype: HTMLXaRippleElement;
+        new (): HTMLXaRippleElement;
     };
     interface HTMLElementTagNameMap {
-        "ssb-badge": HTMLSsbBadgeElement;
-        "ssb-button": HTMLSsbButtonElement;
-        "ssb-card": HTMLSsbCardElement;
-        "ssb-input": HTMLSsbInputElement;
-        "ssb-label": HTMLSsbLabelElement;
-        "ssb-ripple": HTMLSsbRippleElement;
+        "xa-badge": HTMLXaBadgeElement;
+        "xa-button": HTMLXaButtonElement;
+        "xa-card": HTMLXaCardElement;
+        "xa-input": HTMLXaInputElement;
+        "xa-label": HTMLXaLabelElement;
+        "xa-ripple": HTMLXaRippleElement;
     }
 }
 declare namespace LocalJSX {
-    interface SsbBadge {
+    interface XaBadge {
         /**
           * @default ''
          */
@@ -237,9 +237,9 @@ declare namespace LocalJSX {
         /**
           * @default 'error'
          */
-        "variant"?: SsbBadgeVariant;
+        "variant"?: XavierBadgeVariant;
     }
-    interface SsbButton {
+    interface XaButton {
         /**
           * @default ''
          */
@@ -252,8 +252,8 @@ declare namespace LocalJSX {
           * @default ''
          */
         "name"?: string;
-        "onButtonClick"?: (event: SsbButtonCustomEvent<string>) => void;
-        "onToggleChange"?: (event: SsbButtonCustomEvent<boolean>) => void;
+        "onButtonClick"?: (event: XaButtonCustomEvent<string>) => void;
+        "onToggleChange"?: (event: XaButtonCustomEvent<boolean>) => void;
         /**
           * @default true
          */
@@ -277,15 +277,15 @@ declare namespace LocalJSX {
         /**
           * @default 'filled'
          */
-        "variant"?: SsbButtonVariant;
+        "variant"?: XavierButtonVariant;
     }
-    interface SsbCard {
+    interface XaCard {
         /**
           * @default 'elevated'
          */
-        "variant"?: SsbCardVariant;
+        "variant"?: XavierCardVariant;
     }
-    interface SsbInput {
+    interface XaInput {
         /**
           * @default false
          */
@@ -302,7 +302,7 @@ declare namespace LocalJSX {
           * @default ''
          */
         "name"?: string;
-        "onValueChange"?: (event: SsbInputCustomEvent<string>) => void;
+        "onValueChange"?: (event: XaInputCustomEvent<string>) => void;
         /**
           * @default ''
          */
@@ -328,7 +328,7 @@ declare namespace LocalJSX {
          */
         "value"?: string;
     }
-    interface SsbLabel {
+    interface XaLabel {
         /**
           * @default ''
          */
@@ -338,22 +338,22 @@ declare namespace LocalJSX {
          */
         "required"?: boolean;
     }
-    interface SsbRipple {
+    interface XaRipple {
         /**
           * @default false
          */
         "disabled"?: boolean;
     }
 
-    interface SsbBadgeAttributes {
-        "variant": SsbBadgeVariant;
+    interface XaBadgeAttributes {
+        "variant": XavierBadgeVariant;
         "dot": boolean;
         "value": string;
         "max": number;
         "ariaLabel": string;
     }
-    interface SsbButtonAttributes {
-        "variant": SsbButtonVariant;
+    interface XaButtonAttributes {
+        "variant": XavierButtonVariant;
         "disabled": boolean;
         "toggle": boolean;
         "selected": boolean;
@@ -363,10 +363,10 @@ declare namespace LocalJSX {
         "ariaLabel": string;
         "ripple": boolean;
     }
-    interface SsbCardAttributes {
-        "variant": SsbCardVariant;
+    interface XaCardAttributes {
+        "variant": XavierCardVariant;
     }
-    interface SsbInputAttributes {
+    interface XaInputAttributes {
         "fieldId": string;
         "name": string;
         "value": string;
@@ -378,33 +378,33 @@ declare namespace LocalJSX {
         "required": boolean;
         "invalid": boolean;
     }
-    interface SsbLabelAttributes {
+    interface XaLabelAttributes {
         "htmlFor": string;
         "required": boolean;
     }
-    interface SsbRippleAttributes {
+    interface XaRippleAttributes {
         "disabled": boolean;
     }
 
     interface IntrinsicElements {
-        "ssb-badge": Omit<SsbBadge, keyof SsbBadgeAttributes> & { [K in keyof SsbBadge & keyof SsbBadgeAttributes]?: SsbBadge[K] } & { [K in keyof SsbBadge & keyof SsbBadgeAttributes as `attr:${K}`]?: SsbBadgeAttributes[K] } & { [K in keyof SsbBadge & keyof SsbBadgeAttributes as `prop:${K}`]?: SsbBadge[K] };
-        "ssb-button": Omit<SsbButton, keyof SsbButtonAttributes> & { [K in keyof SsbButton & keyof SsbButtonAttributes]?: SsbButton[K] } & { [K in keyof SsbButton & keyof SsbButtonAttributes as `attr:${K}`]?: SsbButtonAttributes[K] } & { [K in keyof SsbButton & keyof SsbButtonAttributes as `prop:${K}`]?: SsbButton[K] };
-        "ssb-card": Omit<SsbCard, keyof SsbCardAttributes> & { [K in keyof SsbCard & keyof SsbCardAttributes]?: SsbCard[K] } & { [K in keyof SsbCard & keyof SsbCardAttributes as `attr:${K}`]?: SsbCardAttributes[K] } & { [K in keyof SsbCard & keyof SsbCardAttributes as `prop:${K}`]?: SsbCard[K] };
-        "ssb-input": Omit<SsbInput, keyof SsbInputAttributes> & { [K in keyof SsbInput & keyof SsbInputAttributes]?: SsbInput[K] } & { [K in keyof SsbInput & keyof SsbInputAttributes as `attr:${K}`]?: SsbInputAttributes[K] } & { [K in keyof SsbInput & keyof SsbInputAttributes as `prop:${K}`]?: SsbInput[K] };
-        "ssb-label": Omit<SsbLabel, keyof SsbLabelAttributes> & { [K in keyof SsbLabel & keyof SsbLabelAttributes]?: SsbLabel[K] } & { [K in keyof SsbLabel & keyof SsbLabelAttributes as `attr:${K}`]?: SsbLabelAttributes[K] } & { [K in keyof SsbLabel & keyof SsbLabelAttributes as `prop:${K}`]?: SsbLabel[K] };
-        "ssb-ripple": Omit<SsbRipple, keyof SsbRippleAttributes> & { [K in keyof SsbRipple & keyof SsbRippleAttributes]?: SsbRipple[K] } & { [K in keyof SsbRipple & keyof SsbRippleAttributes as `attr:${K}`]?: SsbRippleAttributes[K] } & { [K in keyof SsbRipple & keyof SsbRippleAttributes as `prop:${K}`]?: SsbRipple[K] };
+        "xa-badge": Omit<XaBadge, keyof XaBadgeAttributes> & { [K in keyof XaBadge & keyof XaBadgeAttributes]?: XaBadge[K] } & { [K in keyof XaBadge & keyof XaBadgeAttributes as `attr:${K}`]?: XaBadgeAttributes[K] } & { [K in keyof XaBadge & keyof XaBadgeAttributes as `prop:${K}`]?: XaBadge[K] };
+        "xa-button": Omit<XaButton, keyof XaButtonAttributes> & { [K in keyof XaButton & keyof XaButtonAttributes]?: XaButton[K] } & { [K in keyof XaButton & keyof XaButtonAttributes as `attr:${K}`]?: XaButtonAttributes[K] } & { [K in keyof XaButton & keyof XaButtonAttributes as `prop:${K}`]?: XaButton[K] };
+        "xa-card": Omit<XaCard, keyof XaCardAttributes> & { [K in keyof XaCard & keyof XaCardAttributes]?: XaCard[K] } & { [K in keyof XaCard & keyof XaCardAttributes as `attr:${K}`]?: XaCardAttributes[K] } & { [K in keyof XaCard & keyof XaCardAttributes as `prop:${K}`]?: XaCard[K] };
+        "xa-input": Omit<XaInput, keyof XaInputAttributes> & { [K in keyof XaInput & keyof XaInputAttributes]?: XaInput[K] } & { [K in keyof XaInput & keyof XaInputAttributes as `attr:${K}`]?: XaInputAttributes[K] } & { [K in keyof XaInput & keyof XaInputAttributes as `prop:${K}`]?: XaInput[K] };
+        "xa-label": Omit<XaLabel, keyof XaLabelAttributes> & { [K in keyof XaLabel & keyof XaLabelAttributes]?: XaLabel[K] } & { [K in keyof XaLabel & keyof XaLabelAttributes as `attr:${K}`]?: XaLabelAttributes[K] } & { [K in keyof XaLabel & keyof XaLabelAttributes as `prop:${K}`]?: XaLabel[K] };
+        "xa-ripple": Omit<XaRipple, keyof XaRippleAttributes> & { [K in keyof XaRipple & keyof XaRippleAttributes]?: XaRipple[K] } & { [K in keyof XaRipple & keyof XaRippleAttributes as `attr:${K}`]?: XaRippleAttributes[K] } & { [K in keyof XaRipple & keyof XaRippleAttributes as `prop:${K}`]?: XaRipple[K] };
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "ssb-badge": LocalJSX.IntrinsicElements["ssb-badge"] & JSXBase.HTMLAttributes<HTMLSsbBadgeElement>;
-            "ssb-button": LocalJSX.IntrinsicElements["ssb-button"] & JSXBase.HTMLAttributes<HTMLSsbButtonElement>;
-            "ssb-card": LocalJSX.IntrinsicElements["ssb-card"] & JSXBase.HTMLAttributes<HTMLSsbCardElement>;
-            "ssb-input": LocalJSX.IntrinsicElements["ssb-input"] & JSXBase.HTMLAttributes<HTMLSsbInputElement>;
-            "ssb-label": LocalJSX.IntrinsicElements["ssb-label"] & JSXBase.HTMLAttributes<HTMLSsbLabelElement>;
-            "ssb-ripple": LocalJSX.IntrinsicElements["ssb-ripple"] & JSXBase.HTMLAttributes<HTMLSsbRippleElement>;
+            "xa-badge": LocalJSX.IntrinsicElements["xa-badge"] & JSXBase.HTMLAttributes<HTMLXaBadgeElement>;
+            "xa-button": LocalJSX.IntrinsicElements["xa-button"] & JSXBase.HTMLAttributes<HTMLXaButtonElement>;
+            "xa-card": LocalJSX.IntrinsicElements["xa-card"] & JSXBase.HTMLAttributes<HTMLXaCardElement>;
+            "xa-input": LocalJSX.IntrinsicElements["xa-input"] & JSXBase.HTMLAttributes<HTMLXaInputElement>;
+            "xa-label": LocalJSX.IntrinsicElements["xa-label"] & JSXBase.HTMLAttributes<HTMLXaLabelElement>;
+            "xa-ripple": LocalJSX.IntrinsicElements["xa-ripple"] & JSXBase.HTMLAttributes<HTMLXaRippleElement>;
         }
     }
 }

@@ -2,23 +2,23 @@
   display: block;
   box-sizing: border-box;
   border: 1px solid transparent;
-  border-radius: var(--ssb-shape-medium);
+  border-radius: var(--xa-shape-medium);
   padding: 16px;
-  background: var(--ssb-m3-surface-container-low);
-  color: var(--ssb-m3-on-surface);
+  background: var(--xa-m3-surface-container-low);
+  color: var(--xa-m3-on-surface);
   font-family: 'Roboto', sans-serif;
   box-shadow:
-    0 1px 2px color-mix(in srgb, var(--ssb-m3-shadow) 30%, transparent),
-    0 1px 3px 1px color-mix(in srgb, var(--ssb-m3-shadow) 15%, transparent);
+    0 1px 2px color-mix(in srgb, var(--xa-m3-shadow) 30%, transparent),
+    0 1px 3px 1px color-mix(in srgb, var(--xa-m3-shadow) 15%, transparent);
 }
 
 :host([variant='filled']) {
-  background: var(--ssb-m3-surface-container-highest);
+  background: var(--xa-m3-surface-container-highest);
   box-shadow: none;
 }
 
 :host([variant='outlined']) {
-  border-color: var(--ssb-m3-outline-variant);
-  background: var(--ssb-m3-surface);
+  border-color: var(--xa-m3-outline-variant);
+  background: var(--xa-m3-surface);
   box-shadow: none;
 }

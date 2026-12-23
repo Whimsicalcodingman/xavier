@@ -2,10 +2,10 @@
 import * as d from './components';
 
 export const DIRECTIVES = [
-  d.SsbBadge,
-  d.SsbButton,
-  d.SsbCard,
-  d.SsbInput,
-  d.SsbLabel,
-  d.SsbRipple
+  d.XaBadge,
+  d.XaButton,
+  d.XaCard,
+  d.XaInput,
+  d.XaLabel,
+  d.XaRipple
 ];

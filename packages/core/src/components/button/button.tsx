@@ -1,14 +1,14 @@
 import { Component, Event, EventEmitter, Prop, h, Host } from '@stencil/core';
 
-export type SsbButtonVariant = 'filled' | 'tonal' | 'outlined' | 'text';
+export type XavierButtonVariant = 'filled' | 'tonal' | 'outlined' | 'text';
 
 @Component({
-  tag: 'ssb-button',
+  tag: 'xa-button',
   styleUrl: 'button.scss',
   shadow: true,
 })
-export class SsbButton {
-  @Prop({ reflect: true }) variant: SsbButtonVariant = 'filled';
+export class XavierButton {
+  @Prop({ reflect: true }) variant: XavierButtonVariant = 'filled';
   @Prop({ reflect: true }) disabled: boolean = false;
   @Prop({ reflect: true }) toggle: boolean = false;
   @Prop({ reflect: true, mutable: true }) selected: boolean = false;
@@ -51,7 +51,7 @@ export class SsbButton {
 
     return (
       <Host>
-        {this.ripple ? <ssb-ripple disabled={this.disabled}>{button}</ssb-ripple> : button}
+        {this.ripple ? <xa-ripple disabled={this.disabled}>{button}</xa-ripple> : button}
       </Host>
     );
   }

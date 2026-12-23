@@ -4,7 +4,7 @@ import { Plugin } from "vue"
 import {
   applyPolyfills,
   defineCustomElements,
-} from "@stencil-storybook-boilerplate/core/loader"
+} from "@xavier/core/loader"
 
 export const ComponentLibrary: Plugin = {
   async install() {

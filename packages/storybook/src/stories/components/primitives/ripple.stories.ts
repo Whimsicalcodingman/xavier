@@ -1,7 +1,7 @@
 import { html } from "lit"
 import type { Meta, StoryObj } from "@storybook/web-components-vite"
 
-type SsbRippleArgs = {
+type XavierRippleArgs = {
   disabled: boolean
 }
 
@@ -14,14 +14,14 @@ const meta = {
   args: {
     disabled: false,
   },
-} satisfies Meta<SsbRippleArgs>
+} satisfies Meta<XavierRippleArgs>
 
 export default meta
-type Story = StoryObj<SsbRippleArgs>
+type Story = StoryObj<XavierRippleArgs>
 
 export const Default: Story = {
   render: (args) => html`
-    <ssb-ripple ?disabled=${args.disabled}>
+    <xa-ripple ?disabled=${args.disabled}>
       <button
         type="button"
         style="
@@ -29,14 +29,14 @@ export const Default: Story = {
           border-radius: 9999px;
           min-height: 40px;
           padding: 10px 24px;
-          background: var(--ssb-m3-primary);
-          color: var(--ssb-m3-on-primary);
+          background: var(--xa-m3-primary);
+          color: var(--xa-m3-on-primary);
           font: 500 0.875rem/1.25rem Roboto, sans-serif;
           cursor: pointer;
         "
       >
         Press me
       </button>
-    </ssb-ripple>
+    </xa-ripple>
   `,
 }

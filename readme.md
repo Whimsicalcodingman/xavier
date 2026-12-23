@@ -21,11 +21,11 @@ npm install
 Run Storybook with the Stencil components:
 
 ```bash
-npm run storybook --workspace=@stencil-storybook-boilerplate/storybook
+npm run storybook --workspace=@xavier/storybook
 ```
 
 Run component specs:
 
 ```bash
-npm run test.spec --workspace=@stencil-storybook-boilerplate/core
+npm run test.spec --workspace=@xavier/core
 ```

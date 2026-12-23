@@ -1,14 +1,14 @@
 import { Component, Prop, h, Host } from '@stencil/core';
 
-export type SsbBadgeVariant = 'primary' | 'secondary' | 'error';
+export type XavierBadgeVariant = 'primary' | 'secondary' | 'error';
 
 @Component({
-  tag: 'ssb-badge',
+  tag: 'xa-badge',
   styleUrl: 'badge.scss',
   shadow: true,
 })
-export class SsbBadge {
-  @Prop({ reflect: true }) variant: SsbBadgeVariant = 'error';
+export class XavierBadge {
+  @Prop({ reflect: true }) variant: XavierBadgeVariant = 'error';
   @Prop({ reflect: true }) dot: boolean = false;
   @Prop() value: number | string = '';
   @Prop() max: number = 99;

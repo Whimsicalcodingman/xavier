@@ -1,5 +1,5 @@
 {
-  "name": "@stencil-storybook-boilerplate/core",
+  "name": "@xavier/core",
   "private": true,
   "type": "module",
   "version": "0.0.1",

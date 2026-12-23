@@ -8,21 +8,21 @@
 /* eslint-disable */
 
 import { createComponent, type SerializeShadowRootOptions, type HydrateModule } from '@stencil/react-output-target/ssr';
-import type { Components } from '@stencil-storybook-boilerplate/core/dist/components';
+import type { Components } from '@xavier/core/dist/components';
 // @ts-ignore - ignore potential type issues as the project is importing itself
-import * as clientComponents from '@stencil-storybook-boilerplate/core/client';
-import { SsbInput as SsbInputElement } from '@stencil-storybook-boilerplate/core/dist/components/ssb-input.js';
-import type { SsbInputCustomEvent } from '@stencil-storybook-boilerplate/core';
+import * as clientComponents from '@xavier/core/client';
+import { XaInput as XaInputElement } from '@xavier/core/dist/components/xa-input.js';
+import type { XaInputCustomEvent } from '@xavier/core';
 import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';
 
 export const serializeShadowRoot: SerializeShadowRootOptions = { default: "declarative-shadow-dom" };
 
-export type SsbInputEvents = {
-  onValueChange: EventName<SsbInputCustomEvent<string>>
+export type XaInputEvents = {
+  onValueChange: EventName<XaInputCustomEvent<string>>
 };
 
-export const SsbInput: StencilReactComponent<SsbInputElement, SsbInputEvents, Components.SsbInput> = /*@__PURE__*/ createComponent<SsbInputElement, SsbInputEvents, Components.SsbInput>({
-    tagName: 'ssb-input',
+export const XaInput: StencilReactComponent<XaInputElement, XaInputEvents, Components.XaInput> = /*@__PURE__*/ createComponent<XaInputElement, XaInputEvents, Components.XaInput>({
+    tagName: 'xa-input',
     properties: {
       fieldId: 'field-id',
       name: 'name',
@@ -35,7 +35,7 @@ export const SsbInput: StencilReactComponent<SsbInputElement, SsbInputEvents, Co
       required: 'required',
       invalid: 'invalid'
     },
-    hydrateModule: typeof window === 'undefined' ? (import('@stencil-storybook-boilerplate/core/hydrate') as Promise<HydrateModule>) : undefined,
-    clientModule: clientComponents.SsbInput as StencilReactComponent<SsbInputElement, SsbInputEvents, Components.SsbInput>,
+    hydrateModule: typeof window === 'undefined' ? (import('@xavier/core/hydrate') as Promise<HydrateModule>) : undefined,
+    clientModule: clientComponents.XaInput as StencilReactComponent<XaInputElement, XaInputEvents, Components.XaInput>,
     serializeShadowRoot,
 });

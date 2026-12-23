@@ -1,5 +1,5 @@
 {
-  "name": "root",
+  "name": "xavier",
   "private": true,
   "workspaces": [
     "packages/*"
@@ -20,7 +20,7 @@
   },
   "scripts": {
     "build": "npm run build:tokens && npx lerna run build",
-    "build:tokens": "npx lerna run build --scope='@stencil-storybook-boilerplate/design-tokens'",
+    "build:tokens": "npx lerna run build --scope='@xavier/design-tokens'",
     "update": "npx npm-check-updates -u",
     "format": "npx prettier . --write",
     "lint": "npx eslint .  --fix"

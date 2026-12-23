@@ -2,7 +2,7 @@ import { html } from "lit"
 import type { Meta, StoryObj } from "@storybook/web-components-vite"
 import { fn } from "storybook/test"
 
-type SsbInputArgs = {
+type XavierInputArgs = {
   label: string
   placeholder: string
   supportingText: string
@@ -34,16 +34,16 @@ const meta = {
   argTypes: {
     value: { control: "text" },
   },
-} satisfies Meta<SsbInputArgs>
+} satisfies Meta<XavierInputArgs>
 
 export default meta
-type Story = StoryObj<SsbInputArgs>
+type Story = StoryObj<XavierInputArgs>
 
 export const Default: Story = {
   render: (args) => html`
     <div style="display:grid; width:280px; gap:6px;">
-      <ssb-label html-for="email" ?required=${args.required}>${args.label}</ssb-label>
-      <ssb-input
+      <xa-label html-for="email" ?required=${args.required}>${args.label}</xa-label>
+      <xa-input
         field-id="email"
         placeholder=${args.placeholder}
         supporting-text=${args.supportingText}
@@ -54,7 +54,7 @@ export const Default: Story = {
         ?required=${args.required}
         ?invalid=${args.invalid}
         @valueChange=${args.onValueChange}
-      ></ssb-input>
+      ></xa-input>
     </div>
   `,
 }
@@ -63,20 +63,20 @@ export const States: Story = {
   render: () => html`
     <div style="display:grid; width:280px; gap:20px;">
       <div style="display:grid; gap:6px;">
-        <ssb-label html-for="normal">Normal</ssb-label>
-        <ssb-input field-id="normal" placeholder="Enter text"></ssb-input>
+        <xa-label html-for="normal">Normal</xa-label>
+        <xa-input field-id="normal" placeholder="Enter text"></xa-input>
       </div>
       <div style="display:grid; gap:6px;">
-        <ssb-label html-for="required" required>Required</ssb-label>
-        <ssb-input field-id="required" required placeholder="Required"></ssb-input>
+        <xa-label html-for="required" required>Required</xa-label>
+        <xa-input field-id="required" required placeholder="Required"></xa-input>
       </div>
       <div style="display:grid; gap:6px;">
-        <ssb-label html-for="invalid">Invalid</ssb-label>
-        <ssb-input field-id="invalid" invalid supporting-text="This value is not valid" value="invalid"></ssb-input>
+        <xa-label html-for="invalid">Invalid</xa-label>
+        <xa-input field-id="invalid" invalid supporting-text="This value is not valid" value="invalid"></xa-input>
       </div>
       <div style="display:grid; gap:6px;">
-        <ssb-label html-for="disabled">Disabled</ssb-label>
-        <ssb-input field-id="disabled" disabled value="Disabled"></ssb-input>
+        <xa-label html-for="disabled">Disabled</xa-label>
+        <xa-input field-id="disabled" disabled value="Disabled"></xa-input>
       </div>
     </div>
   `,

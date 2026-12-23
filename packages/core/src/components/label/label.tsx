@@ -1,11 +1,11 @@
 import { Component, Prop, h, Host } from '@stencil/core';
 
 @Component({
-  tag: 'ssb-label',
+  tag: 'xa-label',
   styleUrl: 'label.scss',
   shadow: false,
 })
-export class SsbLabel {
+export class XavierLabel {
   @Prop() htmlFor: string = '';
   @Prop({ reflect: true }) required: boolean = false;
 

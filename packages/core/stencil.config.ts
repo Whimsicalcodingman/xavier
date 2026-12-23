@@ -6,7 +6,7 @@ import postcss from 'rollup-plugin-postcss';
 import { sass } from '@stencil/sass';
 
 export const config: Config = {
-  namespace: 'stencil-storybook-boilerplate',
+  namespace: 'xavier',
   outputTargets: [
     {
       type: 'dist',
@@ -43,19 +43,19 @@ export const config: Config = {
       serviceWorker: null, // disable service workers
     },
     angularOutputTarget({
-      componentCorePackage: '@stencil-storybook-boilerplate/core',
+      componentCorePackage: '@xavier/core',
       outputType: 'component',
       directivesProxyFile: '../angular/projects/component-library/src/lib/stencil-generated/components.ts',
       directivesArrayFile: '../angular/projects/component-library/src/lib/stencil-generated/index.ts',
     }),
     vueOutputTarget({
-      componentCorePackage: '@stencil-storybook-boilerplate/core',
+      componentCorePackage: '@xavier/core',
       proxiesFile: '../vue/lib/stencil-generated/components.ts',
     }),
     reactOutputTarget({
       outDir: '../react/lib/components/stencil-generated/',
-      hydrateModule: '@stencil-storybook-boilerplate/core/hydrate',
-      clientModule: '@stencil-storybook-boilerplate/core/client',
+      hydrateModule: '@xavier/core/hydrate',
+      clientModule: '@xavier/core/client',
       esModules: true,
     }),
     {

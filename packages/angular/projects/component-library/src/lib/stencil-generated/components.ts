@@ -4,22 +4,22 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Even
 
 import { ProxyCmp } from './angular-component-lib/utils';
 
-import { Components } from '@stencil-storybook-boilerplate/core';
+import { Components } from '@xavier/core';
 
 
 @ProxyCmp({
   inputs: ['ariaLabel', 'dot', 'max', 'value', 'variant']
 })
 @Component({
-  selector: 'ssb-badge',
+  selector: 'xa-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['ariaLabel', 'dot', 'max', 'value', 'variant'],
   standalone: false
 })
-export class SsbBadge {
-  protected el: HTMLSsbBadgeElement;
+export class XaBadge {
+  protected el: HTMLXaBadgeElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -27,14 +27,14 @@ export class SsbBadge {
 }
 
 
-export declare interface SsbBadge extends Components.SsbBadge {}
+export declare interface XaBadge extends Components.XaBadge {}
 
 
 @ProxyCmp({
   inputs: ['ariaLabel', 'disabled', 'name', 'ripple', 'selected', 'toggle', 'type', 'value', 'variant']
 })
 @Component({
-  selector: 'ssb-button',
+  selector: 'xa-button',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -42,10 +42,10 @@ export declare interface SsbBadge extends Components.SsbBadge {}
   outputs: ['buttonClick', 'toggleChange'],
   standalone: false
 })
-export class SsbButton {
-  protected el: HTMLSsbButtonElement;
-  @Output() buttonClick = new EventEmitter<SsbButtonCustomEvent<string>>();
-  @Output() toggleChange = new EventEmitter<SsbButtonCustomEvent<boolean>>();
+export class XaButton {
+  protected el: HTMLXaButtonElement;
+  @Output() buttonClick = new EventEmitter<XaButtonCustomEvent<string>>();
+  @Output() toggleChange = new EventEmitter<XaButtonCustomEvent<boolean>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -53,13 +53,13 @@ export class SsbButton {
 }
 
 
-import type { SsbButtonCustomEvent } from '@stencil-storybook-boilerplate/core';
+import type { XaButtonCustomEvent } from '@xavier/core';
 
-export declare interface SsbButton extends Components.SsbButton {
+export declare interface XaButton extends Components.XaButton {
 
-  buttonClick: EventEmitter<SsbButtonCustomEvent<string>>;
+  buttonClick: EventEmitter<XaButtonCustomEvent<string>>;
 
-  toggleChange: EventEmitter<SsbButtonCustomEvent<boolean>>;
+  toggleChange: EventEmitter<XaButtonCustomEvent<boolean>>;
 }
 
 
@@ -67,15 +67,15 @@ export declare interface SsbButton extends Components.SsbButton {
   inputs: ['variant']
 })
 @Component({
-  selector: 'ssb-card',
+  selector: 'xa-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['variant'],
   standalone: false
 })
-export class SsbCard {
-  protected el: HTMLSsbCardElement;
+export class XaCard {
+  protected el: HTMLXaCardElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -83,7 +83,7 @@ export class SsbCard {
 }
 
 
-export declare interface SsbCard extends Components.SsbCard {}
+export declare interface XaCard extends Components.XaCard {}
 
 
 @ProxyCmp({
@@ -91,7 +91,7 @@ export declare interface SsbCard extends Components.SsbCard {}
   methods: ['getValue', 'setValue']
 })
 @Component({
-  selector: 'ssb-input',
+  selector: 'xa-input',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -99,9 +99,9 @@ export declare interface SsbCard extends Components.SsbCard {}
   outputs: ['valueChange'],
   standalone: false
 })
-export class SsbInput {
-  protected el: HTMLSsbInputElement;
-  @Output() valueChange = new EventEmitter<SsbInputCustomEvent<string>>();
+export class XaInput {
+  protected el: HTMLXaInputElement;
+  @Output() valueChange = new EventEmitter<XaInputCustomEvent<string>>();
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -109,11 +109,11 @@ export class SsbInput {
 }
 
 
-import type { SsbInputCustomEvent } from '@stencil-storybook-boilerplate/core';
+import type { XaInputCustomEvent } from '@xavier/core';
 
-export declare interface SsbInput extends Components.SsbInput {
+export declare interface XaInput extends Components.XaInput {
 
-  valueChange: EventEmitter<SsbInputCustomEvent<string>>;
+  valueChange: EventEmitter<XaInputCustomEvent<string>>;
 }
 
 
@@ -121,15 +121,15 @@ export declare interface SsbInput extends Components.SsbInput {
   inputs: ['htmlFor', 'required']
 })
 @Component({
-  selector: 'ssb-label',
+  selector: 'xa-label',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['htmlFor', 'required'],
   standalone: false
 })
-export class SsbLabel {
-  protected el: HTMLSsbLabelElement;
+export class XaLabel {
+  protected el: HTMLXaLabelElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -137,22 +137,22 @@ export class SsbLabel {
 }
 
 
-export declare interface SsbLabel extends Components.SsbLabel {}
+export declare interface XaLabel extends Components.XaLabel {}
 
 
 @ProxyCmp({
   inputs: ['disabled']
 })
 @Component({
-  selector: 'ssb-ripple',
+  selector: 'xa-ripple',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['disabled'],
   standalone: false
 })
-export class SsbRipple {
-  protected el: HTMLSsbRippleElement;
+export class XaRipple {
+  protected el: HTMLXaRippleElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
     this.el = r.nativeElement;
@@ -160,6 +160,6 @@ export class SsbRipple {
 }
 
 
-export declare interface SsbRipple extends Components.SsbRipple {}
+export declare interface XaRipple extends Components.XaRipple {}
 
 

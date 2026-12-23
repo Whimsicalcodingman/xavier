@@ -1,5 +1,5 @@
-import "@stencil-storybook-boilerplate/core/dist/stencil-storybook-boilerplate/themes/light.css"
-import "@stencil-storybook-boilerplate/core/dist/stencil-storybook-boilerplate/themes/dark.css"
+import "@xavier/core/dist/xavier/themes/light.css"
+import "@xavier/core/dist/xavier/themes/dark.css"
 import "./globals.css"
 
 import { withThemeByClassName } from "@storybook/addon-themes"
@@ -9,8 +9,8 @@ const preview: Preview = {
   decorators: [
     withThemeByClassName({
       themes: {
-        Light: "ssb-theme--light",
-        Dark: "ssb-theme--dark",
+        Light: "xa-theme--light",
+        Dark: "xa-theme--dark",
       },
       defaultTheme: "Light",
       parentSelector: "html",

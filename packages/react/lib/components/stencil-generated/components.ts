@@ -4,9 +4,9 @@
  */
 
 /* eslint-disable */
-export { SsbBadge } from './ssb-badge.js';
-export { SsbButton } from './ssb-button.js';
-export { SsbCard } from './ssb-card.js';
-export { SsbInput } from './ssb-input.js';
-export { SsbLabel } from './ssb-label.js';
-export { SsbRipple } from './ssb-ripple.js';
+export { XaBadge } from './xa-badge.js';
+export { XaButton } from './xa-button.js';
+export { XaCard } from './xa-card.js';
+export { XaInput } from './xa-input.js';
+export { XaLabel } from './xa-label.js';
+export { XaRipple } from './xa-ripple.js';

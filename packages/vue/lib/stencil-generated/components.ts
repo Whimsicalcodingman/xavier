@@ -3,13 +3,13 @@
 /* auto-generated vue proxies */
 import { defineContainer, type StencilVueComponent } from '@stencil/vue-output-target/runtime';
 
-import type { JSX } from '@stencil-storybook-boilerplate/core';
+import type { JSX } from '@xavier/core';
 
 
 
 
 
-export const SsbBadge: StencilVueComponent<JSX.SsbBadge> = /*@__PURE__*/ defineContainer<JSX.SsbBadge>('ssb-badge', undefined, [
+export const XaBadge: StencilVueComponent<JSX.XaBadge> = /*@__PURE__*/ defineContainer<JSX.XaBadge>('xa-badge', undefined, [
   'variant',
   'dot',
   'value',
@@ -18,7 +18,7 @@ export const SsbBadge: StencilVueComponent<JSX.SsbBadge> = /*@__PURE__*/ defineC
 ]);
 
 
-export const SsbButton: StencilVueComponent<JSX.SsbButton> = /*@__PURE__*/ defineContainer<JSX.SsbButton>('ssb-button', undefined, [
+export const XaButton: StencilVueComponent<JSX.XaButton> = /*@__PURE__*/ defineContainer<JSX.XaButton>('xa-button', undefined, [
   'variant',
   'disabled',
   'toggle',
@@ -36,12 +36,12 @@ export const SsbButton: StencilVueComponent<JSX.SsbButton> = /*@__PURE__*/ defin
 ]);
 
 
-export const SsbCard: StencilVueComponent<JSX.SsbCard> = /*@__PURE__*/ defineContainer<JSX.SsbCard>('ssb-card', undefined, [
+export const XaCard: StencilVueComponent<JSX.XaCard> = /*@__PURE__*/ defineContainer<JSX.XaCard>('xa-card', undefined, [
   'variant'
 ]);
 
 
-export const SsbInput: StencilVueComponent<JSX.SsbInput> = /*@__PURE__*/ defineContainer<JSX.SsbInput>('ssb-input', undefined, [
+export const XaInput: StencilVueComponent<JSX.XaInput> = /*@__PURE__*/ defineContainer<JSX.XaInput>('xa-input', undefined, [
   'fieldId',
   'name',
   'value',
@@ -58,13 +58,13 @@ export const SsbInput: StencilVueComponent<JSX.SsbInput> = /*@__PURE__*/ defineC
 ]);
 
 
-export const SsbLabel: StencilVueComponent<JSX.SsbLabel> = /*@__PURE__*/ defineContainer<JSX.SsbLabel>('ssb-label', undefined, [
+export const XaLabel: StencilVueComponent<JSX.XaLabel> = /*@__PURE__*/ defineContainer<JSX.XaLabel>('xa-label', undefined, [
   'htmlFor',
   'required'
 ]);
 
 
-export const SsbRipple: StencilVueComponent<JSX.SsbRipple> = /*@__PURE__*/ defineContainer<JSX.SsbRipple>('ssb-ripple', undefined, [
+export const XaRipple: StencilVueComponent<JSX.XaRipple> = /*@__PURE__*/ defineContainer<JSX.XaRipple>('xa-ripple', undefined, [
   'disabled'
 ]);
 

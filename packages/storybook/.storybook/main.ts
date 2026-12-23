@@ -18,8 +18,8 @@ const config: StorybookConfig = {
     options: {},
   },
   previewHead: (head) => `${head}
-    <script type="module" src="${BASE_PATH ? BASE_PATH : "/"}www/build/stencil-storybook-boilerplate.esm.js"></script>
-    <script nomodule src="${BASE_PATH ? BASE_PATH : "/"}www/build/stencil-storybook-boilerplate.js"></script>
+    <script type="module" src="${BASE_PATH ? BASE_PATH : "/"}www/build/xavier.esm.js"></script>
+    <script nomodule src="${BASE_PATH ? BASE_PATH : "/"}www/build/xavier.js"></script>
   `,
   staticDirs: ["../public", { from: "../www", to: "/www" }],
   async viteFinal(config) {
@@ -31,8 +31,8 @@ const config: StorybookConfig = {
     return mergeConfig(config, {
       plugins: [
         liveReload([
-          "www/build/stencil-storybook-boilerplate.esm.js",
-          "www/build/stencil-storybook-boilerplate.js",
+          "www/build/xavier.esm.js",
+          "www/build/xavier.js",
         ]),
       ],
       build: {

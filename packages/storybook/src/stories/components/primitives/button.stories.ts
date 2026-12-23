@@ -2,7 +2,7 @@ import { html } from "lit"
 import type { Meta, StoryObj } from "@storybook/web-components-vite"
 import { fn } from "storybook/test"
 
-type SsbButtonArgs = {
+type XavierButtonArgs = {
   label: string
   variant: "filled" | "tonal" | "outlined" | "text"
   disabled: boolean
@@ -35,14 +35,14 @@ const meta = {
     onButtonClick: fn(),
     onToggleChange: fn(),
   },
-} satisfies Meta<SsbButtonArgs>
+} satisfies Meta<XavierButtonArgs>
 
 export default meta
-type Story = StoryObj<SsbButtonArgs>
+type Story = StoryObj<XavierButtonArgs>
 
 export const Default: Story = {
   render: (args) => html`
-    <ssb-button
+    <xa-button
       variant=${args.variant}
       ?disabled=${args.disabled}
       ?toggle=${args.toggle}
@@ -52,17 +52,17 @@ export const Default: Story = {
       @toggleChange=${args.onToggleChange}
     >
       ${args.label}
-    </ssb-button>
+    </xa-button>
   `,
 }
 
 export const Variants: Story = {
   render: () => html`
     <div style="display:flex; flex-wrap:wrap; gap:12px;">
-      <ssb-button variant="filled">Filled</ssb-button>
-      <ssb-button variant="tonal">Tonal</ssb-button>
-      <ssb-button variant="outlined">Outlined</ssb-button>
-      <ssb-button variant="text">Text</ssb-button>
+      <xa-button variant="filled">Filled</xa-button>
+      <xa-button variant="tonal">Tonal</xa-button>
+      <xa-button variant="outlined">Outlined</xa-button>
+      <xa-button variant="text">Text</xa-button>
     </div>
   `,
 }
@@ -70,10 +70,10 @@ export const Variants: Story = {
 export const States: Story = {
   render: () => html`
     <div style="display:flex; flex-wrap:wrap; gap:12px;">
-      <ssb-button>Enabled</ssb-button>
-      <ssb-button disabled>Disabled</ssb-button>
-      <ssb-button toggle selected>Selected</ssb-button>
-      <ssb-button toggle>Toggle</ssb-button>
+      <xa-button>Enabled</xa-button>
+      <xa-button disabled>Disabled</xa-button>
+      <xa-button toggle selected>Selected</xa-button>
+      <xa-button toggle>Toggle</xa-button>
     </div>
   `,
 }

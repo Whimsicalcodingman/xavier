@@ -1,7 +1,7 @@
 import { html } from "lit"
 import type { Meta, StoryObj } from "@storybook/web-components-vite"
 
-type SsbBadgeArgs = {
+type XavierBadgeArgs = {
   value: string
   max: number
   variant: "primary" | "secondary" | "error"
@@ -26,30 +26,30 @@ const meta = {
     variant: "error",
     dot: false,
   },
-} satisfies Meta<SsbBadgeArgs>
+} satisfies Meta<XavierBadgeArgs>
 
 export default meta
-type Story = StoryObj<SsbBadgeArgs>
+type Story = StoryObj<XavierBadgeArgs>
 
 export const Default: Story = {
   render: (args) => html`
-    <ssb-badge
+    <xa-badge
       value=${args.value}
       max=${args.max}
       variant=${args.variant}
       ?dot=${args.dot}
       aria-label="${args.dot ? "Notification available" : `${args.value} notifications`}"
-    ></ssb-badge>
+    ></xa-badge>
   `,
 }
 
 export const Variants: Story = {
   render: () => html`
     <div style="display:flex; align-items:center; gap:16px;">
-      <ssb-badge value="3" variant="primary"></ssb-badge>
-      <ssb-badge value="12" variant="secondary"></ssb-badge>
-      <ssb-badge value="120" max="99" variant="error"></ssb-badge>
-      <ssb-badge dot variant="error" aria-label="New activity"></ssb-badge>
+      <xa-badge value="3" variant="primary"></xa-badge>
+      <xa-badge value="12" variant="secondary"></xa-badge>
+      <xa-badge value="120" max="99" variant="error"></xa-badge>
+      <xa-badge dot variant="error" aria-label="New activity"></xa-badge>
     </div>
   `,
 }

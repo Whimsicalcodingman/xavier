@@ -1,11 +1,11 @@
 import { Component, Element, Listen, Prop, h, Host } from '@stencil/core';
 
 @Component({
-  tag: 'ssb-ripple',
+  tag: 'xa-ripple',
   styleUrl: 'ripple.scss',
   shadow: true,
 })
-export class SsbRipple {
+export class XavierRipple {
   @Element() el: HTMLElement;
   @Prop({ reflect: true }) disabled: boolean = false;
 
